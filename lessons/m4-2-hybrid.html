@@ -160,7 +160,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <div class="context-box" style="margin-top:0">
   <div class="context-inner">
     <div class="context-label">起點與兩種驗證層級 · START HERE</div>
-    <div class="context-text">4.2 會把 4.1 的「任務送入 n8n」延伸成「完成後回報」。先確認 4.1 的 <code>m4-1-remote-test-v1</code> 證據：Webhook 收到 <code>applicant</code>、<code>document_type</code>、<code>due_date</code>，Switch 能分流。若尚未具備 Google Forms、Make 或 Tunnel，先使用同一組欄位在 n8n 內完成本機往返測試；外部雙向鏈路列為延伸驗證。跨平台時，先閱讀 Make 課程的 <a href="https://skypai0326.github.io/courses/courses/make-ai-workflow/assets/BRIDGE-1-make-n8n-contract-v1.md">BRIDGE-1 資料契約</a>，確認 <code>task_type</code> 與 <code>data</code> 後再建立轉換節點。核心完成物是本機產生的檔案、回傳 JSON 與執行記錄。</div>
+    <div class="context-text">4.2 會把 4.1 的「任務送入 n8n」延伸成「完成後回報」。先確認 4.1 的 <code>m4-1-remote-test-v1</code> 證據：Webhook 收到 <code>applicant</code>、<code>document_type</code>、<code>due_date</code>，Switch 能分流。若尚未具備 Google Forms、Make 或 Tunnel，先使用同一組欄位在 n8n 內完成本機往返測試；外部雙向鏈路列為延伸驗證。跨平台時，先閱讀 Make 課程的 <a href="https://skypai0326.github.io/course-make-ai-workflow/assets/BRIDGE-1-make-n8n-contract-v1.md">BRIDGE-1 資料契約</a>，確認 <code>task_type</code> 與 <code>data</code> 後再建立轉換節點。核心完成物是本機產生的檔案、回傳 JSON 與執行記錄。</div>
   </div>
 </div>
 
@@ -171,7 +171,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <div class="step-circle">1</div>
     <div class="step-content">
       <div class="step-heading">確認 4.1 鏈路正常（Make <span aria-hidden="true">→</span> n8n）</div>
-      <div class="step-body">本節建立在 4.1 的資料契約上。先在 n8n 以固定資料確認 Webhook 能收到三個欄位、Switch 能依 <code>document_type</code> 分流；若 4.1 已完成，再把同一筆資料來源換成 Google Forms → Make → Tunnel。採用 Make 時，外層封裝請遵循 <a href="https://skypai0326.github.io/courses/courses/make-ai-workflow/assets/BRIDGE-1-make-n8n-contract-v1.md">BRIDGE-1 資料契約</a>，n8n 先整理 <code>data</code> 再進入文件流程。外部服務未就緒時，保留本機測試記錄即可繼續。</div>
+      <div class="step-body">本節建立在 4.1 的資料契約上。先在 n8n 以固定資料確認 Webhook 能收到三個欄位、Switch 能依 <code>document_type</code> 分流；若 4.1 已完成，再把同一筆資料來源換成 Google Forms → Make → Tunnel。採用 Make 時，外層封裝請遵循 <a href="https://skypai0326.github.io/course-make-ai-workflow/assets/BRIDGE-1-make-n8n-contract-v1.md">BRIDGE-1 資料契約</a>，n8n 先整理 <code>data</code> 再進入文件流程。外部服務未就緒時，保留本機測試記錄即可繼續。</div>
       <div class="code-block"><span class="cm">// 本機先測試的最小資料</span>
 {
   <span class="ky">"applicant"</span>: <span class="st">"王小明"</span>,
