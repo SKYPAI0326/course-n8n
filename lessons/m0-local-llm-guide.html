@@ -595,7 +595,7 @@ figure[data-kind="示意"] .diff-row .marker,figure[data-kind="互動"] .diff-ro
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第零章 · 0-4</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">M0 · BONUS · LOCAL LLM GUIDE</p><h1>補充章節：Gemma 4 + Ollama 單機執行</h1><p data-kind="導言">先在 macOS 或 Windows 安裝 Ollama、下載 Gemma 4，完成 CLI 與 API 的本機驗證；再評估把 Lite Pack 的 Gemini 呼叫換成本機模型。模型推論可留在你的電腦，但 n8n execution data、備份與外部節點仍要另外檢查。</p><section data-kind="重點"><section data-kind="重點"><p>📘</p></section><section data-kind="重點"><p>需要逐步安裝、PowerShell 等價指令與完整驗收清單？先開啟 <a href="../assets/gemma4-ollama-single-machine-guide.md">Gemma 4 + Ollama 單機執行手冊（Markdown）</a>，完成第 1–5 節，再回本頁做 n8n 串接。</p></section></section><figure data-kind="示意"><div class="outcomes">
+<main data-正文="" id="main"><p data-kind="眉標">M0 · BONUS · LOCAL LLM GUIDE</p><h1>補充章節：Gemma 4 + Ollama 單機執行</h1><p data-kind="導言">先在 macOS 或 Windows 安裝 Ollama、下載 Gemma 4，完成 CLI 與 API 的本機驗證；再評估把 Lite Pack 的 Gemini 呼叫換成本機模型。模型推論可留在你的電腦，但 n8n execution data、備份與外部節點仍要另外檢查。</p><section data-kind="重點"><p>📘需要逐步安裝、PowerShell 等價指令與完整驗收清單？先開啟 <a href="../assets/gemma4-ollama-single-machine-guide.md">Gemma 4 + Ollama 單機執行手冊（Markdown）</a>，完成第 1–5 節，再回本頁做 n8n 串接。</p></section><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
 <div class="outcome-item">能在 macOS / Windows 安裝 Ollama 並下載 Gemma 4（預設 E4B）</div>
 <div class="outcome-item">能用 CLI 與 /api/chat 驗證本機模型，再改 jsCode 連到 Ollama 端點</div>
@@ -608,7 +608,9 @@ figure[data-kind="示意"] .diff-row .marker,figure[data-kind="互動"] .diff-ro
 <tr><td><strong>商務戰略 / 產品路線圖</strong></td><td>競爭情報，丟到 Google 等於告訴 Google 你公司做什麼</td><td>#04（日報）/ #12（知識庫）/ #13（營運快照）</td></tr>
 <tr><td><strong>純技術 demo / 公開資料</strong></td><td>可保留 Gemini API；可用模型、額度與條款依帳號與方案</td><td>#06 / #07 / #08（可保留雲端）</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>建議混搭策略</strong>：14 個 workflow 中含敏感資料的 5-7 個換成 Ollama，其他保持 Gemini。同個 n8n 內可以混用。</p></section></section><p data-kind="眉標">(02) OLLAMA 安裝（macOS + Windows）</p><h2>先把服務與模型跑起來</h2><section data-kind="步驟" data-label="1"><h3>STEP 1 · 安裝 Ollama</h3><p>Mac / Windows 一鍵安裝包
+</table><section data-kind="重點"><p>🎯
+<strong>建議混搭策略</strong>：14 個 workflow 中含敏感資料的 5-7 個換成 Ollama，其他保持 Gemini。同個 n8n 內可以混用。
+</p></section><p data-kind="眉標">(02) OLLAMA 安裝（macOS + Windows）</p><h2>先把服務與模型跑起來</h2><section data-kind="步驟" data-label="1"><h3>STEP 1 · 安裝 Ollama</h3><p>Mac / Windows 一鍵安裝包
 </p><p>到 <strong>https://ollama.com/download</strong> 下載對應系統的官方安裝包：</p><ul>
 <li><strong>macOS</strong>：開啟 `.dmg`，將 Ollama.app 拖到 Applications，啟動一次並允許建立 `ollama` 指令。</li>
 <li><strong>Windows</strong>：執行 `OllamaSetup.exe`；官方安裝程式預設不需要系統管理員權限。</li>
@@ -640,7 +642,9 @@ ollama pull gemma4:12b</pre><table>
 <div class="diff-row plus"><span class="marker">+</span>body: { model: 'gemma4:e4b', messages: [{ role: 'user', content: prompt }], stream: false },</div>
 <div class="diff-row minus"><span class="marker">-</span>aiResp = response.candidates?.[0]?.content?.parts?.[0]?.text || '';</div>
 <div class="diff-row plus"><span class="marker">+</span>aiResp = response.message?.content || '';</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>Docker 內 n8n 連本機 Ollama 的關鍵</strong>：n8n 跑在 Docker container 內，<code>localhost:11434</code> 指的是 container 自己（沒 Ollama）。要用 <strong><code>host.docker.internal:11434</code></strong> 從 container 連到主機的 Ollama。Mac 跟 Windows 的 Docker Desktop 都支援這個 hostname。</p></section></section><h3>完整改寫範例（#02 PDF AI 改名）</h3><pre data-kind="複製">// 原版（Gemini）
+</div></figure><section data-kind="重點"><p>🚨
+<strong>Docker 內 n8n 連本機 Ollama 的關鍵</strong>：n8n 跑在 Docker container 內，<code>localhost:11434</code> 指的是 container 自己（沒 Ollama）。要用 <strong><code>host.docker.internal:11434</code></strong> 從 container 連到主機的 Ollama。Mac 跟 Windows 的 Docker Desktop 都支援這個 hostname。
+</p></section><h3>完整改寫範例（#02 PDF AI 改名）</h3><pre data-kind="複製">// 原版（Gemini）
 const response = await this.helpers.httpRequest({
   method: 'POST',
   url: 'https://generativelanguage.googleapis.com/v1beta/models/{cloud-model}:generateContent',
@@ -680,7 +684,9 @@ grep -l 'contents.*parts' *.json
 for f in *.json; do
   docker cp "$f" n8n-starter-kit-n8n-1:/tmp/$f
   docker exec -u node n8n-starter-kit-n8n-1 n8n import:workflow --input=/tmp/$f
-done</pre><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>實務建議</strong>：不要 14 個一次全換。先換最敏感的 1–2 個（#02 合約改名 / #11 lead 評分），以 Gemma 4 E4B 跑同一批去敏測試資料，確認輸出格式、速度與人工抽查結果，再決定要不要擴大。</p></section></section><p data-kind="眉標">(05) 質量取捨</p><h2>本機 LLM vs 雲端 API 真實對比</h2><table>
+done</pre><section data-kind="重點"><p>⚠️
+<strong>實務建議</strong>：不要 14 個一次全換。先換最敏感的 1–2 個（#02 合約改名 / #11 lead 評分），以 Gemma 4 E4B 跑同一批去敏測試資料，確認輸出格式、速度與人工抽查結果，再決定要不要擴大。
+</p></section><p data-kind="眉標">(05) 質量取捨</p><h2>本機 LLM vs 雲端 API 真實對比</h2><table>
 <thead><tr><th>維度</th><th>Gemini API（雲端）</th><th>Gemma 4 + Ollama（本機）</th></tr></thead>
 <tbody>
 <tr><td>速度</td><td>1-3 秒</td><td>5-30 秒（依模型大小 + RAM）</td></tr>
@@ -691,7 +697,9 @@ done</pre><section data-kind="重點"><section data-kind="重點"><p>⚠️</p><
 <tr><td>離線可用</td><td>否（要連 Google）</td><td>✅ 飛機上 / 沒網路也能跑</td></tr>
 <tr><td>RAM 占用</td><td>主要由雲端服務承擔</td><td>依 Gemma 4 標籤、上下文長度與硬體而變</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>實務最佳策略</strong>：含敏感資料的 workflow（含合約 / 客戶 / 員工 / 戰略）→ 本機 Ollama；公開資料 / 純技術任務 / 高 throughput 場景 → Gemini。一個 n8n 同時用兩種 AI，根據 workflow 性質選擇。</p></section></section><p data-kind="眉標">(06) 進階補充</p><h2>3 個進階銜接</h2><section data-kind="步驟" data-label="4"><h3>ADV 1</h3><p>自家伺服器 + Ollama（多人共用）
+</table><section data-kind="重點"><p>🎯
+<strong>實務最佳策略</strong>：含敏感資料的 workflow（含合約 / 客戶 / 員工 / 戰略）→ 本機 Ollama；公開資料 / 純技術任務 / 高 throughput 場景 → Gemini。一個 n8n 同時用兩種 AI，根據 workflow 性質選擇。
+</p></section><p data-kind="眉標">(06) 進階補充</p><h2>3 個進階銜接</h2><section data-kind="步驟" data-label="4"><h3>ADV 1</h3><p>自家伺服器 + Ollama（多人共用）
 </p><p>個人筆電跑 Ollama 不夠快 + 多人重複下載模型浪費。可以在公司 NAS / 內網伺服器跑 Ollama，所有人 n8n 連同個 endpoint。把 jsCode 內 URL 改成 <code>http://192.168.1.100:11434/api/chat</code>，並沿用本頁的 <code>messages</code> body 與 <code>message.content</code> 取值方式。</p><p>注意：Ollama 預設只 listen 127.0.0.1。要對內網開放需設環境變數 <code>OLLAMA_HOST=0.0.0.0:11434</code> 後重啟。</p></section><section data-kind="步驟" data-label="5"><h3>ADV 2</h3><p>用 Embeddings 升級 #12 RAG
 </p><p>#12 用「關鍵字 score」做 retrieval（窮人版 RAG）。進階版可換 Ollama embeddings：</p><pre data-kind="複製">curl http://localhost:11434/api/embeddings \
   -d '{"model":"nomic-embed-text","prompt":"你的文字"}'
@@ -699,7 +707,9 @@ done</pre><section data-kind="重點"><section data-kind="重點"><p>⚠️</p><
 </p><p>Code 節點 try/catch 結構：先打本機 Ollama → 質量太差 / fallback parser 偵測 fallback → 再打 Gemini 重做。讓敏感資料優先走本機，邊界模糊的才丟雲端。</p><pre data-kind="複製">let aiResp = await tryOllama(prompt);
 if (parseMethod(aiResp) === 'fallback-empty') {
   aiResp = await tryGemini(prompt);  // 質量不夠才打雲端
-}</pre></section><p data-kind="眉標">總結</p><h2>本地 LLM 是 n8n 自架最關鍵的差異化能力</h2><p>Make / Zapier / 其他 SaaS 自動化工具本身就是雲端服務；n8n 自架在你電腦 / NAS / 私有伺服器上，配合 Ollama 等本地 LLM，可以把部分敏感資料留在可控環境，但仍要檢查 webhook、日誌、備份與其他節點是否會送出內容。</p><p>這是承接 Make 的學員應該帶走的核心 mindset 升級：自動化不只是「在 SaaS 之間搬資料」，是「打造自己擁有的資料處理系統」。</p><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>14 個 workflow + 本地 LLM 補充章節全部完成。回 <a href="m0-workflow-tour.html">工作流總覽</a>挑一個改造練手，或回 <a href="index.html">課程首頁</a>看完整路徑。</p></section></section></main>
+}</pre></section><p data-kind="眉標">總結</p><h2>本地 LLM 是 n8n 自架最關鍵的差異化能力</h2><p>Make / Zapier / 其他 SaaS 自動化工具本身就是雲端服務；n8n 自架在你電腦 / NAS / 私有伺服器上，配合 Ollama 等本地 LLM，可以把部分敏感資料留在可控環境，但仍要檢查 webhook、日誌、備份與其他節點是否會送出內容。</p><p>這是承接 Make 的學員應該帶走的核心 mindset 升級：自動化不只是「在 SaaS 之間搬資料」，是「打造自己擁有的資料處理系統」。</p><section data-kind="重點"><p>🎯
+14 個 workflow + 本地 LLM 補充章節全部完成。回 <a href="m0-workflow-tour.html">工作流總覽</a>挑一個改造練手，或回 <a href="index.html">課程首頁</a>看完整路徑。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-install-win.html">← 上一節：從零在 Windows 安裝 Lite Pack：60-120 分鐘建立可驗證環境</a><a class="primary" href="../lessons/m0-validation.html">下一節：驗證實戰：把每個 workflow 跑成看得見的成果 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div><div class="copy-btn"></div></div>

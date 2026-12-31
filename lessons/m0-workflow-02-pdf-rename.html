@@ -717,17 +717,27 @@ return results;</pre>
 <p><strong>關鍵設定</strong>：<code>fileName: {{ $json.newPath }}</code> + <code>dataPropertyName: data</code></p>
 <p>從 Code 節點 return 的 <code>json.newPath</code>（如 <code>/files/shared/pdf-renamed/20260506_說明_Adobe.pdf</code>）寫檔，binary 來自 Code 節點 return 的 <code>binary</code> 欄位。</p>
 </div>
-</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計（含踩過的雷）</h2><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>連發 #16 的雷：HTTP Request Node 的 jsonBody 解析陷阱</strong><br/>
-    n8n HTTP Request Node 的 jsonBody 欄位用 <code>={{ JSON.stringify(...) }}</code> Expression 帶動態內容時，n8n 會二次解析這個 JSON 字串導致 invalid syntax 錯誤。Lite Pack 試了 5 種寫法都炸，最終決定<strong>完全廢棄 HTTP Request 節點</strong>，改用 Code Node 內 <code>this.helpers.httpRequest()</code> 直接打 API。優點：100% 可控、不會被 n8n 二次解析、debug 容易。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>連發 #17 的雷：Gemini 3.6 Flash thinking 參數沿用舊版會回 400</strong><br/>
-    Gemini 3.6 Flash 會進行最小必要推理。舊版的 <code>thinkingConfig: { thinkingBudget: 0 }</code> 不符合新版參數格式，可能直接回傳 <code>400 INVALID_ARGUMENT</code>；完全移除設定又可能讓思考 token 吃掉輸出額度。新版請使用 <code>thinkingConfig: { thinkingLevel: 'minimal' }</code>，讓抽取與命名保留短而完整的文字回應。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>為什麼設計 6 層 fallback？</strong><br/>
-    AI 回應有 6 種可能變異：純文字格式對 / 純文字混雜文字 / API 直接掛 / 回應為空 / thinking 吃光 / 回應「我不確定」式廢話。每種都有對應的「次優解」（從 PDF 第一行抓標題、用日期 + 原檔名保底）。一層 try/catch 接住所有情況不夠精準 — 學員看 parseMethod 一眼就知道「現在 AI 處於哪個狀態」做下一步診斷。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼 prompt 要求「直接回檔名一行」</strong>？<br/>
-    AI 預設會多話（「好的！這是您要的檔名：xxx，希望對您有幫助」）。在 prompt 末段加「<strong>直接回檔名一行（不要 markdown，不要引號，不要解釋文字）</strong>」能把 90% 的多話 AI 訓練成只回一行格式化字串。剩下 10% 由 fallback 接住。</p></section></section><p data-kind="眉標">(04) 改造方向</p><h2>把這個 workflow 改成你業務的 5 種方向</h2><ol>
+</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計（含踩過的雷）</h2><section data-kind="重點"><p>🚨
+<strong>連發 #16 的雷：HTTP Request Node 的 jsonBody 解析陷阱</strong><br/>
+    n8n HTTP Request Node 的 jsonBody 欄位用 <code>={{ JSON.stringify(...) }}</code> Expression 帶動態內容時，n8n 會二次解析這個 JSON 字串導致 invalid syntax 錯誤。Lite Pack 試了 5 種寫法都炸，最終決定<strong>完全廢棄 HTTP Request 節點</strong>，改用 Code Node 內 <code>this.helpers.httpRequest()</code> 直接打 API。優點：100% 可控、不會被 n8n 二次解析、debug 容易。
+</p></section><section data-kind="重點"><p>🚨
+<strong>連發 #17 的雷：Gemini 3.6 Flash thinking 參數沿用舊版會回 400</strong><br/>
+    Gemini 3.6 Flash 會進行最小必要推理。舊版的 <code>thinkingConfig: { thinkingBudget: 0 }</code> 不符合新版參數格式，可能直接回傳 <code>400 INVALID_ARGUMENT</code>；完全移除設定又可能讓思考 token 吃掉輸出額度。新版請使用 <code>thinkingConfig: { thinkingLevel: 'minimal' }</code>，讓抽取與命名保留短而完整的文字回應。
+</p></section><section data-kind="重點"><p>⚠️
+<strong>為什麼設計 6 層 fallback？</strong><br/>
+    AI 回應有 6 種可能變異：純文字格式對 / 純文字混雜文字 / API 直接掛 / 回應為空 / thinking 吃光 / 回應「我不確定」式廢話。每種都有對應的「次優解」（從 PDF 第一行抓標題、用日期 + 原檔名保底）。一層 try/catch 接住所有情況不夠精準 — 學員看 parseMethod 一眼就知道「現在 AI 處於哪個狀態」做下一步診斷。
+</p></section><section data-kind="重點"><p>💭
+<strong>為什麼 prompt 要求「直接回檔名一行」</strong>？<br/>
+    AI 預設會多話（「好的！這是您要的檔名：xxx，希望對您有幫助」）。在 prompt 末段加「<strong>直接回檔名一行（不要 markdown，不要引號，不要解釋文字）</strong>」能把 90% 的多話 AI 訓練成只回一行格式化字串。剩下 10% 由 fallback 接住。
+</p></section><p data-kind="眉標">(04) 改造方向</p><h2>把這個 workflow 改成你業務的 5 種方向</h2><ol>
 <li><strong>換 prompt 改任務</strong>：把 prompt 從「取檔名」換成「抽取合約金額 / 抽取發票統編 / 抽取發票日期 / 摘要 PDF 三句話」。同個架構可變身為 N 種 PDF 處理 workflow。</li>
 <li><strong>換 Trigger（延伸）</strong>：先在目標版本確認 Local File Trigger 的節點名稱、權限與輸出，再把 Manual Trigger 換成即時監控；或換成 Schedule（每天凌晨 4:00 自動跑昨天的 PDF）。</li>
 <li><strong>串資料庫</strong>：在 Write 節點之後加 PostgreSQL / Notion 節點，記錄每個 PDF 的「原檔名 + 新檔名 + AI 解析方法 + 處理時間」，做歷史紀錄查詢。</li>
 <li><strong>換 AI</strong>：把 jsCode 內 Gemini URL 換成 OpenAI / Anthropic / 你的 local LLM endpoint。Gemini 3.6 Flash 的 thinkingConfig 換成對方對應的 API spec。</li>
 <li><strong>加多語言支援</strong>：偵測 PDF 文字是中/英/日，動態切換 prompt 語言。一個 workflow 處理跨語言文件。</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>下一個 <a href="m0-workflow-03-batch.html">#03 批次處理錯誤恢復</a>把 #02 升級成「資料工廠」：dual-path 路由 + 壞檔分流 + 5 次迭代學到的 n8n 對齊真相。</p></section></section></main>
+</ol><section data-kind="重點"><p>🎯
+下一個 <a href="m0-workflow-03-batch.html">#03 批次處理錯誤恢復</a>把 #02 升級成「資料工廠」：dual-path 路由 + 壞檔分流 + 5 次迭代學到的 n8n 對齊真相。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-workflow-01-webhook.html">← 上一節：最簡 webhook 鏈：外部 GET → 接收 → 回傳 JSON</a><a class="primary" href="../lessons/m0-workflow-03-batch.html">下一節：資料工廠精髓：100 份混合品質 PDF 自動分流，壞檔不會炸整批 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div><div class="copy-btn"></div></div>

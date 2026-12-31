@@ -620,7 +620,9 @@ figure[data-kind="示意"] .error-fix,figure[data-kind="互動"] .error-fix{font
 2. LLM 不知道你裝的 n8n 是哪一版（節點 typeVersion 會猜錯）
 3. LLM 從記憶生成的整份 JSON，節點 ID 對不上、connections 引用斷裂
 4. 你拿到一份「看起來能用」但匯入時跳「invalid format」的 JSON
-5. 你花 1 小時 debug 後放棄，回到手動分類</pre><p>這份手冊的核心是一套六步流程：<strong>拆需求 → 讀 JSON → 限定修改範圍 → 匯入測試 → 錯誤回報 → 收斂</strong>。整套流程裡最容易失手的是步驟 3「限定修改範圍」——你的任務不是「讓 LLM 重寫整個 workflow」，是「讓 LLM 只改你指定的那一段」。這份手冊存在的最大價值就是教你做對這一步。</p><section data-kind="重點"><section data-kind="重點"><p>!</p></section><section data-kind="重點"><p><strong>你的勝利條件</strong>是「我把 #02-pdf-ai-rename 改成處理發票而且跑通了」，不是「我搞懂了 n8n 的 typeVersion 機制」。時間估算：第 1 次走完六步約 40 分鐘；第 3 次約 15 分鐘，流程會內化成例行操作。</p></section></section><p data-kind="眉標">(02)</p><h2>你會在什麼時候用到這套</h2><p data-kind="導言">真實節奏</p><p data-kind="導言">結業學員的真實節奏常是「過一陣子遇到具體痛點才回來找 workflow」。以下 5 個 story 按時間軸排列，選出最像你的情況，對應的章節連結直接跳過去。</p><figure data-kind="示意"><div class="timeline-list">
+5. 你花 1 小時 debug 後放棄，回到手動分類</pre><p>這份手冊的核心是一套六步流程：<strong>拆需求 → 讀 JSON → 限定修改範圍 → 匯入測試 → 錯誤回報 → 收斂</strong>。整套流程裡最容易失手的是步驟 3「限定修改範圍」——你的任務不是「讓 LLM 重寫整個 workflow」，是「讓 LLM 只改你指定的那一段」。這份手冊存在的最大價值就是教你做對這一步。</p><section data-kind="重點"><p>!
+<strong>你的勝利條件</strong>是「我把 #02-pdf-ai-rename 改成處理發票而且跑通了」，不是「我搞懂了 n8n 的 typeVersion 機制」。時間估算：第 1 次走完六步約 40 分鐘；第 3 次約 15 分鐘，流程會內化成例行操作。
+</p></section><p data-kind="眉標">(02)</p><h2>你會在什麼時候用到這套</h2><p data-kind="導言">真實節奏</p><p data-kind="導言">結業學員的真實節奏常是「過一陣子遇到具體痛點才回來找 workflow」。以下 5 個 story 按時間軸排列，選出最像你的情況，對應的章節連結直接跳過去。</p><figure data-kind="示意"><div class="timeline-list">
 <div class="timeline-card">
 <div class="timeline-when">結業 1 週</div>
 <div class="timeline-body">
@@ -661,7 +663,9 @@ figure[data-kind="示意"] .error-fix,figure[data-kind="互動"] .error-fix{font
 <a class="timeline-link" href="post-llm-7-triage.html">這個情境 → 第 7 章錯誤分流「typeVersion mismatch」</a>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>i</p></section><section data-kind="重點"><p>5 個 story 不是要 100% 對上你的場景，是要對上你的「改造類型」：改 prompt / 改節點 / 改 trigger / 加 filter / 版本升級——這 5 種涵蓋 90% 改造需求。先選最接近的一種，再去對應章節找 walkthrough。</p></section></section><p data-kind="眉標">(03)</p><h2>9 頁系列地圖</h2><p data-kind="導言">怎麼用這份手冊</p><p data-kind="導言">線性閱讀適合第一次走完整流程的人。如果你手上有具體任務卡住了，可以跳到對應頁直接查。第 5 頁（紅線）和第 7 頁（錯誤分流）是最常單獨翻查的兩頁，建議加書籤。</p><p>想先看看 prompt 模板是什麼口吻？以下是 prompt 模板 2 的第一行：</p><pre data-kind="複製">我是 n8n 非工程師使用者，請以結果為主、不解釋原理。
+</div></figure><section data-kind="重點"><p>i
+5 個 story 不是要 100% 對上你的場景，是要對上你的「改造類型」：改 prompt / 改節點 / 改 trigger / 加 filter / 版本升級——這 5 種涵蓋 90% 改造需求。先選最接近的一種，再去對應章節找 walkthrough。
+</p></section><p data-kind="眉標">(03)</p><h2>9 頁系列地圖</h2><p data-kind="導言">怎麼用這份手冊</p><p data-kind="導言">線性閱讀適合第一次走完整流程的人。如果你手上有具體任務卡住了，可以跳到對應頁直接查。第 5 頁（紅線）和第 7 頁（錯誤分流）是最常單獨翻查的兩頁，建議加書籤。</p><p>想先看看 prompt 模板是什麼口吻？以下是 prompt 模板 2 的第一行：</p><pre data-kind="複製">我是 n8n 非工程師使用者，請以結果為主、不解釋原理。
 我要把以下節點的 prompt 參數從「抽甲乙方+合約金額」改成「抽供應商統編+品項+稅後金額」。
 只改這一個節點，其他節點不動。以下是這個節點的 JSON：</pre><p>LLM 看到這個開頭，就知道你是非工程師、要結果不要理論、改的範圍只限一個節點。</p><figure data-kind="示意"><div class="series-list">
 <div class="series-row current">

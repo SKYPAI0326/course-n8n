@@ -640,16 +640,22 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{color:
 <li><code>Additional Fields</code>: <strong>留空</strong>（不加 Parse Mode 欄位）</li>
 </ul>
 </div>
-</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計（含踩過的雷）</h2><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>連發 #15 的雷：Telegram parse_mode 沒有 None 選項</strong><br/>
+</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計（含踩過的雷）</h2><section data-kind="重點"><p>🚨
+<strong>連發 #15 的雷：Telegram parse_mode 沒有 None 選項</strong><br/>
     n8n Telegram Node typeVersion 1.2 的 <code>Parse Mode</code> dropdown 只給 3 個選項：<code>Markdown (Legacy)</code> / <code>MarkdownV2</code> / <code>HTML</code>，<strong>沒有 None</strong>。如果動態訊息內含 <code>*</code> <code>_</code> <code>[</code> 字元（AI 回應常見），任何一種 parse_mode 都會炸 <code>Bad Request: can't parse entities</code>。<br/>
-<strong>解法</strong>：<code>Additional Fields</code> 完全留空（不加 Parse Mode 欄位），這樣 n8n 不傳 parse_mode 給 Telegram API，Telegram API 預設不解析訊息 → markdown 字元當純文字顯示。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼 #05 訊息固定字串而不用 AI 生</strong>？<br/>
-    #05 是 setup-wizard 的 smoke test，目的是驗證 credentials + chat_id 串接通暢，不是測 AI。固定字串訊息保證 100% 可預測，學員看到「✅ Lite Pack 通知測試成功」就知道 Telegram 部分成功。AI 動態訊息留給 #06 webhook AI workflow。</p></section></section><p data-kind="眉標">(04) 改造方向</p><h2>5 種改造方向</h2><ol>
+<strong>解法</strong>：<code>Additional Fields</code> 完全留空（不加 Parse Mode 欄位），這樣 n8n 不傳 parse_mode 給 Telegram API，Telegram API 預設不解析訊息 → markdown 字元當純文字顯示。
+</p></section><section data-kind="重點"><p>💭
+<strong>為什麼 #05 訊息固定字串而不用 AI 生</strong>？<br/>
+    #05 是 setup-wizard 的 smoke test，目的是驗證 credentials + chat_id 串接通暢，不是測 AI。固定字串訊息保證 100% 可預測，學員看到「✅ Lite Pack 通知測試成功」就知道 Telegram 部分成功。AI 動態訊息留給 #06 webhook AI workflow。
+</p></section><p data-kind="眉標">(04) 改造方向</p><h2>5 種改造方向</h2><ol>
 <li><strong>串到別的 workflow 當「結尾通知」</strong>：複製這個 Telegram 節點貼到 #02 / #03 / #04 結尾，跑完 workflow 自動推 Telegram「✅ 處理完成 N 份」。</li>
 <li><strong>改 Resource 推照片 / 檔案</strong>：Telegram 節點可選 <code>Resource: Photo / Document / Audio</code>，從 binary input 推給 Telegram。例如 #02 改名後直接推 PDF 縮圖到 Telegram。</li>
 <li><strong>串 Webhook 接 Telegram bot 指令</strong>：複製 #06 的 Webhook 節點開 endpoint，加上 Telegram bot 的 setWebhook 設定，讓 bot 收到指令時觸發 workflow（例如打 /report 自動跑 #04 日報）。</li>
 <li><strong>多 chat 群推</strong>：把 chat_id 設成 array，loop 推到多個個人 / 群組 / channel。</li>
 <li><strong>替換 Slack / Discord / Line</strong>：n8n 內建 Slack / Discord 節點介面類似，credentials 換掉 + 節點換掉就能轉移。</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>下一個 <a href="m0-workflow-06-webhook-ai.html">#06 Webhook → AI → 三輸出</a>把 #01 的 webhook + #02 的 AI + #05 的 Telegram 整合成一個 workflow。</p></section></section></main>
+</ol><section data-kind="重點"><p>🎯
+下一個 <a href="m0-workflow-06-webhook-ai.html">#06 Webhook → AI → 三輸出</a>把 #01 的 webhook + #02 的 AI + #05 的 Telegram 整合成一個 workflow。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-workflow-04-daily.html">← 上一節：每天 8:00 自動讀資料夾、AI 摘要、產 Markdown 日報</a><a class="primary" href="../lessons/m0-workflow-06-webhook-ai.html">下一節：外部 POST 觸發 AI，同時寫本機檔 + 推 Telegram + 回 200 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

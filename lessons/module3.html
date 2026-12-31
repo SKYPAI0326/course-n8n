@@ -604,7 +604,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div><span>實現 PDF 文件的批次自動改名，AI 讀取內容並按規則命名</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>設定 Schedule Trigger 定時排程，n8n 自主掃描資料夾並以 AI 生成每日摘要日報</span></div>
 </div></figure><p data-kind="眉標">Automated Monitoring · 3.1</p><h2>資料夾檔案處理：<em>先建立可重現的本機基線</em></h2><p>這是自架 n8n 相較於 Make 的重要能力差異：Make 通常從雲端訊號開始，而 n8n 可以在容器內讀寫掛載的本機資料夾。本模組先用 Manual Trigger + Read/Write Files from Disk 建立可重跑基線，再討論如何依目前版本接上即時監控，避免把尚未驗證的觸發器當成必做步驟。</p><p>透過實作，你將能夠設計出以「本機資料夾」為起點的文件處理流程：先用 Manual Trigger 或 Schedule 讀取測試檔，讓 AI 協助辨識、產生新檔名並輸出副本；若要做到檔案一放入就觸發，再依目標版本另行驗證即時監控節點。</p><section data-kind="重點"><p>📂
-</p><section data-kind="重點"><p><strong>資料夾路徑契約：</strong>n8n 只讀取 Docker 掛載的指定共享資料夾，設定來源是 ./shared:/files/shared。主機端可以是 macOS 或 Windows；n8n 節點一律填 /files/shared/...。自動監控節點的名稱與輸出欄位仍須依目前版本介面確認。</p></section></section><figure data-kind="互動" data-value="lessons/module3.html#1"><div class="concept-grid">
+<strong>資料夾路徑契約：</strong>n8n 只讀取 Docker 掛載的指定共享資料夾，設定來源是 ./shared:/files/shared。主機端可以是 macOS 或 Windows；n8n 節點一律填 /files/shared/...。自動監控節點的名稱與輸出欄位仍須依目前版本介面確認。
+</p></section><figure data-kind="互動" data-value="lessons/module3.html#1"><div class="concept-grid">
 <a class="concept-card" href="m3-1-watch.html" onmouseout="this.style.boxShadow='';this.style.borderColor=''" onmouseover="this.style.boxShadow='0 4px 16px rgba(90,122,90,.18)';this.style.borderColor='rgba(90,122,90,.5)'" style="text-decoration:none;color:inherit;display:block;cursor:pointer;transition:border-color .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">資料夾檔案處理基線 <span aria-hidden="true">→</span></div>
@@ -629,7 +630,8 @@ document_final_v3.pdf
 →
 2026_採購單_供應商B_3.2萬.pdf
 </p><p>無論是根據廠商名稱、合約金額或日期，你都能為文件設定一套智能的命名邏輯，確保所有文件都以統一且具意義的方式命名，易於搜尋與歸檔。</p><section data-kind="重點"><p>🏷️
-</p><section data-kind="重點"><p><strong>AI 辨識 + Prompting：</strong>透過 Google AI Studio 讀取 PDF 內容，搭配結構化 Prompt 讓 AI 回傳 JSON 格式的命名資訊，再由 n8n 組合成最終檔名。</p></section></section><figure data-kind="互動" data-value="lessons/module3.html#2"><div class="concept-grid">
+<strong>AI 辨識 + Prompting：</strong>透過 Google AI Studio 讀取 PDF 內容，搭配結構化 Prompt 讓 AI 回傳 JSON 格式的命名資訊，再由 n8n 組合成最終檔名。
+</p></section><figure data-kind="互動" data-value="lessons/module3.html#2"><div class="concept-grid">
 <a class="concept-card" href="m3-2-rename.html" onmouseout="this.style.boxShadow='';this.style.borderColor=''" onmouseover="this.style.boxShadow='0 4px 16px rgba(90,122,90,.18)';this.style.borderColor='rgba(90,122,90,.5)'" style="text-decoration:none;color:inherit;display:block;cursor:pointer;transition:border-color .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">AI 辨識自動命名實戰 <span aria-hidden="true">→</span></div>
@@ -646,7 +648,8 @@ document_final_v3.pdf
 <div class="concept-desc">利用 n8n 的 Loop 與檔案操作節點，將 AI 提取的資訊組合成新檔名並批次執行。</div>
 </a>
 </div></figure><p data-kind="眉標">Scheduled Report · 3.3</p><h2>定時彙整日報：<em>排程掃描 × AI 摘要</em></h2><p>這一段把檔案處理拆成可觀察的步驟：先由 Manual Trigger 或 Schedule 啟動，再讀取掛載資料夾、交給 AI 處理、輸出結果。即時監控是另一種觸發方式，必須先在目標版本與網路環境驗證；不要把它當成本課程唯一的入口。</p><p>本節將用 Schedule Trigger 設定每日排程，配合 Code 節點讀取整個資料夾的文件，由 Gemini AI 生成結構化摘要，最終將 Markdown 日報自動存入指定目錄。設定好後，不需要任何人按下按鈕。</p><section data-kind="重點"><p>⏱
-</p><section data-kind="重點"><p><strong>Schedule Trigger 與即時監控：</strong>Schedule Trigger 是「到時間就觸發」；即時監控則是「有新檔案才觸發」。本課先用可重跑的 Manual Trigger 驗證檔案契約，之後再依目前版本與作業系統確認自動監控策略。</p></section></section><figure data-kind="互動" data-value="lessons/module3.html#3"><div class="concept-grid">
+<strong>Schedule Trigger 與即時監控：</strong>Schedule Trigger 是「到時間就觸發」；即時監控則是「有新檔案才觸發」。本課先用可重跑的 Manual Trigger 驗證檔案契約，之後再依目前版本與作業系統確認自動監控策略。
+</p></section><figure data-kind="互動" data-value="lessons/module3.html#3"><div class="concept-grid">
 <a class="concept-card" href="m3-3-generate.html" onmouseout="this.style.boxShadow='';this.style.borderColor=''" onmouseover="this.style.boxShadow='0 4px 16px rgba(90,122,90,.18)';this.style.borderColor='rgba(90,122,90,.5)'" style="text-decoration:none;color:inherit;display:block;cursor:pointer;transition:border-color .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">定時 AI 日報實戰 <span aria-hidden="true">→</span></div>

@@ -717,13 +717,15 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:10px 14px;bo
 請問我的需求有哪一格還沒講清楚？只指出空白，不要幫我補。</pre>
 
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>i</p></section><section data-kind="重點"><p><strong>模板 1 的 LLM 回應長什麼樣？</strong><br/>
+</div></figure><section data-kind="重點"><p>i
+<strong>模板 1 的 LLM 回應長什麼樣？</strong><br/>
     好的 LLM 回應只指出空白，不自己補。例：<br/><br/>
     「你的需求有 2 個地方還沒講清楚：<br/>
     1. 『賣方公司全名』格式要不要去除『股份有限公司』後綴？<br/>
     2. 『稅後合計』如果是 0 元（退款單）要怎麼處理？<br/>
     請補完這 2 點再進步驟 2。其他 4 格內容已足夠。」<br/><br/>
-    你只需要針對指出的空白補完，不需要重新填整份。</p></section></section><p data-kind="範例">常見錯誤示範</p><section data-kind="重點"><p>直接問：「幫我改 #02，讓它可以處理發票。」<br/>問題：沒有 input 格式（你的發票 PDF 長什麼樣？哪些欄位要抽取？）、沒有 output 形狀（改名規則是什麼？要移到哪個資料夾？）。LLM 會補上自己的假設，結果你拿到的 workflow 是它猜出來的版本，不是你要的。</p></section><p data-kind="眉標">(02)</p><h2>步驟 2：讀 JSON（5-10 分鐘，學員 + LLM）</h2><p data-kind="導言">讓 LLM 做它最擅長的事</p><p data-kind="導言">非工程師看 n8n workflow JSON 通常只看到一大堆 typeVersion、parameters、credentials——不知道哪個節點做什麼、資料往哪裡流。LLM 把 JSON 翻成人話，速度比你快 50 倍，而且能點出資料流向。這一步你只需要驗收它說得對不對。</p><li>
+    你只需要針對指出的空白補完，不需要重新填整份。
+</p></section><p data-kind="範例">常見錯誤示範</p><section data-kind="重點"><p>直接問：「幫我改 #02，讓它可以處理發票。」<br/>問題：沒有 input 格式（你的發票 PDF 長什麼樣？哪些欄位要抽取？）、沒有 output 形狀（改名規則是什麼？要移到哪個資料夾？）。LLM 會補上自己的假設，結果你拿到的 workflow 是它猜出來的版本，不是你要的。</p></section><p data-kind="眉標">(02)</p><h2>步驟 2：讀 JSON（5-10 分鐘，學員 + LLM）</h2><p data-kind="導言">讓 LLM 做它最擅長的事</p><p data-kind="導言">非工程師看 n8n workflow JSON 通常只看到一大堆 typeVersion、parameters、credentials——不知道哪個節點做什麼、資料往哪裡流。LLM 把 JSON 翻成人話，速度比你快 50 倍，而且能點出資料流向。這一步你只需要驗收它說得對不對。</p><li>
 1
 
 <strong>n8n UI export workflow（不含 credential）</strong><br/>
@@ -871,10 +873,13 @@ PDF Text → Code → Write</pre>
 5
 <section data-kind="步驟" data-label="13"><h3><strong>如果是整份 JSON</strong>：用模板 3-追問要它重給（見下方）
       </h3></section>
-</li><section data-kind="重點"><section data-kind="重點"><p>!</p></section><section data-kind="重點"><p><strong>硬性前置：步驟 3 所有替換動作只發生在 -edit workflow，不動原版</strong><br/><br/>
+</li><section data-kind="重點"><p>!
+
+<strong>硬性前置：步驟 3 所有替換動作只發生在 -edit workflow，不動原版</strong><br/><br/>
       你要替換的 JSON 是 LLM 草稿，跑壞會壞節點 / 連線 / 甚至 n8n 編輯器顯示。在 production workflow 上直接貼，等於拿活的訂單系統當實驗田 — 一旦不小心又把 workflow 發布（n8n 介面手滑常事），就真的觸發 200 張 LLM API call 燒錢、或誤改 production 資料庫。<br/><br/>
 <strong>先 Duplicate 再替換</strong> — 這是強制規定，不是建議。
-    </p></section></section><figure data-kind="示意"><div class="sop-box">
+    
+</p></section><figure data-kind="示意"><div class="sop-box">
 <div class="sop-header"><span class="sop-label">SOP-B · Duplicate -edit workflow（替換前必做）</span></div>
 <div class="sop-body">
 <ol class="sop-steps">
@@ -1000,9 +1005,11 @@ PDF Text → Code → Write</pre>
 <div class="variant-note"><strong>辨認訊號</strong>：JSON 結構層出現 <span class="inline-code">// 中文註解</span>（JSON 規格不允許 <span class="inline-code">//</span> 注釋，n8n Paste 進去會直接報語法錯誤）<br/><strong>下一步</strong>：追問「JSON 規格不允許 // 注解，請移除所有 JSON 結構層的 // 那行 + 行內注解（jsCode 字串裡的 // 是 JS 注解可保留）。重給一次純 JSON。」</div>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>核心原則 — 只回傳節點區段，不重寫整份</p></section><section data-kind="重點"><p>n8n workflow JSON 裡，節點之間靠 id 與 connections 區段串聯。LLM 在整份重寫時極容易動到 ID 或漏掉 connection，你匯入後會發現節點全斷線。<br/><br/>
+</div></figure><section data-kind="重點"><p>核心原則 — 只回傳節點區段，不重寫整份
+n8n workflow JSON 裡，節點之間靠 id 與 connections 區段串聯。LLM 在整份重寫時極容易動到 ID 或漏掉 connection，你匯入後會發現節點全斷線。<br/><br/>
     要求 LLM「只回傳節點區段」+ 你在 n8n UI 上做替換，就是為了繞開這個坑。整個 connections 結構保持不動，只換節點本身的設定。<br/><br/>
-    若你確實需要新增或刪除節點（不是修改既有節點），connections 必須回到 n8n UI 上手動重接——UI 拖線 30 秒，LLM 寫錯一個 ID 你 debug 30 分鐘。</p></section></section><p data-kind="眉標">(07)</p><h2>步驟 4：匯入測試（全人工，約 10 分鐘）</h2><p data-kind="導言">Duplicate 已在第 3 章 step 6 做完，本步只 verify</p><p data-kind="導言">你從步驟 3 拿到 LLM 給的節點區段、在 n8n UI 替換進 -edit 複本之後，先確認複本本身健全，再點 Execute。三條硬指標任一不過，退回第 3 章 step 6 重做 Duplicate。</p><h3>4.1 — verify Duplicate 結果（三硬指標）</h3><p>在 n8n UI Workflows 列表找到 02-pdf-ai-rename-edit，點開，依序確認：</p><section data-kind="步驟" data-label="14"><h3>a</h3><p><strong>節點數與原版一致</strong><br/>
+    若你確實需要新增或刪除節點（不是修改既有節點），connections 必須回到 n8n UI 上手動重接——UI 拖線 30 秒，LLM 寫錯一個 ID 你 debug 30 分鐘。
+</p></section><p data-kind="眉標">(07)</p><h2>步驟 4：匯入測試（全人工，約 10 分鐘）</h2><p data-kind="導言">Duplicate 已在第 3 章 step 6 做完，本步只 verify</p><p data-kind="導言">你從步驟 3 拿到 LLM 給的節點區段、在 n8n UI 替換進 -edit 複本之後，先確認複本本身健全，再點 Execute。三條硬指標任一不過，退回第 3 章 step 6 重做 Duplicate。</p><h3>4.1 — verify Duplicate 結果（三硬指標）</h3><p>在 n8n UI Workflows 列表找到 02-pdf-ai-rename-edit，點開，依序確認：</p><section data-kind="步驟" data-label="14"><h3>a</h3><p><strong>節點數與原版一致</strong><br/>
         在原版開一個分頁對照數一遍。例如原版 5 個節點，-edit 也要是 5 個。
         驗收：兩個分頁節點數字相同
 </p></section><section data-kind="步驟" data-label="15"><h3>b</h3><p><strong>credentials 跟著來了</strong><br/>
@@ -1011,7 +1018,9 @@ PDF Text → Code → Write</pre>
 </p></section><section data-kind="步驟" data-label="16"><h3>c</h3><p><strong>Workflow 顯示未發布</strong><br/>
         Duplicate 預設未發布，但仍要肉眼確認。看 workflow 右上角是否顯示 Published；若未發布即可手動測試。
         驗收：右上角不是 Published（舊版介面可能顯示 Inactive 或灰色 OFF）
-</p></section><section data-kind="重點"><section data-kind="重點"><p>任一條不過 → 退回</p></section><section data-kind="重點"><p>退回第 3 章 step 6 重做 Duplicate，不要在不健全的複本上繼續跑。複本有問題，後面所有步驟的結果都不可信。</p></section></section><h3>4.2 — 準備測試樣本並執行</h3><section data-kind="步驟" data-label="1"><h3>準備 1 張測試 PDF</h3><p><br/>
+</p></section><section data-kind="重點"><p>任一條不過 → 退回
+退回第 3 章 step 6 重做 Duplicate，不要在不健全的複本上繼續跑。複本有問題，後面所有步驟的結果都不可信。
+</p></section><h3>4.2 — 準備測試樣本並執行</h3><section data-kind="步驟" data-label="1"><h3>準備 1 張測試 PDF</h3><p><br/>
         把 1 張你已經有的真實供應商發票（或任何舊合約 PDF 當煙霧測試）放到 /files/shared/pdf-inbox/。<br/>
 驗收：n8n UI 上 Read PDF 節點點 Execute Step 能列出這張 PDF
 </p></section><section data-kind="步驟" data-label="2"><h3>點 Execute Workflow</h3><p><br/>
@@ -1068,17 +1077,26 @@ PDF Text → Code → Write</pre>
 <em>「問題在 parameter 的 jsCode 第 3 行的 prompt 字串。第 3 行目前寫：const prompt = '請從以下發票文字抽取：供應商名稱、稅後金額...'；input panel 顯示 pdfTextPreview 的內容是『賣方：XX 公司，稅後合計：1234 元』。最小修改：第 3 行的『供應商名稱』改成『賣方公司全名』，『稅後金額』改成『稅後合計』。其他不動。」</em><br/><br/>
 <strong>三要素都有</strong>：(a) 指出具體欄位名 (b) 給出具體修改值 (c) 引用 input 內容當證據。
     </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>變體 X — 純機率判斷（最常見，要追問）</p></section><section data-kind="重點"><p><em>「這個錯誤訊息看起來是 Gemini API 沒有正確回傳預期格式。建議檢查 Code 節點的 prompt 寫法，可能要重新調整提示詞，或者考慮加上錯誤處理機制讓流程更穩定。」</em><br/><br/>
+</div></figure><section data-kind="重點"><p>變體 X — 純機率判斷（最常見，要追問）
+
+<em>「這個錯誤訊息看起來是 Gemini API 沒有正確回傳預期格式。建議檢查 Code 節點的 prompt 寫法，可能要重新調整提示詞，或者考慮加上錯誤處理機制讓流程更穩定。」</em><br/><br/>
 <strong>辨認訊號</strong>：出現「可能」「建議」「看起來」「或許」「考慮加上」+ 沒指具體欄位名 + 沒給具體新值。<br/>
 <strong>追問</strong>：「請告訴我具體是 prompt 的哪一行需要改、改成什麼新字串。不要建議『調整提示詞』，給我精確的修改。」
-    </p></section></section><section data-kind="重點"><section data-kind="重點"><p>變體 Y — 列多個可能根因（要追問）</p></section><section data-kind="重點"><p><em>「這個錯誤可能的原因有以下幾個：1. prompt 不夠精確，2. PDF 解析可能有問題，3. JSON.parse 失敗，4. fallback 邏輯沒處理某些邊界情況。不排除是綜合因素，建議逐一排除。」</em><br/><br/>
+    
+</p></section><section data-kind="重點"><p>變體 Y — 列多個可能根因（要追問）
+
+<em>「這個錯誤可能的原因有以下幾個：1. prompt 不夠精確，2. PDF 解析可能有問題，3. JSON.parse 失敗，4. fallback 邏輯沒處理某些邊界情況。不排除是綜合因素，建議逐一排除。」</em><br/><br/>
 <strong>辨認訊號</strong>：「可能的原因有以下幾個」+ 條列 3 條以上 + 結尾「不排除」「綜合因素」「建議逐一排除」。你不是工程師，沒有時間「逐一排除」。<br/>
 <strong>追問</strong>：「請看『錯誤訊息全文 + input panel』兩件事，<strong>只挑 1 個最可能的根因</strong>告訴我，並指出 parameter 的哪一行要改成什麼。如果你不確定，請告訴我『需要再給你哪個面板才能判斷』，不要列 4 個可能性讓我自己挑。」
-    </p></section></section><section data-kind="重點"><section data-kind="重點"><p>i</p></section><section data-kind="重點"><p><strong>變體 Z — LLM 反問要更多面板（合理，但回得對）</strong><br/>
+    
+</p></section><section data-kind="重點"><p>i
+
+<strong>變體 Z — LLM 反問要更多面板（合理，但回得對）</strong><br/>
 <em>「我需要再看一下：Read PDF 節點的 output 是否真的有 pdfTextPreview 欄位？不然光看 Code 節點的 input 我無法判斷是上游沒給對還是 Code 節點本身寫錯。」</em><br/><br/>
       這是好回應，不亂猜。但你要用「模板 4-延伸」：問 LLM「為什麼需要看這個——一句話」，並只給那 1 個節點對應的面板，<strong>不貼整份 workflow</strong>。<br/>
       模板 4-延伸：「你需要看上下游節點才能診斷？請告訴我你想看的是哪個節點的哪個面板，以及為什麼。我只貼那一個節點，不貼整份 workflow。」
-    </p></section></section><p data-kind="眉標">(06)</p><h2>步驟 6：收斂（最多 3 輪 + 全量執行）</h2><p data-kind="導言">你是把關人，每輪結束問自己「比上輪更近還是更遠」</p><p data-kind="導言">測試-回報-收斂這 3 步是「迴圈閥」：LLM 給的 JSON 是草稿，跑過真實樣本才是答案。每輪結束用下方可數 proxy 表決定「近 / 遠 / 持平」，不靠感覺判斷。</p><h3>6.1 — 可數 proxy 表：「近」vs「遠」判斷</h3><table>
+    
+</p></section><p data-kind="眉標">(06)</p><h2>步驟 6：收斂（最多 3 輪 + 全量執行）</h2><p data-kind="導言">你是把關人，每輪結束問自己「比上輪更近還是更遠」</p><p data-kind="導言">測試-回報-收斂這 3 步是「迴圈閥」：LLM 給的 JSON 是草稿，跑過真實樣本才是答案。每輪結束用下方可數 proxy 表決定「近 / 遠 / 持平」，不靠感覺判斷。</p><h3>6.1 — 可數 proxy 表：「近」vs「遠」判斷</h3><table>
 <thead>
 <tr>
 <th>指標</th>
@@ -1167,10 +1185,13 @@ PDF Text → Code → Write</pre>
 <div class="error-title">「LLM 把節點改名了，我不知道」</div>
 <div class="error-fix">步驟 3 替換到 n8n UI 後，<strong>用 Cmd+F 搜尋你便箋上記的「必保留節點名」</strong>——如果搜不到，代表 LLM 改名了，要回頭追問。</div>
 </div>
-</div></figure><p data-kind="眉標">(10)</p><h2>銜接下一頁</h2><p>6 步走完之後，下一頁是「10 條紅線」單頁聚焦：把整套教材的安全規範濃縮成一張清單，建議動手改 workflow 前先看一遍。特別注意紅線 1（credential）、紅線 6（範圍）、紅線 8（destructive）、紅線 9（不貼 secret 給 LLM）。</p><section data-kind="重點"><section data-kind="重點"><p>i</p></section><section data-kind="重點"><p><strong>如果你卡在步驟 3 LLM 一直給整份</strong>：用模板 3-追問（上方） + 第 5 章紅線 6<br/>
+</div></figure><p data-kind="眉標">(10)</p><h2>銜接下一頁</h2><p>6 步走完之後，下一頁是「10 條紅線」單頁聚焦：把整套教材的安全規範濃縮成一張清單，建議動手改 workflow 前先看一遍。特別注意紅線 1（credential）、紅線 6（範圍）、紅線 8（destructive）、紅線 9（不貼 secret 給 LLM）。</p><section data-kind="重點"><p>i
+
+<strong>如果你卡在步驟 3 LLM 一直給整份</strong>：用模板 3-追問（上方） + 第 5 章紅線 6<br/>
 <strong>如果你卡在錯誤一直收斂不了</strong>：去第 7 章看分流（先看訊息字串對哪一類）<br/>
 <strong>如果你的 workflow 有 destructive 節點</strong>：第 5 章紅線 8 必看（dry-run 流程）
-    </p></section></section></main>
+    
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/post-llm-2-flow.html">← 上一節：六步流程一頁就上手</a><a class="primary" href="../lessons/post-llm-5-redlines.html">下一節：10 條紅線 — 用 LLM 改 workflow 不能踩 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

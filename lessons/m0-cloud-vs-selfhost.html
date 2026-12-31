@@ -626,7 +626,9 @@ figure[data-kind="示意"] li strong.self,figure[data-kind="互動"] li strong.s
 <strong>優勢</strong>：<strong>可直接處理掛載的本機檔案</strong>、可選本地 LLM；資料邊界由你依流程設定
       </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>兩種<strong>都是 n8n</strong>（同一套 workflow 設計、同樣的節點、同樣的 Expression 語法）。學員回家可隨時切換 — 本機跑通的 workflow JSON 可直接 import 到 Cloud；反之亦然（除非用了「本機檔案 / 本地 LLM」這類 Cloud 做不到的功能）。</p></section></section><p data-kind="眉標">(02) 11 維度誠實對比</p><h2>把優劣都攤開</h2><table>
+</div></figure><section data-kind="重點"><p>💡
+兩種<strong>都是 n8n</strong>（同一套 workflow 設計、同樣的節點、同樣的 Expression 語法）。學員回家可隨時切換 — 本機跑通的 workflow JSON 可直接 import 到 Cloud；反之亦然（除非用了「本機檔案 / 本地 LLM」這類 Cloud 做不到的功能）。
+</p></section><p data-kind="眉標">(02) 11 維度誠實對比</p><h2>把優劣都攤開</h2><table>
 <thead><tr><th>維度</th><th>n8n Cloud</th><th>Docker 自架（本課程）</th></tr></thead>
 <tbody>
 <tr><td>執行次數限制</td><td>依 Cloud 方案的 execution 額度與規則</td><td>不採同一套 execution 計算方式，但受主機效能、設定與外部 API 額度影響</td></tr>
@@ -641,10 +643,14 @@ figure[data-kind="示意"] li strong.self,figure[data-kind="互動"] li strong.s
 <tr><td>Enterprise feature</td><td>Pro/Enterprise 有 SSO / RBAC / audit logs / external secrets</td><td>Community Edition 沒（要 Enterprise license）</td></tr>
 <tr><td>適合誰</td><td>純雲端業務 / 不處理本機檔 / 不在乎月費 / 想省維運心力</td><td>要處理本機檔 / 處理機密資料 / 高量場景 / 有技術能力</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>⚖️</p></section><section data-kind="重點"><p><strong>看到這裡你會發現</strong>：兩條都各有強弱項。Cloud 在「零維運 + 開箱即用 + 企業 feature」贏；self-host 在「可掛載本機檔案 / 可選本地 LLM / 不採 Cloud 同一套 execution 計算」贏。沒有「全面比較好」的選擇。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>self-host 隱私分層（重要釐清）</strong>：<br/>
+</table><section data-kind="重點"><p>⚖️
+<strong>看到這裡你會發現</strong>：兩條都各有強弱項。Cloud 在「零維運 + 開箱即用 + 企業 feature」贏；self-host 在「可掛載本機檔案 / 可選本地 LLM / 不採 Cloud 同一套 execution 計算」贏。沒有「全面比較好」的選擇。
+</p></section><section data-kind="重點"><p>🚨
+<strong>self-host 隱私分層（重要釐清）</strong>：<br/>
 <strong>Layer 1（預設 Lite Pack 設置）</strong> — workflow + 檔案 binary 在你電腦，但呼叫 Gemini API / Telegram 時 prompt 內容 / 訊息會送對應服務。<strong>解決「檔案不用上傳中轉」</strong>，不解決「資料零外傳」。<br/><br/>
 <strong>Layer 2（完整零外傳）</strong> — 所有 AI 換本機 Ollama + 不用 Telegram + 不對外 webhook。<strong>真正資料零外傳</strong>，但要走 <a href="m0-local-llm-guide.html">m0-local-llm-guide 補充章節</a>。<br/><br/>
-<strong>本課程 Lite Pack 預設是 Layer 1</strong>。對「檔案處理自動化、資料分類整理」這類需求，先用本機檔案基線，再判斷哪些欄位可送 Gemini。要處理合約 / NDA / 員工 PII，才評估 Layer 2 本地 LLM，並同步檢查日誌、備份與其他節點。</p></section></section><p data-kind="眉標">(03) 為什麼本課程選 self-host</p><h2>3 件 Cloud 真的做不到的事</h2><p data-kind="導言">不是因為「零軟體費」</p><p data-kind="導言">誠實說：你付的是電費 + 你的時間維運成本，不是 0 成本。本課程選 Docker 自架的原因是 Cloud 真的做不到下面 3 件事，剛好對應大部分學員（教育工作者 / 顧問 / 行銷企劃 / 課程設計師）的真實業務需求。</p><ol>
+<strong>本課程 Lite Pack 預設是 Layer 1</strong>。對「檔案處理自動化、資料分類整理」這類需求，先用本機檔案基線，再判斷哪些欄位可送 Gemini。要處理合約 / NDA / 員工 PII，才評估 Layer 2 本地 LLM，並同步檢查日誌、備份與其他節點。
+</p></section><p data-kind="眉標">(03) 為什麼本課程選 self-host</p><h2>3 件 Cloud 真的做不到的事</h2><p data-kind="導言">不是因為「零軟體費」</p><p data-kind="導言">誠實說：你付的是電費 + 你的時間維運成本，不是 0 成本。本課程選 Docker 自架的原因是 Cloud 真的做不到下面 3 件事，剛好對應大部分學員（教育工作者 / 顧問 / 行銷企劃 / 課程設計師）的真實業務需求。</p><ol>
 <li>
 <strong>可直接處理掛載的本機檔案</strong>（核心優勢）— 課程 14 個 workflow 中 6 個（#02 PDF 改名 / #03 批次 dual-path / #10 客戶資料夾 / #11 CSV 清洗 / #12 知識庫 / #13 營運 CSV）都要讀寫本機資料夾。
       <br/><br/>
@@ -685,13 +691,19 @@ figure[data-kind="示意"] li strong.self,figure[data-kind="互動"] li strong.s
       <br/>→ self-host（先在本機處理掛載檔案）+ <strong>本地 LLM Ollama</strong>（可降低 prompt 內容送雲範圍）。詳見 <a href="m0-local-llm-guide.html">m0-local-llm-guide</a>。Layer 1（用 Gemini）會把文件內容送 Google，不適合未經核准的機密場景。</li>
 <li><strong>SELF-HOST</strong> 處理一般檔案（公開資料 / 內部紀錄 / 客戶報表）+ 想避免 Drive 中轉麻煩
       <br/>→ self-host + Gemini（Layer 1）就夠用。檔案 binary 始終在你硬碟，AI 看 prompt 內容不算機密外洩。本課程預設這條。</li>
-</ol><p data-kind="眉標">(05) 兩條路徑切換</p><h2>先 Cloud 試水溫、量大後遷 self-host 可以嗎？</h2><p>可以，而且是合理路徑。n8n workflow JSON 在 Cloud 跟 self-host 是同一套格式，可直接 export / import 互通。常見遷移流程：</p><section data-kind="重點"><section data-kind="重點"><p>🔄</p></section><section data-kind="重點"><p><strong>從 Cloud 遷到 self-host</strong>：<br/>
+</ol><p data-kind="眉標">(05) 兩條路徑切換</p><h2>先 Cloud 試水溫、量大後遷 self-host 可以嗎？</h2><p>可以，而且是合理路徑。n8n workflow JSON 在 Cloud 跟 self-host 是同一套格式，可直接 export / import 互通。常見遷移流程：</p><section data-kind="重點"><p>🔄
+<strong>從 Cloud 遷到 self-host</strong>：<br/>
     1. Cloud n8n 介面 → Workflows → 選要遷的 → Download（拿到 .json）<br/>
     2. 本機 self-host n8n 介面 → Workflows → Import from File<br/>
     3. Credentials 在 Cloud 是加密儲存，要在 self-host 重設（這裡不能直接搬）<br/>
     4. 測試跑通後 Cloud 端關掉<br/>
 <br/>
-<strong>反向（self-host → Cloud）</strong>：同樣方式，但要注意本機檔讀寫節點（Read/Write Files）在 Cloud 跑不起來，必須換成 Google Drive / S3 等雲端儲存節點。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>📌</p></section><section data-kind="重點"><p><strong>務實建議</strong>：本課程學完後，如果你發現你的業務根本不需要本機檔 / 本地 LLM / 高量，下個月就可以遷 Cloud 省維運心力。learn → 評估 → 切換 是健康的工程選擇。</p></section></section><p data-kind="眉標">總結</p><h2>不藏優劣的選擇</h2><p>本課程選 Docker self-host 的核心理由很單純：<strong>對 Make 學員，「本機檔案不用上傳就能處理」是真實業務痛點解方</strong>。Make + Cloud n8n 都要先把 PDF / CSV / 客戶檔案上傳 Google Drive 中轉，多 2-3 步驟、ops 翻倍、失去本機資料夾整潔度。self-host 直接讀寫本機資料夾，學員的工作節奏不被打斷。</p><p>至於「資料隱私」，要誠實分清楚 2 件事：<strong>「檔案不上傳」是 Layer 1（Lite Pack 預設達成）</strong>，<strong>「資料零外傳」是 Layer 2（要再走本地 LLM 銜接）</strong>。對「客戶 NDA / 員工 PII / 商業戰略」場景才需要 Layer 2；一般檔案處理 Layer 1 已夠用。</p><p>如果你看完上面決策表，發現「我業務真的純雲端 + 不碰本機檔 + 在乎維運心力」，那 n8n Cloud 是更合理的選擇 — 不用為了「課程選 self-host」勉強自己學 Docker。課程剩下的內容（14 個 workflow 設計拆解）都是「自動化通用思考方法」，不管你最後用 Cloud 或 self-host，這些 workflow design pattern 都帶走。</p><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>看完了？回 <a href="index.html">課程首頁</a>挑你要走的路徑（M0 快速 60-90 分鐘 / Module 1-4 完整 9.5h）。或者直接 <a href="m0-workflow-tour.html">看 14 個 workflow 設計拆解</a>，這些設計選擇 Cloud / self-host 都通用。</p></section></section></main>
+<strong>反向（self-host → Cloud）</strong>：同樣方式，但要注意本機檔讀寫節點（Read/Write Files）在 Cloud 跑不起來，必須換成 Google Drive / S3 等雲端儲存節點。
+</p></section><section data-kind="重點"><p>📌
+<strong>務實建議</strong>：本課程學完後，如果你發現你的業務根本不需要本機檔 / 本地 LLM / 高量，下個月就可以遷 Cloud 省維運心力。learn → 評估 → 切換 是健康的工程選擇。
+</p></section><p data-kind="眉標">總結</p><h2>不藏優劣的選擇</h2><p>本課程選 Docker self-host 的核心理由很單純：<strong>對 Make 學員，「本機檔案不用上傳就能處理」是真實業務痛點解方</strong>。Make + Cloud n8n 都要先把 PDF / CSV / 客戶檔案上傳 Google Drive 中轉，多 2-3 步驟、ops 翻倍、失去本機資料夾整潔度。self-host 直接讀寫本機資料夾，學員的工作節奏不被打斷。</p><p>至於「資料隱私」，要誠實分清楚 2 件事：<strong>「檔案不上傳」是 Layer 1（Lite Pack 預設達成）</strong>，<strong>「資料零外傳」是 Layer 2（要再走本地 LLM 銜接）</strong>。對「客戶 NDA / 員工 PII / 商業戰略」場景才需要 Layer 2；一般檔案處理 Layer 1 已夠用。</p><p>如果你看完上面決策表，發現「我業務真的純雲端 + 不碰本機檔 + 在乎維運心力」，那 n8n Cloud 是更合理的選擇 — 不用為了「課程選 self-host」勉強自己學 Docker。課程剩下的內容（14 個 workflow 設計拆解）都是「自動化通用思考方法」，不管你最後用 Cloud 或 self-host，這些 workflow design pattern 都帶走。</p><section data-kind="重點"><p>🎯
+看完了？回 <a href="index.html">課程首頁</a>挑你要走的路徑（M0 快速 60-90 分鐘 / Module 1-4 完整 9.5h）。或者直接 <a href="m0-workflow-tour.html">看 14 個 workflow 設計拆解</a>，這些設計選擇 Cloud / self-host 都通用。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../index.html">← 課程總目錄</a><a class="primary" href="../lessons/m0-install-mac.html">下一節：從零在 Mac 安裝 Lite Pack：60-90 分鐘建立可驗證環境 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

@@ -607,7 +607,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div><span>理解 JSON 數據結構，學會基礎數據提取與 Prompting 技巧</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>透過 Cloudflare Tunnel 讓 Make、Google Forms 等雲端服務能觸達本機 n8n</span></div>
 </div></figure><p data-kind="眉標">Foundation · 1.1</p><h2>n8n 本機環境建置：<em>Make 的本機執行搭檔</em></h2><p>你已經學會用 Make 串接雲端服務，但雲端自動化服務通常不能直接讀取你電腦裡的資料夾或檔案。本課程教你用 Docker Desktop + Compose 在自己電腦跑 n8n（Community Edition self-host），讓本機工作流能處理檔案。這不代表零成本：主機、電費、備份、升級、API、授權與維運責任都要先評估；方案與條款也要以開課時的官方規則為準。</p><p>n8n 的節點式介面與 Make 的 Scenario 設計理念相似，已有 Make 基礎的你上手會很快。核心差異在於：n8n 跑在你的電腦裡，需要存取本機資料夾、大量迴圈或降低雲端動作次數的任務，可評估交給 n8n 處理；主機資源、維護與外部 API 用量仍要一併評估。</p><section data-kind="重點"><p>💡
-</p><section data-kind="重點"><p><strong>Make vs n8n 定位：</strong>兩者各有分工。Make 擅長雲端服務整合與事件觸發；n8n 擅長本機執行、複雜邏輯與大量批次處理。本課程的目標就是讓兩者協同運作。</p></section></section><figure data-kind="互動" data-value="lessons/module1.html#1"><div class="concept-grid">
+<strong>Make vs n8n 定位：</strong>兩者各有分工。Make 擅長雲端服務整合與事件觸發；n8n 擅長本機執行、複雜邏輯與大量批次處理。本課程的目標就是讓兩者協同運作。
+</p></section><figure data-kind="互動" data-value="lessons/module1.html#1"><div class="concept-grid">
 <a class="concept-card" href="m1-1-setup.html" onmouseout="this.style.transform='';this.style.boxShadow=''" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.08)'" style="text-decoration:none;color:inherit;display:block;transition:transform .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">n8n 本機環境建置 <span aria-hidden="true">→</span></div>
@@ -627,7 +628,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="analogy-label">生活類比 ANALOGY</div>
 <p class="analogy-text">想像 n8n 是你家裡的工作人員，但家裡沒有門牌，外面的快遞（Make、Google Forms）根本不知道要送到哪裡。Cloudflare Tunnel 就是幫你在家門口掛上一個「專屬收件地址」——快遞送到這個地址，任務就會自動轉進你家裡的 n8n，立刻開始處理。</p>
 </div></figure><section data-kind="重點"><p>🔗
-</p><section data-kind="重點"><p><strong>先確認成本與技術責任：</strong>Cloudflare Tunnel 的功能與方案依當前規則；本課程會示範測試入口，但你仍要確認帳號、公開網址、網路與存取控制。它讓 Make 與 n8n 有機會溝通；可依環境選用，也需要承擔公開入口的安全管理。</p></section></section><figure data-kind="互動" data-value="lessons/module1.html#2"><div class="concept-grid">
+<strong>先確認成本與技術責任：</strong>Cloudflare Tunnel 的功能與方案依當前規則；本課程會示範測試入口，但你仍要確認帳號、公開網址、網路與存取控制。它讓 Make 與 n8n 有機會溝通；可依環境選用，也需要承擔公開入口的安全管理。
+</p></section><figure data-kind="互動" data-value="lessons/module1.html#2"><div class="concept-grid">
 <a class="concept-card" href="m1-2-tunnel.html" onmouseout="this.style.transform='';this.style.boxShadow=''" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.08)'" style="text-decoration:none;color:inherit;display:block;transition:transform .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">Cloudflare Quick Tunnel 設定 <span aria-hidden="true">→</span></div>
@@ -644,7 +646,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="concept-desc">為不同 Workflow 設定不同的 Public Hostname，有效區隔測試與正式流程。</div>
 </a>
 </div></figure><p data-kind="眉標">Data Essentials · 1.3</p><h2>JSON 基礎：<em>自動化數據流的骨幹</em></h2><p>在自動化流程中，數據以 JSON 格式傳輸是常態。本節將帶你深入理解 JSON 的核心結構，包括物件與陣列的組織方式。掌握 JSON 是駕馭 n8n 的關鍵，它決定了你能否高效地提取、轉換與應用數據，讓自動化工作流程順暢無阻。</p><p>你將學習如何從複雜的 JSON 結構中精準提取所需資訊，並結合 Prompting 技巧，確保 AI 輸出的結果能被後續節點正確解讀。例如，要求 AI 回傳 {"vendor": "廠商A", "amount": 50000} 而非自由格式文字。</p><section data-kind="重點"><p>📚
-</p><section data-kind="重點"><p><strong>JSON 是通用語言：</strong>幾乎所有現代網路服務（API、Webhook、資料庫）都使用 JSON 格式傳輸數據。掌握它，等於掌握了自動化世界的共同語言。</p></section></section><figure data-kind="互動" data-value="lessons/module1.html#3"><div class="concept-grid">
+<strong>JSON 是通用語言：</strong>幾乎所有現代網路服務（API、Webhook、資料庫）都使用 JSON 格式傳輸數據。掌握它，等於掌握了自動化世界的共同語言。
+</p></section><figure data-kind="互動" data-value="lessons/module1.html#3"><div class="concept-grid">
 <a class="concept-card" href="m1-3-json.html" onmouseout="this.style.transform='';this.style.boxShadow=''" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.08)'" style="text-decoration:none;color:inherit;display:block;transition:transform .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">JSON 完整入門 <span aria-hidden="true">→</span></div>

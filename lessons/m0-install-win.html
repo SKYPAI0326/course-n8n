@@ -587,13 +587,21 @@ figure[data-kind="示意"] .copy-btn.ok,figure[data-kind="互動"] .copy-btn.ok{
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第零章 · 0-3</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">M0 · QUICKSTART · WINDOWS</p><h1>從零在 Windows 安裝 Lite Pack：60-120 分鐘建立可驗證環境</h1><p data-kind="導言">這是「先用後學」路線的 Windows 入口頁。Windows 比 Mac 多一層 WSL2（Windows Subsystem for Linux 2）— Docker Desktop 在 Windows 跑容器需要 WSL2 當底層，本頁會帶你裝完。請先確認 64-bit Windows 10 22H2 build 19045 或 Windows 11 23H2 build 22631 以上、CPU 支援 SLAT、BIOS／UEFI 虛擬化已啟用；Home 版可走 WSL2 Linux containers（不用 Pro）。完成後可匯入同一組 14 個參考 workflow，其中 13 個是核心驗證流程，#09 Gmail 分類是需要 OAuth 的進階選修；未設定 Gmail 時可先跳過。</p><section data-kind="重點"><section data-kind="重點"><p>🧭</p></section><section data-kind="重點"><p><strong>先做入場 Gate，再開始安裝：</strong>若工作管理員看不到「虛擬化：已啟用」、WSL 版本低於 2.1.5，或公司電腦不允許重開機／啟用 Windows 功能，先回到 <a href="m1-1-overview.html">1.1.0 參與門檻頁</a>，安排借用機、遠端備援或 IT 處理。</p></section></section><figure data-kind="示意"><div class="outcomes">
+<main data-正文="" id="main"><p data-kind="眉標">M0 · QUICKSTART · WINDOWS</p><h1>從零在 Windows 安裝 Lite Pack：60-120 分鐘建立可驗證環境</h1><p data-kind="導言">這是「先用後學」路線的 Windows 入口頁。Windows 比 Mac 多一層 WSL2（Windows Subsystem for Linux 2）— Docker Desktop 在 Windows 跑容器需要 WSL2 當底層，本頁會帶你裝完。請先確認 64-bit Windows 10 22H2 build 19045 或 Windows 11 23H2 build 22631 以上、CPU 支援 SLAT、BIOS／UEFI 虛擬化已啟用；Home 版可走 WSL2 Linux containers（不用 Pro）。完成後可匯入同一組 14 個參考 workflow，其中 13 個是核心驗證流程，#09 Gmail 分類是需要 OAuth 的進階選修；未設定 Gmail 時可先跳過。</p><section data-kind="重點"><p>🧭
+<strong>先做入場 Gate，再開始安裝：</strong>若工作管理員看不到「虛擬化：已啟用」、WSL 版本低於 2.1.5，或公司電腦不允許重開機／啟用 Windows 功能，先回到 <a href="m1-1-overview.html">1.1.0 參與門檻頁</a>，安排借用機、遠端備援或 IT 處理。
+</p></section><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
 <div class="outcome-item">能在 Windows 10/11 從零安裝 WSL2 + Docker Desktop + n8n 並完成首次設定</div>
 <div class="outcome-item">能執行 setup-wizard.bat；Gemini API key 為必要條件，Telegram 金鑰只在選擇通知分支時準備</div>
 <div class="outcome-item">能在自己電腦上選 1 個基準 demo workflow 驗證輸出；其餘案例依憑證、權限與環境選做</div>
-</div></figure><p data-kind="眉標">(00) STEP ZERO · 重灌學員必做｜新手跳過</p><h2>先把 Windows 上既有的 n8n / Docker 殘留清乾淨</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">如果你以前裝過 n8n（自己摸索、跟別的教學、舊版 Desktop App），這次重灌會撞 port、撞 volume、撞 cloudflared process — 新跑的 n8n 啟動失敗或行為怪異 90% 是這個原因。把舊的全清掉再從新版下手，比邊裝邊修快得多。</p><section data-kind="重點"><section data-kind="重點"><p>🆕</p></section><section data-kind="重點"><p><strong>完全沒裝過 Docker / WSL2 / n8n 的新手？</strong>步驟 0 內所有指令都需要 Docker + WSL2（如 docker info / docker rm）。<strong>請直接跳到 <a href="#phaseA">Phase A</a> 從零裝</strong>，裝完不用回來做步驟 0（你電腦本來就乾淨無殘留）。步驟 0 是「以前裝過 n8n / 跟過別的教學留下殘留」的學員才需要做的歸零步驟。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>會清掉</strong>：所有 n8n / postgres container + volume + network、cloudflared 殘留 process、所有 starter-kit / lite-pack 解壓資料夾、所有殘留 zip。<br/><strong>不會動到</strong>：Docker Desktop 本身、Docker image cache（重灌會直接拿 cache，不重新下載 GB 級 image）、WSL2 本身、Telegram bot、Gemini API key、Cloudflare 帳號（這些都在雲端）。</p></section></section><section data-kind="步驟" data-label="1"><h3>STEP 0-1</h3><p>打開 PowerShell（系統管理員權限）
-</p><p>左下角搜尋「PowerShell」→ <strong>右鍵 →「以系統管理員身分執行」</strong>。後面所有指令都在這個視窗跑。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>不用系統管理員的 PowerShell 也能跑大部分指令，但 cloudflared service 卸載必須要管理員權限。一次開好省事。</p></section></section></section><section data-kind="步驟" data-label="2"><h3>STEP 0-2</h3><p>確認 Docker Desktop 在跑
+</div></figure><p data-kind="眉標">(00) STEP ZERO · 重灌學員必做｜新手跳過</p><h2>先把 Windows 上既有的 n8n / Docker 殘留清乾淨</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">如果你以前裝過 n8n（自己摸索、跟別的教學、舊版 Desktop App），這次重灌會撞 port、撞 volume、撞 cloudflared process — 新跑的 n8n 啟動失敗或行為怪異 90% 是這個原因。把舊的全清掉再從新版下手，比邊裝邊修快得多。</p><section data-kind="重點"><p>🆕
+<strong>完全沒裝過 Docker / WSL2 / n8n 的新手？</strong>步驟 0 內所有指令都需要 Docker + WSL2（如 docker info / docker rm）。<strong>請直接跳到 <a href="#phaseA">Phase A</a> 從零裝</strong>，裝完不用回來做步驟 0（你電腦本來就乾淨無殘留）。步驟 0 是「以前裝過 n8n / 跟過別的教學留下殘留」的學員才需要做的歸零步驟。
+</p></section><section data-kind="重點"><p>⚠️
+<strong>會清掉</strong>：所有 n8n / postgres container + volume + network、cloudflared 殘留 process、所有 starter-kit / lite-pack 解壓資料夾、所有殘留 zip。<br/><strong>不會動到</strong>：Docker Desktop 本身、Docker image cache（重灌會直接拿 cache，不重新下載 GB 級 image）、WSL2 本身、Telegram bot、Gemini API key、Cloudflare 帳號（這些都在雲端）。
+</p></section><section data-kind="步驟" data-label="1"><h3>STEP 0-1</h3><p>打開 PowerShell（系統管理員權限）
+</p><p>左下角搜尋「PowerShell」→ <strong>右鍵 →「以系統管理員身分執行」</strong>。後面所有指令都在這個視窗跑。</p><section data-kind="重點"><p>💡
+不用系統管理員的 PowerShell 也能跑大部分指令，但 cloudflared service 卸載必須要管理員權限。一次開好省事。
+</p></section></section><section data-kind="步驟" data-label="2"><h3>STEP 0-2</h3><p>確認 Docker Desktop 在跑
 </p><p>桌面右下角工具列應有鯨魚 icon（不再動畫表示就緒）。沒安裝跳到 Phase A 先裝。</p><pre data-kind="複製">docker info | Out-Null
 if ($?) { Write-Host "✅ Docker daemon 正常" -ForegroundColor Green } else { Write-Host "❌ 先打開 Docker Desktop" -ForegroundColor Red }</pre></section><section data-kind="步驟" data-label="3"><h3>STEP 0-3</h3><p>清掉所有 n8n / postgres container + volume + network
 </p><pre data-kind="複製"># 用 docker compose down -v 走正規路徑（如果 starter-kit 還在）
@@ -619,10 +627,11 @@ Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 2
 $still = Get-Process cloudflared -ErrorAction SilentlyContinue
 if ($still) { Write-Host "⚠️ 還有殘留 cloudflared，看下方 service 卸載" -ForegroundColor Yellow }
-else { Write-Host "✅ cloudflared 已清乾淨" -ForegroundColor Green }</pre><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p>如果以前裝過 cloudflared service install 的 Windows service，需要卸載：
+else { Write-Host "✅ cloudflared 已清乾淨" -ForegroundColor Green }</pre><section data-kind="重點"><p>⚠️
+如果以前裝過 cloudflared service install 的 Windows service，需要卸載：
           </p><pre data-kind="複製">cloudflared service uninstall 2&gt;$null
 sc.exe delete cloudflared 2&gt;$null
-Get-Service cloudflared -ErrorAction SilentlyContinue</pre><p>最後一行如果回 Cannot find any service 表示已卸載乾淨。</p></section></section></section><section data-kind="步驟" data-label="5"><h3>STEP 0-5</h3><p>刪所有解壓資料夾 + 殘留 zip
+Get-Service cloudflared -ErrorAction SilentlyContinue</pre><p>最後一行如果回 Cannot find any service 表示已卸載乾淨。</p></section></section><section data-kind="步驟" data-label="5"><h3>STEP 0-5</h3><p>刪所有解壓資料夾 + 殘留 zip
 </p><pre data-kind="複製"># 含 Windows 防覆蓋產生的 starter-kit (1) / (2)
 Remove-Item "$env:USERPROFILE\Downloads\n8n-starter-kit*" -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item "$env:USERPROFILE\Desktop\n8n-starter-kit*" -Recurse -Force -ErrorAction SilentlyContinue
@@ -648,25 +657,37 @@ Write-Host "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的�
 </p></section><p data-kind="眉標">(01) PHASE A</p><h2>WSL2 + Docker Desktop + n8n 啟動（30-60 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">先確認 / 安裝 WSL2（Docker Desktop 在 Windows 的底層），裝 Docker Desktop，下載 starter-kit zip，雙擊 start.bat 把 n8n 跑起來，建立 Owner Account。完成後瀏覽器打開 localhost:5678 看到 n8n 主介面。</p><section data-kind="步驟" data-label="7"><h3>A1</h3><p>安裝 / 確認 WSL2
 </p><p>系統管理員 PowerShell 跑：</p><pre data-kind="複製">wsl --status
 wsl --version</pre><p>如果回 'wsl' 不是內部或外部命令 或顯示版本 1，跑安裝指令：</p><pre data-kind="複製">wsl --install
-wsl --set-default-version 2</pre><p>跑完<strong>重開機</strong>（Windows 強制要求）。重開後再回來繼續 A2。</p><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p>如果 wsl --install 跳「主機板設定 BIOS Virtualization 沒開」→ 重開進 BIOS 找 <strong>Virtualization Technology / VT-x / SVM</strong> 設成 Enabled 再回來。沒這選項代表你 CPU 不支援虛擬化（極舊 CPU），這種情況本課程整體不適用。</p></section></section></section><section data-kind="步驟" data-label="8"><h3>A2</h3><p>安裝 Docker Desktop
+wsl --set-default-version 2</pre><p>跑完<strong>重開機</strong>（Windows 強制要求）。重開後再回來繼續 A2。</p><section data-kind="重點"><p>⚠️
+如果 wsl --install 跳「主機板設定 BIOS Virtualization 沒開」→ 重開進 BIOS 找 <strong>Virtualization Technology / VT-x / SVM</strong> 設成 Enabled 再回來。沒這選項代表你 CPU 不支援虛擬化（極舊 CPU），這種情況本課程整體不適用。
+</p></section></section><section data-kind="步驟" data-label="8"><h3>A2</h3><p>安裝 Docker Desktop
 </p><p>到 <strong>https://www.docker.com/products/docker-desktop/</strong> 下載 Windows 版（會自動偵測 64-bit）。</p><p>下載 Docker Desktop Installer.exe → 雙擊 → 預設選項全打勾（特別注意「Use WSL 2 instead of Hyper-V」要打勾）→ 安裝完重開機。</p><p>重開後第一次啟動 Docker Desktop：</p><ol>
 <li>同意服務條款</li>
 <li>跳註冊頁可以跳過（不註冊也能用本課程所有功能）</li>
 <li>等鯨魚 icon 不再動畫表示就緒</li>
 </ol><p>驗證安裝：PowerShell 跑 docker --version 應顯示版本號。</p></section><section data-kind="步驟" data-label="9"><h3>A3</h3><p>下載 n8n-starter-kit.zip
 <a href="../assets/n8n-starter-kit.zip?v=1.1.0">⬇ 下載 n8n-starter-kit.zip（n8n 本機環境試跑包）</a>
-</p><p>下載後在檔案總管 Downloads 找到 zip → 右鍵「全部解壓縮」→ 解壓到同層 C:\Users\&lt;你的名字&gt;\Downloads\n8n-starter-kit\。</p><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p>Windows 解壓預設會多一層資料夾（n8n-starter-kit\n8n-starter-kit\）。需要把內層的東西搬到外層，最終結構應為 Downloads\n8n-starter-kit\start.bat（start.bat 直接在資料夾底下）。</p></section></section></section><section data-kind="步驟" data-label="10"><h3>A4</h3><p>Windows SmartScreen 解鎖 .bat
+</p><p>下載後在檔案總管 Downloads 找到 zip → 右鍵「全部解壓縮」→ 解壓到同層 C:\Users\&lt;你的名字&gt;\Downloads\n8n-starter-kit\。</p><section data-kind="重點"><p>⚠️
+Windows 解壓預設會多一層資料夾（n8n-starter-kit\n8n-starter-kit\）。需要把內層的東西搬到外層，最終結構應為 Downloads\n8n-starter-kit\start.bat（start.bat 直接在資料夾底下）。
+</p></section></section><section data-kind="步驟" data-label="10"><h3>A4</h3><p>Windows SmartScreen 解鎖 .bat
 </p><p>Windows Defender SmartScreen 對網路下載的 .bat 會擋。處理方法：</p><ol>
 <li>檔案總管進 Downloads\n8n-starter-kit\</li>
 <li>對 start.bat <strong>右鍵 → 內容</strong></li>
 <li>對話框最下方看到「安全性：這個檔案來自其他電腦，可能被封鎖」 → 勾「<strong>解除封鎖</strong>」 → 確定</li>
 <li>對 stop.bat / update.bat / tunnel-quick.bat 重複</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>如果右鍵「內容」沒看到「安全性」那欄表示這台 Windows 沒擋（少見），直接跳 A5。</p></section></section></section><section data-kind="步驟" data-label="11"><h3>A5</h3><p>第一次雙擊 start.bat（建 .env）
-</p><p>檔案總管雙擊 start.bat。第一次會自動把 .env.example 複製成 .env 並打開記事本讓你編輯。</p><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>改密碼</strong>：把 POSTGRES_PASSWORD=please_change_me_to_a_strong_password 那行的值改成自己的強密碼（至少 16 字元、混合英數字符），存檔關閉。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>不要再改第二次</strong>：Postgres 密碼第一次寫進 volume 之後，之後改 .env 不會自動同步，會造成「password authentication failed」。設好就不要再改。</p></section></section></section><section data-kind="步驟" data-label="12"><h3>A6</h3><p>再次雙擊 start.bat（真的啟動）
+</ol><section data-kind="重點"><p>💡
+如果右鍵「內容」沒看到「安全性」那欄表示這台 Windows 沒擋（少見），直接跳 A5。
+</p></section></section><section data-kind="步驟" data-label="11"><h3>A5</h3><p>第一次雙擊 start.bat（建 .env）
+</p><p>檔案總管雙擊 start.bat。第一次會自動把 .env.example 複製成 .env 並打開記事本讓你編輯。</p><section data-kind="重點"><p>⚠️
+<strong>改密碼</strong>：把 POSTGRES_PASSWORD=please_change_me_to_a_strong_password 那行的值改成自己的強密碼（至少 16 字元、混合英數字符），存檔關閉。
+</p></section><section data-kind="重點"><p>🚨
+<strong>不要再改第二次</strong>：Postgres 密碼第一次寫進 volume 之後，之後改 .env 不會自動同步，會造成「password authentication failed」。設好就不要再改。
+</p></section></section><section data-kind="步驟" data-label="12"><h3>A6</h3><p>再次雙擊 start.bat（真的啟動）
 </p><p>會拉 Docker image + 啟動 container。<strong>首次需 1-5 分鐘下載 postgres / n8n image</strong>。命令提示字元視窗每 10 秒輸出進度。</p><p data-kind="看到">預期看到（成功）</p><p data-kind="看到">
         命令提示字元顯示 ✅ n8n 已啟動：http://localhost:5678，瀏覽器自動開到 n8n 主介面。
       
-</p><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p>如果跳「Port 5678 已被佔用」或「postgres 認證失敗」對話框，按對話框內的修補按鈕（停掉並重啟 / 重置並重啟）。</p></section></section></section><section data-kind="步驟" data-label="13"><h3>A7</h3><p>建立 n8n Owner Account
+</p><section data-kind="重點"><p>⚠️
+如果跳「Port 5678 已被佔用」或「postgres 認證失敗」對話框，按對話框內的修補按鈕（停掉並重啟 / 重置並重啟）。
+</p></section></section><section data-kind="步驟" data-label="13"><h3>A7</h3><p>建立 n8n Owner Account
 </p><p>瀏覽器（用 <strong>Chrome / Firefox / Edge</strong>，不要用 IE）開 http://localhost:5678。</p><ol>
 <li>Email：填你的（任意，不會驗證）</li>
 <li>密碼：自定（至少 8 字元含大小寫與數字）</li>
@@ -681,12 +702,16 @@ wsl --set-default-version 2</pre><p>跑完<strong>重開機</strong>（Windows �
 
 
 
-</p><p data-kind="眉標">(02) PHASE B</p><h2>Lite Pack 一鍵安裝（10 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這一階段用 setup-wizard 把 14 個 workflow 匯入 n8n。執行 wizard 前，n8n 必須已啟動，而且一定要準備 Gemini API key；Telegram 是選配，Gmail OAuth 只在要執行 #09 時才需要。wizard 會依你的選擇建立 1 或 2 個 credentials，Gemini smoke test 必做，Telegram smoke test 只在啟用 Telegram 時執行。</p><section data-kind="重點"><section data-kind="重點"><p>📋</p></section><section data-kind="重點"><p><strong>事前準備</strong>：Gemini 是必要條件；Telegram 只有在你要測試通知 workflow 時才需要。<br/>
+</p><p data-kind="眉標">(02) PHASE B</p><h2>Lite Pack 一鍵安裝（10 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這一階段用 setup-wizard 把 14 個 workflow 匯入 n8n。執行 wizard 前，n8n 必須已啟動，而且一定要準備 Gemini API key；Telegram 是選配，Gmail OAuth 只在要執行 #09 時才需要。wizard 會依你的選擇建立 1 或 2 個 credentials，Gemini smoke test 必做，Telegram smoke test 只在啟用 Telegram 時執行。</p><section data-kind="重點"><p>📋
+<strong>事前準備</strong>：Gemini 是必要條件；Telegram 只有在你要測試通知 workflow 時才需要。<br/>
     1. <strong>必要：Gemini API key</strong>：到 <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>，依帳號與方案建立金鑰。新建立的 authorization key 常見 AQ. 開頭；舊的 standard key 可能是 AIza...。請貼上完整內容，精靈最後會用 Gemini smoke test 驗證是否可用。<br/>
     2. <strong>選配：Telegram bot token</strong>：Telegram 找 @BotFather → /newbot → 依指示建立 bot。<br/>
-    3. <strong>選配：Telegram chat ID</strong>：對你的 bot 發任意訊息，再開 https://api.telegram.org/bot&lt;你的TOKEN&gt;/getUpdates，找 chat.id 的數字。</p></section></section><section data-kind="步驟" data-label="14"><h3>B1</h3><p>下載 Lite Pack zip
+    3. <strong>選配：Telegram chat ID</strong>：對你的 bot 發任意訊息，再開 https://api.telegram.org/bot&lt;你的TOKEN&gt;/getUpdates，找 chat.id 的數字。
+</p></section><section data-kind="步驟" data-label="14"><h3>B1</h3><p>下載 Lite Pack zip
 <a href="../assets/n8n-lite-pack.zip?v=1.3.7">⬇ 下載 n8n-lite-pack.zip（14 個 workflow 範例集）</a>
-</p><section data-kind="重點"><section data-kind="重點"><p>🩹</p></section><section data-kind="重點"><p><strong>已安裝 Lite Pack 的學員：</strong>若 #06 或 #12 的本機操作頁錯誤顯示課程網站密碼頁，請下載<a href="../assets/n8n-lite-pack-ui-fix.zip?v=1.0.0">本機 UI 局部修補包</a>。它只更新這兩個頁面，不需重裝或清除其他練習；操作前請先確認 Docker Desktop 與 n8n-starter-kit 正在執行。</p></section></section><p>下載後右鍵「全部解壓縮」→ 同層產生 Downloads\n8n-lite-pack\。同樣注意內外兩層問題（最終結構應為 Downloads\n8n-lite-pack\setup-wizard.bat）。</p></section><section data-kind="步驟" data-label="15"><h3>B2</h3><p>SmartScreen 解鎖 setup-wizard.bat
+</p><section data-kind="重點"><p>🩹
+<strong>已安裝 Lite Pack 的學員：</strong>若 #06 或 #12 的本機操作頁錯誤顯示課程網站密碼頁，請下載<a href="../assets/n8n-lite-pack-ui-fix.zip?v=1.0.0">本機 UI 局部修補包</a>。它只更新這兩個頁面，不需重裝或清除其他練習；操作前請先確認 Docker Desktop 與 n8n-starter-kit 正在執行。
+</p></section><p>下載後右鍵「全部解壓縮」→ 同層產生 Downloads\n8n-lite-pack\。同樣注意內外兩層問題（最終結構應為 Downloads\n8n-lite-pack\setup-wizard.bat）。</p></section><section data-kind="步驟" data-label="15"><h3>B2</h3><p>SmartScreen 解鎖 setup-wizard.bat
 </p><ol>
 <li>對 setup-wizard.bat 右鍵 → 內容 → 勾「解除封鎖」 → 確定</li>
 <li>第一次雙擊執行可能還跳「Windows 已保護你的電腦」 → 點「<strong>其他資訊</strong>」 → 「<strong>仍要執行</strong>」</li>
@@ -766,13 +791,17 @@ Write-Host "✓ 7 個子夾素材複製完成"</pre><p><strong>替代方式：�
 </p><p><strong>使用條件</strong>：此 workflow 含 Telegram 通知節點，需先在 Phase B 啟用 Telegram。Gemini-only 路徑請先跳過，補好 credential 後再執行。</p><ol>
 <li>n8n 進 06 · Webhook → Gemini → 本機檔 → 按畫布下方橘色 Execute workflow，確認 Webhook 節點提示 Waiting for you to call the Test URL；舊版介面可能顯示 Listening</li>
 <li>新開 PowerShell（不要關原本的）跑：</li>
-</ol><pre data-kind="複製">curl.exe -X POST http://localhost:5678/webhook-test/ai-ask -H "Content-Type: application/json" -d "{\"question\":\"什麼是 n8n？三句話內回答。\"}"</pre><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>PowerShell 用 curl.exe（不是 curl，後者在 PowerShell 是 Invoke-WebRequest 別名語法不同）。引號內要 escape \"。</p></section></section><p data-kind="看到">通過判準（4 件齊備）</p><p data-kind="看到">
+</ol><pre data-kind="複製">curl.exe -X POST http://localhost:5678/webhook-test/ai-ask -H "Content-Type: application/json" -d "{\"question\":\"什麼是 n8n？三句話內回答。\"}"</pre><section data-kind="重點"><p>💡
+PowerShell 用 curl.exe（不是 curl，後者在 PowerShell 是 Invoke-WebRequest 別名語法不同）。引號內要 escape \"。
+</p></section><p data-kind="看到">通過判準（4 件齊備）</p><p data-kind="看到">
         (1) curl 終端回 {"status":"ok",...}<br/>
         (2) shared\ai-output\ 多 1 份 .md<br/>
         (3) Telegram 收到通知<br/>
         (4) Code 節點 Output 的 aiError 為 null
       
-</p></section><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>Phase C 完成判定</strong>：每個 demo 都要依自己的憑證與測試資料逐一記錄。Gemini-only 路徑至少完成 C3～C5；啟用 Telegram 後才可完成 C2 與 C6。若要宣稱 5 個案例全鏈路通過，需啟用 Telegram 並完成 C2～C6。其餘 workflow 先保留作為改造練習素材。下一步去 <a href="m0-workflow-tour.html">工作流設計拆解</a>學習每個 workflow 怎麼設計、為什麼這樣設計、自己怎麼改造。</p></section></section><p data-kind="眉標">(04) TROUBLESHOOT</p><h2>卡關時看這（Windows 特有）</h2><section data-kind="步驟" data-label="24"><h3>A1 wsl --install 失敗 / 重開機後仍說 WSL 沒裝</h3><ol>
+</p></section><section data-kind="重點"><p>🎯
+<strong>Phase C 完成判定</strong>：每個 demo 都要依自己的憑證與測試資料逐一記錄。Gemini-only 路徑至少完成 C3～C5；啟用 Telegram 後才可完成 C2 與 C6。若要宣稱 5 個案例全鏈路通過，需啟用 Telegram 並完成 C2～C6。其餘 workflow 先保留作為改造練習素材。下一步去 <a href="m0-workflow-tour.html">工作流設計拆解</a>學習每個 workflow 怎麼設計、為什麼這樣設計、自己怎麼改造。
+</p></section><p data-kind="眉標">(04) TROUBLESHOOT</p><h2>卡關時看這（Windows 特有）</h2><section data-kind="步驟" data-label="24"><h3>A1 wsl --install 失敗 / 重開機後仍說 WSL 沒裝</h3><ol>
 <li>系統管理員 PowerShell 跑 dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart</li>
 <li>跑 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</li>
 <li>重開機 → 跑 wsl --set-default-version 2</li>

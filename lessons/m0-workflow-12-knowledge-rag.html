@@ -657,7 +657,9 @@ const prompt = `根據下面 context 回答用戶問題。
 <li><strong>串 Telegram bot 對話</strong>：Telegram bot 收到訊息 → 打 webhook 到 Part B → 答覆推回 Telegram。變成「公司知識 Telegram 助理」。</li>
 <li><strong>加 metadata 過濾</strong>：每個 chunk 加 <code>category / department / level</code> 欄位，問答時依使用者權限只搜對應 chunk（比如業務只看公開 SOP，主管才看薪資制度）。</li>
 <li><strong>換本地 LLM</strong>：把 AI 呼叫評估替換成本地 Ollama，降低公司機密 SOP 送往雲端的範圍；仍需檢查 webhook、日誌、備份與其他外部節點。詳見 <a href="m0-local-llm-guide.html">本地 LLM 銜接補充章節</a>。</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>下一個 <a href="m0-workflow-13-daily-ops.html">#13 每日營運快照</a> — Schedule + 歷史對比 + 異常偵測組合教學。</p></section></section></main>
+</ol><section data-kind="重點"><p>🎯
+下一個 <a href="m0-workflow-13-daily-ops.html">#13 每日營運快照</a> — Schedule + 歷史對比 + 異常偵測組合教學。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-workflow-11-csv-clean.html">← 上一節：銷售線索 CSV 清洗評分：批次處理 1000 筆名單，n8n 工程化升級</a><a class="primary" href="../lessons/m0-workflow-13-daily-ops.html">下一節：每日營運快照與異常提醒：n8n 長期運行的代表場景 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

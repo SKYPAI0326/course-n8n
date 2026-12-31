@@ -692,10 +692,13 @@ figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Cou
 <td>Code 節點的 prompt 字串、newFilename 拼接、results.push、Write 節點 fileName</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>■</p></section><section data-kind="重點"><p><strong>新口號：「業務規則層不動」</strong><br/>
+</table><section data-kind="重點"><p>■
+
+<strong>新口號：「業務規則層不動」</strong><br/>
       prompt 目標字串、newFilename 拼接邏輯、Write 節點 fileName 表達式——這 3 件事永遠不動。跨格式只動上面 3 層（最多 3 個欄位；圖片格式多加 2 行 lpCall helper patch）。<br/><br/>
       LLM 回應裡只要動到這 3 件事其中一個，就是「擴張到業務規則層」——用模板 5 拒絕。
-    </p></section></section><p>這跟第 5 章紅線 2「不要讓 LLM 直接產出完整 workflow JSON」直接呼應——前 3 層只動 2-3 個欄位（圖片再加 2 行），根本不需要整份重寫。</p><h3>動線總覽（4 步固定，不論格式）</h3><li>
+    
+</p></section><p>這跟第 5 章紅線 2「不要讓 LLM 直接產出完整 workflow JSON」直接呼應——前 3 層只動 2-3 個欄位（圖片再加 2 行），根本不需要整份重寫。</p><h3>動線總覽（4 步固定，不論格式）</h3><li>
 1
 <section data-kind="步驟" data-label="3"><h3>判斷格式</h3><p>——學員手上的檔案副檔名是什麼？有文字層（docx / xlsx / txt / csv）還是無文字層（png / jpg / 掃描 PDF）？</p></section>
 </li><li>
@@ -707,10 +710,14 @@ figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Cou
 </li><li>
 4
 <section data-kind="步驟" data-label="6"><h3>業務規則層保持原狀</h3><p>——Code 節點裡 prompt 目標字串、改名規則、Write 節點 fileName 表達式全部不動。</p></section>
-</li><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p><strong>跟第 6 章的差別：</strong>第 6 章 walkthrough 是「同格式（PDF）但業務目標換」，動的是業務規則層。本章是「業務目標一樣但格式換」，動的是前 3 層。兩章合起來涵蓋學員 90% 的課後改寫場景。</p></section></section><p data-kind="眉標">(03)</p><h2>格式 A：.docx — 先做單檔實測，再選中介格式策略</h2><section data-kind="重點"><section data-kind="重點"><p>docx 支援需先做單檔實測</p></section><section data-kind="重點"><p>
+</li><section data-kind="重點"><p>△
+<strong>跟第 6 章的差別：</strong>第 6 章 walkthrough 是「同格式（PDF）但業務目標換」，動的是業務規則層。本章是「業務目標一樣但格式換」，動的是前 3 層。兩章合起來涵蓋學員 90% 的課後改寫場景。
+</p></section><p data-kind="眉標">(03)</p><h2>格式 A：.docx — 先做單檔實測，再選中介格式策略</h2><section data-kind="重點"><p>docx 支援需先做單檔實測
+
       本頁引用的是 n8n 1.x 的舊實測：當時 Extract from File <strong>沒有 docx 專屬 operation</strong>，直接用 <code>text</code> 可能抽到 zip/XML 結構而非內文。n8n 2.37.7 尚未在本課完成 docx 實機重驗，請先用 1 份測試檔確認 operation 與 Output；若實測仍無 docx operation 或內容不可讀，再走中介格式策略。<br/>
       若實測仍無 docx operation，再採<strong>中介格式策略</strong>（先轉 PDF 或匯出 .md）。
-    </p></section></section><figure data-kind="示意"><div class="route-grid">
+    
+</p></section><figure data-kind="示意"><div class="route-grid">
 <div class="route-card recommended">
 <div class="route-label">路線 1 · 推薦給商業學員</div>
 <div class="route-title">手動 batch 轉 PDF 再走 #03</div>
@@ -840,10 +847,13 @@ figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Cou
 <li><strong>Extract operation 是 <code>xlsx</code></strong></li>
 <li><strong>跑 1 個多 sheet .xlsx → Extract output 是第一張 sheet 的 row array</strong><figure data-kind="示意"><div class="check-detail">不是全部 sheet 攤平、不是 binary</div></figure></li>
 <li><strong>AI 改名後檔名格式合理</strong><figure data-kind="示意"><div class="check-detail">例：<code>20260415_客戶清單_AA有限公司</code>——業務規則層確實沒動，輸出結構跟跑 PDF 時一致</div></figure></li>
-</ul><p data-kind="眉標">(05)</p><h2>格式 C：.png / .jpg — 最大轉折，要動 lpCall 用 multimodal</h2><section data-kind="重點"><section data-kind="重點"><p>■</p></section><section data-kind="重點"><p><strong>為什麼圖片格式特殊：</strong>前面所有格式（pdf / docx / xlsx / csv / txt / md）都有「文字層」——n8n Extract from File 抽得出文字，Code 節點業務規則層拿到的 input 是字串。<br/><br/>
+</ul><p data-kind="眉標">(05)</p><h2>格式 C：.png / .jpg — 最大轉折，要動 lpCall 用 multimodal</h2><section data-kind="重點"><p>■
+
+<strong>為什麼圖片格式特殊：</strong>前面所有格式（pdf / docx / xlsx / csv / txt / md）都有「文字層」——n8n Extract from File 抽得出文字，Code 節點業務規則層拿到的 input 是字串。<br/><br/>
       圖片完全相反：<strong>沒有文字層。</strong>掃描的收據、LINE 截圖、產品照片——Extract from File 出來只有 binary，沒文字。<br/><br/>
       所以策略要轉折：<strong>不再走 Extract from File，改用 LLM multimodal。</strong>把圖片 base64 餵進 Gemini 3.6 Flash（lpCall helper），它「真的看圖」回你內容描述。
-    </p></section></section><h3>lpCall 路線選擇</h3><figure data-kind="示意"><div class="route-grid">
+    
+</p></section><h3>lpCall 路線選擇</h3><figure data-kind="示意"><div class="route-grid">
 <div class="route-card recommended">
 <div class="route-label">路線 C-1 · 強制走這條</div>
 <div class="route-title">小幅改 lpCall helper（2 行 patch）</div>
@@ -916,7 +926,9 @@ const lpResult = await lpCall.call(this, {
 
 // 下方 lpResult.text 解析、檔名清理、results.push 全部不動（業務規則層 0 動）</pre>
 
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p><strong>圖片大小注意：</strong>lpCall 內建 <code>lpSizeOK()</code>（上限 18MB）。✅ LINE 截圖、手機拍的名片收據（通常 &lt; 2MB）。❌ 動畫 GIF（常 10-30MB）、300dpi 以上全頁掃描（常 15-25MB）、HEIC（iPhone 預設）——這些要學員預先轉格式或降解析度。</p></section></section><h3>模板 9-C（可直接複製貼上）</h3><figure data-kind="示意"><div class="template-block">
+</div></figure><section data-kind="重點"><p>△
+<strong>圖片大小注意：</strong>lpCall 內建 <code>lpSizeOK()</code>（上限 18MB）。✅ LINE 截圖、手機拍的名片收據（通常 &lt; 2MB）。❌ 動畫 GIF（常 10-30MB）、300dpi 以上全頁掃描（常 15-25MB）、HEIC（iPhone 預設）——這些要學員預先轉格式或降解析度。
+</p></section><h3>模板 9-C（可直接複製貼上）</h3><figure data-kind="示意"><div class="template-block">
 <div class="template-header">
 <span class="template-label">TEMPLATE 9-C</span>
 <span class="template-tag">圖片 → multimodal，路線 C-1</span>
@@ -1021,7 +1033,9 @@ const pdfText = rawBinary
 // 雖然語意上現在裝的是 .txt / .md / .csv 內容，
 // 但「同一套業務規則處理不同入口格式」就是要讓變數名穩定</pre>
 
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>brace expansion 同等風險</p></section><section data-kind="重點"><p>混合 .txt / .md / .csv 三副檔名一起跑：不要用 <code>*.{txt,md,csv}</code> brace expansion（與 .png/.jpg 同風險）。改用 3 個 Read node 各走一個副檔名 + Merge 合流，或第一次先統一成單一副檔名跑通再擴充。</p></section></section><h3>LLM 最常做的擴張——辨認 + 拒絕</h3><figure data-kind="示意"><div class="variants-grid">
+</div></figure><section data-kind="重點"><p>brace expansion 同等風險
+混合 .txt / .md / .csv 三副檔名一起跑：不要用 <code>*.{txt,md,csv}</code> brace expansion（與 .png/.jpg 同風險）。改用 3 個 Read node 各走一個副檔名 + Merge 合流，或第一次先統一成單一副檔名跑通再擴充。
+</p></section><h3>LLM 最常做的擴張——辨認 + 拒絕</h3><figure data-kind="示意"><div class="variants-grid">
 <div class="variant-card">
 <div class="variant-header">
 <span class="variant-badge">理想回應（9-D）</span>
@@ -1142,13 +1156,16 @@ const pdfText = rawBinary
 <td>同 9-D</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>■</p></section><section data-kind="重點"><p><strong>辨認訊號通用版（不分模板）：</strong>LLM 回應裡只要出現下面任一關鍵字，就是擴張——用模板 5 拒絕：<br/>
+</table><section data-kind="重點"><p>■
+
+<strong>辨認訊號通用版（不分模板）：</strong>LLM 回應裡只要出現下面任一關鍵字，就是擴張——用模板 5 拒絕：<br/>
       · 「為了相容性 / 可讀性 / 可維護性」<br/>
       · 「順手 / 另外建議 / 同時建議」<br/>
       · 「重寫整個 / 全新 / 改造後的完整 workflow」<br/>
       · 「加 try/catch / retry / fallback」（lpCall 內建已有）<br/>
       · 「自動偵測檔案類型」（學員沒要混合相容）
-    </p></section></section><p data-kind="眉標">(08)</p><h2>5 格式 dispatch 對照表 — 建議列印貼螢幕邊</h2><p data-kind="導言">列印建議</p><p data-kind="導言">把這張表 + 第 (07) 節「LLM 回應辨認訊號」+ 5 條模板各一張印 A4，雙欄排版，貼螢幕邊。每次要跨格式改寫前掃 30 秒。</p><table>
+    
+</p></section><p data-kind="眉標">(08)</p><h2>5 格式 dispatch 對照表 — 建議列印貼螢幕邊</h2><p data-kind="導言">列印建議</p><p data-kind="導言">把這張表 + 第 (07) 節「LLM 回應辨認訊號」+ 5 條模板各一張印 A4，雙欄排版，貼螢幕邊。每次要跨格式改寫前掃 30 秒。</p><table>
 <thead>
 <tr>
 <th>格式</th>
@@ -1330,7 +1347,9 @@ const pdfText = rawBinary
 <td>第 1 章 timeline Story A/B + 第 2 章骨架</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p>post-llm 系列到此結束。這套流程的核心不是 prompt 技巧，是「縮小範圍、逐步驗收」的工作紀律。改造案例歡迎分享到學員社群，你的實際情境對其他結業學員的參考價值，遠比任何教材範例都高。</p></section></section></main>
+</table><section data-kind="重點"><p>△
+post-llm 系列到此結束。這套流程的核心不是 prompt 技巧，是「縮小範圍、逐步驗收」的工作紀律。改造案例歡迎分享到學員社群，你的實際情境對其他結業學員的參考價值，遠比任何教材範例都高。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/post-llm-8-environment.html">← 上一節：環境互鎖 + 真實驗收 — 改 workflow 前先確認在哪跑</a><a class="primary" href="../lessons/index.html">這一章做完了，回到第五章目錄 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

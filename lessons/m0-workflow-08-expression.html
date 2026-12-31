@@ -621,13 +621,21 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{color:
 <tr><td>今天日期格式</td><td><code>{{ $today.toFormat('yyyyMMdd') }}</code></td><td>依執行日期產生</td></tr>
 <tr><td>安全讀取環境變數</td><td><code>{{ $env.TELEGRAM_CHAT_ID ?? "未設定環境變數" }}</code></td><td>依環境設定；未設定時顯示預設文字</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>n8n Expression 完整能用什麼</strong>：所有 JavaScript 內建（Math / String / Array / Date methods）+ Luxon DateTime（<code>$now / $today</code>）+ n8n 內建變數（<code>$json / $node / $workflow / $execution / $env</code>）+ 引用語法 <code>$('NodeName').first().json / .all() / .item.json</code>。本流程的跨節點引用示範放在 Code 節點。</p></section></section><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼要把 expression 集合在一個 workflow</h2><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>n8n 文件不錯但散</strong>：<br/>
-    n8n 官方有完整 Expression 文件，但分散在 Code Node / Set Node / built-in methods / Luxon DateTime 等多個頁面。學員碰到 <code>{{ $json.xxx?.yyy }}</code> 這種寫法時，要查 5 個頁面才能拼出全貌。#08 把最常用的 10 種放一個 workflow，學員執行一次看 Output 就懂全部。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼要 4 個節點？</strong><br/>
-    第 2 節點假資料是「上游 context」（學員可改成自己業務資料），第 3 節點 Set 是「expression 表達」（學員可複製貼到自己 workflow 欄位），第 4 節點 Code 是「JavaScript 完整版」（複雜邏輯走 Code Node）。3 種寫法的等效對照讓學員理解同樣事情可以用 expression 寫也可以用 jsCode 寫，依複雜度選工具。</p></section></section><p data-kind="眉標">(04) 改造方向</p><h2>3 種改造方向</h2><ol>
+</table><section data-kind="重點"><p>💡
+<strong>n8n Expression 完整能用什麼</strong>：所有 JavaScript 內建（Math / String / Array / Date methods）+ Luxon DateTime（<code>$now / $today</code>）+ n8n 內建變數（<code>$json / $node / $workflow / $execution / $env</code>）+ 引用語法 <code>$('NodeName').first().json / .all() / .item.json</code>。本流程的跨節點引用示範放在 Code 節點。
+</p></section><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼要把 expression 集合在一個 workflow</h2><section data-kind="重點"><p>💭
+<strong>n8n 文件不錯但散</strong>：<br/>
+    n8n 官方有完整 Expression 文件，但分散在 Code Node / Set Node / built-in methods / Luxon DateTime 等多個頁面。學員碰到 <code>{{ $json.xxx?.yyy }}</code> 這種寫法時，要查 5 個頁面才能拼出全貌。#08 把最常用的 10 種放一個 workflow，學員執行一次看 Output 就懂全部。
+</p></section><section data-kind="重點"><p>💭
+<strong>為什麼要 4 個節點？</strong><br/>
+    第 2 節點假資料是「上游 context」（學員可改成自己業務資料），第 3 節點 Set 是「expression 表達」（學員可複製貼到自己 workflow 欄位），第 4 節點 Code 是「JavaScript 完整版」（複雜邏輯走 Code Node）。3 種寫法的等效對照讓學員理解同樣事情可以用 expression 寫也可以用 jsCode 寫，依複雜度選工具。
+</p></section><p data-kind="眉標">(04) 改造方向</p><h2>3 種改造方向</h2><ol>
 <li><strong>把假資料換成真實業務資料</strong>：第 2 節點改成你業務的 JSON 結構（學員 CRM 資料 / 訂單記錄 / 文章 metadata），第 3 節點重寫 expression 抓你需要的欄位。這就是「我業務專屬的 expression 速查表」。</li>
 <li><strong>當 sandbox 測試新寫法</strong>：碰到不確定的 expression 寫法，先在這個 workflow 試（Set 節點欄位填 <code>{{ ... }}</code> → Execute → 看 Output）。確認對了再貼到生產 workflow。</li>
 <li><strong>學 Luxon DateTime</strong>：Set 節點各種 <code>$now.plus({days: 7}).toFormat(...)</code> 寫法測試，做日期計算（這個月最後一天 / 下一個工作日 / 7 天前）。</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>Expression 速查完成，接下來可進入 <a href="m0-workflow-09-gmail.html">#09 Gmail 分類通知（進階選修）</a>。Lite Pack 共有 14 個 workflow（13 個核心＋#09 選修）；未設定 Gmail OAuth 時可直接跳到 #10，或先到 <a href="m0-install-mac.html">Mac 安裝</a>／<a href="m0-install-win.html">Windows 安裝</a> 把試跑環境準備好。</p></section></section></main>
+</ol><section data-kind="重點"><p>🎯
+Expression 速查完成，接下來可進入 <a href="m0-workflow-09-gmail.html">#09 Gmail 分類通知（進階選修）</a>。Lite Pack 共有 14 個 workflow（13 個核心＋#09 選修）；未設定 Gmail OAuth 時可直接跳到 #10，或先到 <a href="m0-install-mac.html">Mac 安裝</a>／<a href="m0-install-win.html">Windows 安裝</a> 把試跑環境準備好。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-workflow-07-tunnel.html">← 上一節：把本機 n8n 變成公開 URL：Cloudflare Quick Tunnel 雲地橋接</a><a class="primary" href="../lessons/m0-workflow-09-gmail.html">下一節：Make 等效的「信箱分類通知」：改在本機執行 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

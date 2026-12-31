@@ -622,7 +622,9 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{color:
 <span class="node code">Code: 組 HTML</span>
 <span class="arrow">→</span>
 <span class="node">Respond UI: HTML</span>
-</div></figure><p>主要 POST 路徑有 5 個節點：Webhook、Code、Write、Telegram、Respond。Code 的輸出同時連到 3 個下游節點，n8n 會在同一層並行處理。畫布下方的 Web UI 分支有 3 個節點：GET Webhook、HTML Code、Respond UI；它共用同一個 workflow，提供瀏覽器表單入口，與 POST 測試分開判定。</p><section data-kind="重點"><section data-kind="重點"><p>🧪</p></section><section data-kind="重點"><p><strong>測試入口與成功訊號</strong>：在 n8n 畫布按下方橘色 Execute workflow 後，Webhook 節點會提示 Waiting for you to call the Test URL；較舊版本可能顯示 Listening。此時再以 POST 呼叫 /webhook-test/ai-ask，確認回應、輸出檔與 Telegram 通知都出現，再判定主路徑完成。</p></section></section><p data-kind="眉標">(02) NODE BREAKDOWN</p><h2>節點逐一拆解</h2><figure data-kind="示意"><div class="node-card trigger-node">
+</div></figure><p>主要 POST 路徑有 5 個節點：Webhook、Code、Write、Telegram、Respond。Code 的輸出同時連到 3 個下游節點，n8n 會在同一層並行處理。畫布下方的 Web UI 分支有 3 個節點：GET Webhook、HTML Code、Respond UI；它共用同一個 workflow，提供瀏覽器表單入口，與 POST 測試分開判定。</p><section data-kind="重點"><p>🧪
+<strong>測試入口與成功訊號</strong>：在 n8n 畫布按下方橘色 Execute workflow 後，Webhook 節點會提示 Waiting for you to call the Test URL；較舊版本可能顯示 Listening。此時再以 POST 呼叫 /webhook-test/ai-ask，確認回應、輸出檔與 Telegram 通知都出現，再判定主路徑完成。
+</p></section><p data-kind="眉標">(02) NODE BREAKDOWN</p><h2>節點逐一拆解</h2><figure data-kind="示意"><div class="node-card trigger-node">
 <div class="node-num">NODE 1 / 5</div>
 <div class="node-title">Webhook: ai-ask</div>
 <div class="node-meta"><span>webhook v2</span><span>Path: ai-ask</span><span>Response: responseNode</span></div>
@@ -686,15 +688,23 @@ return [{
 <p>這 3 個節點是同一 workflow 的瀏覽器入口，與上方 5 節點 POST 主路徑分開觸發。開啟 <code>http://localhost:5678/webhook/ai-ui</code> 後，表單會送出問題；HTML Code 產生頁面，Respond UI 將頁面回傳瀏覽器。</p>
 <p>課堂先驗證 POST 主路徑；Web UI 作為延伸入口。兩條入口共用 workflow 名稱，但測試 URL、請求方式與驗收結果各自獨立。</p>
 </div>
-</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計</h2><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼三件事要並行？</strong><br/>
-    Write 寫本機檔、Telegram 推手機、Respond 回 webhook 三件事互相<strong>不依賴</strong>，可由 Code 同時分送。n8n 會並行處理同層下游節點；Respond 節點明確負責 HTTP 回應，因此 Telegram 或 Write 的完成順序不會改變 curl 的回應格式。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼 jsCode 內要 stripMD(tgMsg)</strong>？<br/>
-    AI 回應常含 markdown 字元（<code>*</code> <code>_</code> <code>[</code>），#05 Telegram 節點雖然沒設 parse_mode 應該安全，但雙保險：jsCode 內把要送 Telegram 的訊息 strip markdown 字元。Write 寫本機檔的 markdown 不 strip（讓使用者開檔案看時保留 markdown 格式）。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>Webhook + curl 學員常踩的雷</strong>：Test URL 一次性，按 Execute 後立刻打 curl。curl 多行用 <code>\\</code> 換行在 zsh paste 時容易斷，建議寫成單行。</p></section></section><p data-kind="眉標">(04) 改造方向</p><h2>5 種改造方向</h2><ol>
+</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計</h2><section data-kind="重點"><p>💭
+<strong>為什麼三件事要並行？</strong><br/>
+    Write 寫本機檔、Telegram 推手機、Respond 回 webhook 三件事互相<strong>不依賴</strong>，可由 Code 同時分送。n8n 會並行處理同層下游節點；Respond 節點明確負責 HTTP 回應，因此 Telegram 或 Write 的完成順序不會改變 curl 的回應格式。
+</p></section><section data-kind="重點"><p>💭
+<strong>為什麼 jsCode 內要 stripMD(tgMsg)</strong>？<br/>
+    AI 回應常含 markdown 字元（<code>*</code> <code>_</code> <code>[</code>），#05 Telegram 節點雖然沒設 parse_mode 應該安全，但雙保險：jsCode 內把要送 Telegram 的訊息 strip markdown 字元。Write 寫本機檔的 markdown 不 strip（讓使用者開檔案看時保留 markdown 格式）。
+</p></section><section data-kind="重點"><p>⚠️
+<strong>Webhook + curl 學員常踩的雷</strong>：Test URL 一次性，按 Execute 後立刻打 curl。curl 多行用 <code>\\</code> 換行在 zsh paste 時容易斷，建議寫成單行。
+</p></section><p data-kind="眉標">(04) 改造方向</p><h2>5 種改造方向</h2><ol>
 <li><strong>接 Make / Zapier</strong>：從 Make scenario 打這個 webhook（搭 Cloudflare Quick Tunnel 暴露成公開 URL），把 n8n 變成 Make 的 AI 後端。Make 訊號（Google Form / Email / 排程）→ 觸發 n8n AI workflow。</li>
 <li><strong>支援多種 AI 任務</strong>：webhook body 加 <code>task</code> 欄位（如 <code>"summarize" / "translate" / "rewrite"</code>），Code 節點根據 task 切換不同 prompt。</li>
 <li><strong>串資料庫做 history</strong>：在 Code 之後加 PostgreSQL 節點記錄每次 question + answer + timestamp，做 AI 對話歷史庫。</li>
 <li><strong>加 LLM Streaming</strong>：n8n 暫不支援 SSE / stream，但可改成「webhook 立即回 200 + 後台跑 AI + Webhook callback 回去」的非同步 pattern。</li>
 <li><strong>串自家網站</strong>：學員網站表單填問題 → submit POST 到本機 n8n（搭 Cloudflare Tunnel）→ AI 回答 → 顯示在網頁。</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>下一個 <a href="m0-workflow-07-tunnel.html">#07 Quick Tunnel 接收器</a>進入「外部公開」議題：怎麼把本機 n8n 開成公開 URL 讓外部世界能打。</p></section></section></main>
+</ol><section data-kind="重點"><p>🎯
+下一個 <a href="m0-workflow-07-tunnel.html">#07 Quick Tunnel 接收器</a>進入「外部公開」議題：怎麼把本機 n8n 開成公開 URL 讓外部世界能打。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-workflow-05-telegram.html">← 上一節：最簡 Telegram bot 推訊息：3 節點驗證 credentials 通暢</a><a class="primary" href="../lessons/m0-workflow-07-tunnel.html">下一節：把本機 n8n 變成公開 URL：Cloudflare Quick Tunnel 雲地橋接 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

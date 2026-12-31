@@ -600,7 +600,11 @@ figure[data-kind="示意"] .type-val,figure[data-kind="互動"] .type-val{paddin
 <div class="outcome-item">填 prompt 模板 1「必保留的節點」時，先查對應 workflow 的節點清單</div>
 <div class="outcome-item">確認節點的 typeVersion，避免改動 A5 紅線 3 禁止觸碰的版本號</div>
 <div class="outcome-item">快速辨識哪些節點是「核心改造點」、哪些「保留即可」</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>怎麼用這頁</h2><p data-kind="導言">三個使用場景</p><p data-kind="導言">填 prompt 模板前查節點清單、改 workflow 時確認保留範圍、遇到 typeVersion 疑問時核對紅線 3。</p><p>你打開 LLM 對話、要填 prompt 模板 1 的「必保留的節點」，先查這頁找對應 workflow 的節點清單。</p><p>表格說明：<strong>名稱欄</strong>是你在 n8n UI 上會看到的中文標籤；<strong>type 欄</strong>是節點的技術識別碼；<strong>typeVersion 欄</strong>照 workflow JSON 原始值列出，不要主動改（這是 A5 紅線 3）。</p><section data-kind="重點"><section data-kind="重點"><p>📌</p></section><section data-kind="重點"><p>「📌 使用說明」是 sticky note（n8n 視覺註解），在 n8n UI 上是一張黃色便利貼，<strong>永遠不動</strong>。它不參與 workflow 執行，但刪掉會讓改造記錄消失。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>🔶</p></section><section data-kind="重點"><p>表中橘色底色 = <strong>核心改造點</strong>，這些節點有 prompt 或輸出格式需要你依需求調整。其餘白底 = 保留即可（路徑、資料夾名稱等小調整除外）。</p></section></section><p data-kind="眉標">(02)</p><h2>14 workflow 節點對照</h2><section data-kind="步驟" data-label="1"><h3>
+</div></figure><p data-kind="眉標">(01)</p><h2>怎麼用這頁</h2><p data-kind="導言">三個使用場景</p><p data-kind="導言">填 prompt 模板前查節點清單、改 workflow 時確認保留範圍、遇到 typeVersion 疑問時核對紅線 3。</p><p>你打開 LLM 對話、要填 prompt 模板 1 的「必保留的節點」，先查這頁找對應 workflow 的節點清單。</p><p>表格說明：<strong>名稱欄</strong>是你在 n8n UI 上會看到的中文標籤；<strong>type 欄</strong>是節點的技術識別碼；<strong>typeVersion 欄</strong>照 workflow JSON 原始值列出，不要主動改（這是 A5 紅線 3）。</p><section data-kind="重點"><p>📌
+「📌 使用說明」是 sticky note（n8n 視覺註解），在 n8n UI 上是一張黃色便利貼，<strong>永遠不動</strong>。它不參與 workflow 執行，但刪掉會讓改造記錄消失。
+</p></section><section data-kind="重點"><p>🔶
+表中橘色底色 = <strong>核心改造點</strong>，這些節點有 prompt 或輸出格式需要你依需求調整。其餘白底 = 保留即可（路徑、資料夾名稱等小調整除外）。
+</p></section><p data-kind="眉標">(02)</p><h2>14 workflow 節點對照</h2><section data-kind="步驟" data-label="1"><h3>
 01
 Webhook hello-world
 </h3><table>
@@ -875,7 +879,15 @@ Gmail 分類通知
 <div class="type-key">stickyNote</div>
 <div class="type-val">視覺註解（永遠不動）</div>
 </div>
-</div></figure><p data-kind="眉標">(04)</p><h2>typeVersion 紅線提醒</h2><p>A5 紅線 3 明確禁止主動修改 typeVersion。這個欄位由 n8n 管理，版本不符會讓節點無法執行。你的工作是改 prompt、改路徑、改分類規則——不是改版本號。</p><section data-kind="重點"><section data-kind="重點"><p>ℹ️</p></section><section data-kind="重點"><p>如果你的 n8n 升版後 UI 提示「節點有新版可用」，那是 n8n 自己的升級提示，按照 n8n 的流程操作即可——這跟 LLM Copilot 改 workflow 流程無關，不要混淆。</p></section></section><p data-kind="眉標">(05)</p><h2>找不到節點？三個可能原因</h2><p>如果你在 n8n UI 上找不到對應的節點名稱，排查這三個方向：</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>01 · workflow 版本不一致</strong> — 你匯入的 JSON 檔不是這頁對應的版本。重新從課程資產下載 .json 並重新匯入。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>02 · 節點被改名了</strong> — 你（或協作者）曾經在 n8n UI 上改過節點標籤。節點標籤可以改，type 不會變。去看節點設定面板右上角的 type 識別碼做對照。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>03 · workflow 號碼查錯了</strong> — 回到這頁確認你在改的是哪個號碼的 workflow，不同 workflow 的同名節點（例如「📌 使用說明」）是不同的節點實例。</p></section></section></main>
+</div></figure><p data-kind="眉標">(04)</p><h2>typeVersion 紅線提醒</h2><p>A5 紅線 3 明確禁止主動修改 typeVersion。這個欄位由 n8n 管理，版本不符會讓節點無法執行。你的工作是改 prompt、改路徑、改分類規則——不是改版本號。</p><section data-kind="重點"><p>ℹ️
+如果你的 n8n 升版後 UI 提示「節點有新版可用」，那是 n8n 自己的升級提示，按照 n8n 的流程操作即可——這跟 LLM Copilot 改 workflow 流程無關，不要混淆。
+</p></section><p data-kind="眉標">(05)</p><h2>找不到節點？三個可能原因</h2><p>如果你在 n8n UI 上找不到對應的節點名稱，排查這三個方向：</p><section data-kind="重點"><p>💡
+<strong>01 · workflow 版本不一致</strong> — 你匯入的 JSON 檔不是這頁對應的版本。重新從課程資產下載 .json 並重新匯入。
+</p></section><section data-kind="重點"><p>💡
+<strong>02 · 節點被改名了</strong> — 你（或協作者）曾經在 n8n UI 上改過節點標籤。節點標籤可以改，type 不會變。去看節點設定面板右上角的 type 識別碼做對照。
+</p></section><section data-kind="重點"><p>💡
+<strong>03 · workflow 號碼查錯了</strong> — 回到這頁確認你在改的是哪個號碼的 workflow，不同 workflow 的同名節點（例如「📌 使用說明」）是不同的節點實例。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/index.html">← 第五章目錄</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

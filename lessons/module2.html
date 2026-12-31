@@ -608,7 +608,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="outcome-item"><div class="outcome-dot"></div><span>掌握 Optional Chaining <span class="inline-code">?.</span> 安全處理空值，避免流程中斷</span></div>
 <div class="outcome-item"><div class="outcome-dot"></div><span>能夠利用邏輯判斷節點，設計具備條件分支的智慧自動化流程</span></div>
 </div></figure><p data-kind="眉標">Data Navigation · 2.1</p><h2>數據引用技巧：<em>精準定位資訊</em></h2><p>在 n8n 中，如何從複雜的數據結構中抓取目標資訊是核心技能。本節將詳細講解相對引用與絕對引用兩種「點名抓取法」。相對引用讓工作流程更具彈性，而絕對引用則確保數據路徑的明確性，不管流程多長，都能精準抓到最開頭的客戶電話。</p><p>此外，我們將探索 n8n 表達式（Expressions）的強大功能，讓你能動態地構建數據路徑或進行簡單的數據轉換。無論數據巢狀多深，你都能像一位經驗豐富的探險家，輕鬆在數據叢林中找到寶藏。</p><p data-kind="範例">相對引用 RELATIVE<br/>根據當前節點位置抓取數據<br/>常用於迭代（Loop）中的項目<br/>寫法簡潔：{{ $json.name }}</p><p data-kind="範例">絕對引用 ABSOLUTE<br/>從工作流程的根源精準定位數據<br/>適合固定來源的數據，不受迭代影響<br/>寫法：{{ $('節點名').item.json.name }}</p><section data-kind="重點"><p>🧭
-</p><section data-kind="重點"><p><strong>選擇原則：</strong>相對引用常用於迭代中的數據，絕對引用則適合固定來源的數據。當你需要在 Loop 內部引用 Loop 開始前的初始資料時，絕對引用不可或缺。</p></section></section><figure data-kind="互動" data-value="lessons/module2.html#1"><div class="concept-grid">
+<strong>選擇原則：</strong>相對引用常用於迭代中的數據，絕對引用則適合固定來源的數據。當你需要在 Loop 內部引用 Loop 開始前的初始資料時，絕對引用不可或缺。
+</p></section><figure data-kind="互動" data-value="lessons/module2.html#1"><div class="concept-grid">
 <a class="concept-card" href="m2-1-reference.html" onmouseout="this.style.boxShadow='';this.style.borderColor=''" onmouseover="this.style.boxShadow='0 4px 16px rgba(90,122,90,.18)';this.style.borderColor='rgba(90,122,90,.5)'" style="text-decoration:none;color:inherit;display:block;cursor:pointer;transition:border-color .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">相對與絕對引用 <span aria-hidden="true">→</span></div>
@@ -628,7 +629,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="analogy-label">生活類比 ANALOGY</div>
 <p class="analogy-text">一般寫法就像直接開門：門存在就進去，門不存在就撞牆當機。<span class="inline-code">?.</span> 的寫法像是：「如果這扇門存在，就開門進去；如果不存在，就安靜地繼續走，不要撞牆。」一個符號，讓流程從脆弱變得堅韌。</p>
 </div></figure><section data-kind="重點"><p>🩹
-</p><section data-kind="重點"><p><strong>使用範例：</strong>原本寫 {{ $json.address.city }}，若 address 不存在就報錯。改成 {{ $json.address?.city }}，address 不存在時回傳 undefined，流程繼續跑。</p></section></section><figure data-kind="互動" data-value="lessons/module2.html#2"><div class="concept-grid">
+<strong>使用範例：</strong>原本寫 {{ $json.address.city }}，若 address 不存在就報錯。改成 {{ $json.address?.city }}，address 不存在時回傳 undefined，流程繼續跑。
+</p></section><figure data-kind="互動" data-value="lessons/module2.html#2"><div class="concept-grid">
 <a class="concept-card" href="m2-2-chaining.html" onmouseout="this.style.boxShadow='';this.style.borderColor=''" onmouseover="this.style.boxShadow='0 4px 16px rgba(90,122,90,.18)';this.style.borderColor='rgba(90,122,90,.5)'" style="text-decoration:none;color:inherit;display:block;cursor:pointer;transition:border-color .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">Optional Chaining 實戰 <span aria-hidden="true">→</span></div>
@@ -645,7 +647,8 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="concept-desc">運用 <span class="inline-code">?.</span> 結合預設值，實現數據的安全讀取與備援處理。</div>
 </a>
 </div></figure><p data-kind="眉標">Decision Making · 2.3</p><h2>邏輯判斷與分支：<em>建構智慧流程</em></h2><p>自動化不僅是執行指令，更是根據條件做出智慧判斷。本節將引導你學習 n8n 中的邏輯判斷節點——If/Else 與 Switch。你將學會如何設定條件、定義不同的執行路徑，讓自動化流程不再是單一路線，而是能根據數據內容動態調整行為。</p><p>透過多重條件的組合與巢狀邏輯的設計，你將能夠建構出複雜且強大的決策系統。例如：這份 PDF 的金額超過 10 萬嗎？超過就進主管審核流程，不超過就直接存檔。</p><section data-kind="重點"><p>🧠
-</p><section data-kind="重點"><p><strong>自動化的核心價值：</strong>有效的邏輯判斷能讓自動化流程模仿人類決策，處理更多變的業務場景。這份合約該存檔還是報警？讓電腦自己決定。</p></section></section><figure data-kind="互動" data-value="lessons/module2.html#3"><div class="concept-grid">
+<strong>自動化的核心價值：</strong>有效的邏輯判斷能讓自動化流程模仿人類決策，處理更多變的業務場景。這份合約該存檔還是報警？讓電腦自己決定。
+</p></section><figure data-kind="互動" data-value="lessons/module2.html#3"><div class="concept-grid">
 <a class="concept-card" href="m2-3-logic.html" onmouseout="this.style.boxShadow='';this.style.borderColor=''" onmouseover="this.style.boxShadow='0 4px 16px rgba(90,122,90,.18)';this.style.borderColor='rgba(90,122,90,.5)'" style="text-decoration:none;color:inherit;display:block;cursor:pointer;transition:border-color .2s;">
 <div class="concept-num">01</div>
 <div class="concept-title">If / Switch 邏輯節點 <span aria-hidden="true">→</span></div>

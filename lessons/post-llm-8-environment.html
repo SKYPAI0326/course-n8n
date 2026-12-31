@@ -629,10 +629,13 @@ figure[data-kind="示意"] .practice-pass-list li:nth-child(5)::before,figure[da
 <div class="outcome-item">能在 30 秒內掃完 4 項環境檢查（Local/Cloud、-edit/production、Publish 發布狀態、上次 Execution 時間）</div>
 <div class="outcome-item">理解 Publish 發布狀態對非工程師的具體風險，建立「坐下就看右上角狀態」習慣</div>
 <div class="outcome-item">能區分「Code 綠燈」與「真實驗收」的差異，完成下游輸出端的 5 條驗收</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>為什麼這章排在第 7 章後——但每次都要先做</h2><section data-kind="重點"><section data-kind="重點"><p>章節順序說明</p></section><section data-kind="重點"><p><strong>教學順序</strong>：先教錯誤分流（第 7 章）讓你能自救，<strong>但實機操作時請先做本章 8.X 環境檢查，再進第 7 章分流</strong>。<br/><br/>
+</div></figure><p data-kind="眉標">(01)</p><h2>為什麼這章排在第 7 章後——但每次都要先做</h2><section data-kind="重點"><p>章節順序說明
+
+<strong>教學順序</strong>：先教錯誤分流（第 7 章）讓你能自救，<strong>但實機操作時請先做本章 8.X 環境檢查，再進第 7 章分流</strong>。<br/><br/>
       理由：環境錯時，第 7 章分流會帶你走錯方向——你以為是 typeVersion 對不上，實際是你在 Cloud 上，而 LLM 給的是 local 才有的節點；或你以為節點壞了，實際是 production workflow 已發布而被觸發，跑掉的是正式資料。<br/><br/>
 <strong>建議把 8.X 的環境檢查表列印出來，貼在螢幕邊。每次坐下動 workflow 前 30 秒掃過去。</strong>
-</p></section></section><p>本頁的核心是兩件事：(1) 動手前，確認你在哪個環境；(2) 跑完後，確認下游真的收到你以為送出去的東西。這兩件事都不靠直覺判斷——有具體的「看哪裡、看到什麼字串算對」。</p><p data-kind="眉標">(02)</p><h2>8.X 環境檢查 4 項 — 每次動 workflow 前 30 秒掃過</h2><p data-kind="導言">使用方式</p><p data-kind="導言">4 項全部看完才算掃過。順序不重要，重要的是每次都做。下方 anti-pattern 是最常踩的坑，第一次看完就知道為什麼要這樣。</p><table>
+
+</p></section><p>本頁的核心是兩件事：(1) 動手前，確認你在哪個環境；(2) 跑完後，確認下游真的收到你以為送出去的東西。這兩件事都不靠直覺判斷——有具體的「看哪裡、看到什麼字串算對」。</p><p data-kind="眉標">(02)</p><h2>8.X 環境檢查 4 項 — 每次動 workflow 前 30 秒掃過</h2><p data-kind="導言">使用方式</p><p data-kind="導言">4 項全部看完才算掃過。順序不重要，重要的是每次都做。下方 anti-pattern 是最常踩的坑，第一次看完就知道為什麼要這樣。</p><table>
 <thead>
 <tr>
 <th>檢查項</th>
@@ -676,10 +679,13 @@ figure[data-kind="示意"] .practice-pass-list li:nth-child(5)::before,figure[da
 </div></figure><figure data-kind="示意"><div class="anti-card">
 <div class="anti-card-label">EXECUTIONS 時間 ANTI-PATTERN</div>
 <div class="anti-card-body">隔天回來，Executions 第一筆是凌晨某個時間、不是你跑的——表示有 schedule trigger 在自動跑。回頭查 Published 狀態 + trigger 節點設定，否則你跑出的數會跟自動跑的混在一起。</div>
-</div></figure><p data-kind="眉標">(03)</p><h2>Publish 發布狀態 — 4 項中對非工程師最關鍵的一項</h2><section data-kind="重點"><section data-kind="重點"><p>重要習慣</p></section><section data-kind="重點"><p><strong>Toggle 一點就反。每次坐下來，先花 3 秒看右上角顏色。</strong><br/><br/>
+</div></figure><p data-kind="眉標">(03)</p><h2>Publish 發布狀態 — 4 項中對非工程師最關鍵的一項</h2><section data-kind="重點"><p>重要習慣
+
+<strong>Toggle 一點就反。每次坐下來，先花 3 秒看右上角顏色。</strong><br/><br/>
       未發布（Published = false）= 安全。已發布（Published）= trigger 可能隨時自動跑。<br/>
       對 <code>-edit</code> 版 workflow，保持未發布；對 production 版，只有驗證完成後才按 Publish。
-    </p></section></section><figure data-kind="示意"><div class="active-toggle-block">
+    
+</p></section><figure data-kind="示意"><div class="active-toggle-block">
 <div class="active-toggle-title">Toggle 狀態對照</div>
 <div class="toggle-demo">
 <div class="toggle-item">
@@ -694,7 +700,9 @@ figure[data-kind="示意"] .practice-pass-list li:nth-child(5)::before,figure[da
 </div>
 </div>
 <p style="font-size:.88rem;color:var(--c-muted);line-height:1.8;margin-top:14px">第一次 Duplicate <code style="font-family:'Courier New',monospace;font-size:.85em">-edit</code> 完，新 workflow 預設未發布——但學員容易在後續操作中不小心按 Publish。每次坐下繼續做之前，30 秒看一眼右上角發布狀態。</p>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p>如果你的 workflow 有 Telegram trigger 或 Webhook，Published 就表示外部訊息一進來就會觸發——即使你正在改節點。改節點前先保持未發布，改完測試通過再按 Publish。</p></section></section><p data-kind="眉標">(04)</p><h2>self-host vs Cloud — 4 個關鍵差異 + LLM 對話應對</h2><p>確認你在哪個環境之後，下面這 4 點對照決定 LLM 給的建議是否能直接套用。</p><table>
+</div></figure><section data-kind="重點"><p>△
+如果你的 workflow 有 Telegram trigger 或 Webhook，Published 就表示外部訊息一進來就會觸發——即使你正在改節點。改節點前先保持未發布，改完測試通過再按 Publish。
+</p></section><p data-kind="眉標">(04)</p><h2>self-host vs Cloud — 4 個關鍵差異 + LLM 對話應對</h2><p>確認你在哪個環境之後，下面這 4 點對照決定 LLM 給的建議是否能直接套用。</p><table>
 <thead>
 <tr>
 <th>差異點</th>
@@ -729,7 +737,9 @@ figure[data-kind="示意"] .practice-pass-list li:nth-child(5)::before,figure[da
 <td>全量跑前先估算（例：200 張 × 每張 1 次 Gemini = 200 次 execution），看是否超 plan 上限</td>
 </tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p>每次 LLM 對話開頭，加一行環境聲明（見第 6 節的 prompt prefix），LLM 就會自動避開你環境不支援的建議。不要每次都等到 LLM 建議了不能用的節點才補說。</p></section></section><p data-kind="眉標">(05)</p><h2>真實驗收 — 不只 Code 綠燈，下游要真的收到</h2><p data-kind="導言">為什麼 Code 綠燈不夠</p><p data-kind="導言">n8n UI 的綠燈只代表節點執行沒有拋出錯誤。但「節點執行成功」不等於「下游真的收到你以為送出去的東西」。Telegram 顯示 sent 但訊息沒到、Sheet 寫入節點回傳 OK 但實際 row 是空的、Drive 上傳回傳 file ID 但檔案損毀——這些都是 Code 綠燈但驗收失敗的情況。</p><ul>
+</table><section data-kind="重點"><p>△
+每次 LLM 對話開頭，加一行環境聲明（見第 6 節的 prompt prefix），LLM 就會自動避開你環境不支援的建議。不要每次都等到 LLM 建議了不能用的節點才補說。
+</p></section><p data-kind="眉標">(05)</p><h2>真實驗收 — 不只 Code 綠燈，下游要真的收到</h2><p data-kind="導言">為什麼 Code 綠燈不夠</p><p data-kind="導言">n8n UI 的綠燈只代表節點執行沒有拋出錯誤。但「節點執行成功」不等於「下游真的收到你以為送出去的東西」。Telegram 顯示 sent 但訊息沒到、Sheet 寫入節點回傳 OK 但實際 row 是空的、Drive 上傳回傳 file ID 但檔案損毀——這些都是 Code 綠燈但驗收失敗的情況。</p><ul>
 <li>
 
 <strong>Code 全綠燈</strong>：n8n UI 上每個節點的執行結果都沒有紅色錯誤框。

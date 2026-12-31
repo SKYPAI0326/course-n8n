@@ -609,7 +609,9 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{color:
 <div class="outcome-item">能在 Google Cloud Console 建 OAuth 2.0 client + 設 redirect URI 給 n8n 用</div>
 <div class="outcome-item">能用 Gmail Trigger 節點 polling 新信，配合 Switch 節點做多路由分支</div>
 <div class="outcome-item">能設計「結構化 JSON 輸出 prompt」讓 AI 回穩定可解析的分類結果</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🧭</p></section><section data-kind="重點"><p><strong>先看這裡：#09 是進階選修</strong><br/>Lite Pack 仍會匯入 14 個 workflow，但核心驗證是 13 個；未設定 Gmail OAuth 時請先跳過 #09，不會影響 #01–#08、#10–#14。需要實際 polling Gmail 時，再依下方步驟建立 OAuth。</p></section></section><p data-kind="眉標">(01) 為什麼這個 workflow 重要</p><h2>Make vs n8n 信箱分類對等度誠實對比</h2><p data-kind="導言">為什麼這頁不藏優劣</p><p data-kind="導言">「信箱分類通知」是 Make 真的做得很好的場景。如果你只處理 &lt; 300 封信/月、純雲端 + 不在乎本地 AI、信件不含敏感資料 — 繼續用 Make 沒問題。n8n 的優勢只在 3 個情境，下表是不藏的對比。</p><table>
+</div></figure><section data-kind="重點"><p>🧭
+<strong>先看這裡：#09 是進階選修</strong><br/>Lite Pack 仍會匯入 14 個 workflow，但核心驗證是 13 個；未設定 Gmail OAuth 時請先跳過 #09，不會影響 #01–#08、#10–#14。需要實際 polling Gmail 時，再依下方步驟建立 OAuth。
+</p></section><p data-kind="眉標">(01) 為什麼這個 workflow 重要</p><h2>Make vs n8n 信箱分類對等度誠實對比</h2><p data-kind="導言">為什麼這頁不藏優劣</p><p data-kind="導言">「信箱分類通知」是 Make 真的做得很好的場景。如果你只處理 &lt; 300 封信/月、純雲端 + 不在乎本地 AI、信件不含敏感資料 — 繼續用 Make 沒問題。n8n 的優勢只在 3 個情境，下表是不藏的對比。</p><table>
 <thead><tr><th>維度</th><th>Make（雲端）</th><th>n8n（本機）</th></tr></thead>
 <tbody>
 <tr><td>設定難度</td><td>15 分鐘（Gmail OAuth 一鍵授權）</td><td>較高；需自建 Google Cloud Project（選修）</td></tr>
@@ -621,7 +623,9 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{color:
 <tr><td>長期擁有權</td><td>scenario 是 Make 的</td><td>workflow 是你的（開源 + 自家硬碟）</td></tr>
 <tr><td>當 Make 收掉 / 改價</td><td>工作流斷</td><td>不影響</td></tr>
 </tbody>
-</table><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>結論</strong>：低量、不在乎機密、純雲端 → Make 簡單。高量（&gt; 1000 封/月）、機密信件、要串本機檔案歸檔 → n8n 是唯一解。本 workflow 做給後者學員。</p></section></section><p data-kind="眉標">(02) GMAIL OAUTH 設定（進階選修；只在執行 #09 時需要）</p><h2>前置作業：建 Google Cloud Project + OAuth Client</h2><p data-kind="導言">需要執行 #09 時才做</p><p data-kind="導言">Telegram bot token 是純字串貼上就用。Gmail 屬於 Google 帳號級別權限，必須走 OAuth 授權同意流程，需要你建 Google Cloud Project + OAuth client + 加 redirect URI 對應到本機 n8n。這段設定只影響 #09；若目前只做核心驗證，可以先跳過。</p><section data-kind="步驟" data-label="1"><h3>建 Google Cloud Project</h3><ol>
+</table><section data-kind="重點"><p>🎯
+<strong>結論</strong>：低量、不在乎機密、純雲端 → Make 簡單。高量（&gt; 1000 封/月）、機密信件、要串本機檔案歸檔 → n8n 是唯一解。本 workflow 做給後者學員。
+</p></section><p data-kind="眉標">(02) GMAIL OAUTH 設定（進階選修；只在執行 #09 時需要）</p><h2>前置作業：建 Google Cloud Project + OAuth Client</h2><p data-kind="導言">需要執行 #09 時才做</p><p data-kind="導言">Telegram bot token 是純字串貼上就用。Gmail 屬於 Google 帳號級別權限，必須走 OAuth 授權同意流程，需要你建 Google Cloud Project + OAuth client + 加 redirect URI 對應到本機 n8n。這段設定只影響 #09；若目前只做核心驗證，可以先跳過。</p><section data-kind="步驟" data-label="1"><h3>建 Google Cloud Project</h3><ol>
 <li>到 <strong>https://console.cloud.google.com</strong> 登入你 Gmail</li>
 <li>左上角 Project 下拉 → New Project</li>
 <li>命名 <code>n8n-lite-pack</code>（隨意）→ Create</li>
@@ -645,7 +649,9 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{color:
 </li>
 <li>Create → 跳出對話框含 <strong>Client ID</strong> + <strong>Client secret</strong></li>
 <li>把 client_id + client_secret 複製到記事本</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p>redirect URI <strong>不能用 https</strong>（本機 n8n 沒 SSL）、不能省 port（5678 必須在）、不能換 path（必須 <code>/rest/oauth2-credential/callback</code>）。任何字元錯都會在 Step 5 OAuth 流程跳「redirect_uri_mismatch」錯誤。</p></section></section></section><section data-kind="步驟" data-label="5"><h3>在 n8n 內建 Gmail credential</h3><ol>
+</ol><section data-kind="重點"><p>🚨
+redirect URI <strong>不能用 https</strong>（本機 n8n 沒 SSL）、不能省 port（5678 必須在）、不能換 path（必須 <code>/rest/oauth2-credential/callback</code>）。任何字元錯都會在 Step 5 OAuth 流程跳「redirect_uri_mismatch」錯誤。
+</p></section></section><section data-kind="步驟" data-label="5"><h3>在 n8n 內建 Gmail credential</h3><ol>
 <li>瀏覽器開 n8n（http://localhost:5678）→ 左側 <strong>Credentials</strong> → <strong>+ New</strong></li>
 <li>搜尋 <code>Gmail OAuth2 API</code> → 選</li>
 <li>填 Client ID + Client Secret（從 Step 4 複製來的）</li>
@@ -700,15 +706,23 @@ urgency 取值：high / normal / low</div>
 </ul>
 <p><strong>vs Make Router</strong>：Make Router 一個 input 多個 output，每個 path 是 filter + 後續模組。功能等效但 Make UI 點點選選比較直觀。n8n 的 Switch 寫得清楚但要懂 expression。</p>
 </div>
-</div></figure><p data-kind="眉標">(05) DESIGN RATIONALE</p><h2>設計選擇</h2><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼預設未發布（Published = false）</strong>？<br/>
-    Gmail Trigger 一發布就會立刻 polling 你 Gmail。Lite Pack import 後如果預設已發布，credential 還沒設好會立刻噴錯誤。要執行 #09 時，先設好 credential + 調整 polling 頻率再按 Publish；只做核心驗證可略過 #09。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼 polling 預設「每 1 分鐘」</strong>？<br/>
-    測試方便（寄一封信 1 分鐘內看到分類結果）。但生產環境會吃 Gmail API 額度（每次 polling = 1 ops），建議改 5-15 分鐘。教學時讓學員體驗即時感，學員自己改。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>OAuth Test Mode 限制</strong>：Step 3 設 OAuth consent screen 為 External 時，預設 publishing status 是 Testing。Testing 只允許 Test Users 列表內的帳號授權，且可能有權杖期限與使用限制。個人／課堂測試停在 Testing 即可；只有要公開給其他使用者時，才需要進一步處理 Google 驗證。</p></section></section><p data-kind="眉標">(06) 改造方向</p><h2>把這個 workflow 改成你業務的 5 種方向</h2><ol>
+</div></figure><p data-kind="眉標">(05) DESIGN RATIONALE</p><h2>設計選擇</h2><section data-kind="重點"><p>💭
+<strong>為什麼預設未發布（Published = false）</strong>？<br/>
+    Gmail Trigger 一發布就會立刻 polling 你 Gmail。Lite Pack import 後如果預設已發布，credential 還沒設好會立刻噴錯誤。要執行 #09 時，先設好 credential + 調整 polling 頻率再按 Publish；只做核心驗證可略過 #09。
+</p></section><section data-kind="重點"><p>💭
+<strong>為什麼 polling 預設「每 1 分鐘」</strong>？<br/>
+    測試方便（寄一封信 1 分鐘內看到分類結果）。但生產環境會吃 Gmail API 額度（每次 polling = 1 ops），建議改 5-15 分鐘。教學時讓學員體驗即時感，學員自己改。
+</p></section><section data-kind="重點"><p>⚠️
+<strong>OAuth Test Mode 限制</strong>：Step 3 設 OAuth consent screen 為 External 時，預設 publishing status 是 Testing。Testing 只允許 Test Users 列表內的帳號授權，且可能有權杖期限與使用限制。個人／課堂測試停在 Testing 即可；只有要公開給其他使用者時，才需要進一步處理 Google 驗證。
+</p></section><p data-kind="眉標">(06) 改造方向</p><h2>把這個 workflow 改成你業務的 5 種方向</h2><ol>
 <li><strong>合約路由串 #02 / #03</strong>：合約類信件抽附件 PDF 丟進 starter kit 的主機資料夾 <code>shared/pdf-inbox/</code>（macOS 可在 <code>~/Downloads/n8n-starter-kit/shared/pdf-inbox/</code> 找到；Windows 可在 <code>%USERPROFILE%\\Downloads\\n8n-starter-kit\\shared\\pdf-inbox\\</code> 找到），後續 n8n 節點一律使用 <code>/files/shared/pdf-inbox/</code> → #02 自動 AI 改名 → 你自動拿到歸檔合約。這是把附件處理放進本機的選項；若使用雲端流程，則要另外設計可連線的檔案位置。</li>
 <li><strong>詢問路由串 Notion / Sheets</strong>：詢問類信件加 row 到 Notion database / Google Sheets 待辦清單，每天早上人工檢視一次（搭 #04 定時 AI 日報摘要 Notion 內容）。</li>
 <li><strong>換本地 LLM</strong>：把 Code 節點 jsCode 內 Gemini URL 換成本機 Ollama（例如 <code>http://host.docker.internal:11434/api/generate</code> + Llama 3 model）。可降低信件內容送往外部 AI 的範圍；若 Gmail 本身仍在使用，郵件資料仍會留在 Google 服務中。</li>
 <li><strong>多 Gmail label 分類</strong>：Gmail Trigger 加 <code>filters.labels</code> 設定，只 polling 特定 label（例如 <code>Important</code>）。或不同 label 跑不同 workflow。</li>
 <li><strong>定時轉日報</strong>：accumulate 一天的分類結果（寫到本機 JSON 檔），每天 18:00 用 #04 的 Schedule 模式統整成「今日信件分類報告」推 Telegram。</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>這是 Lite Pack 中段的外部服務案例。若你已完成 Gmail OAuth，接著可依序閱讀 #10–#14；若先跳過 #09，直接從 #10 繼續即可。前面的 #01–#08 已建立 webhook、檔案處理、Expression 與錯誤分支基礎。</p></section></section></main>
+</ol><section data-kind="重點"><p>🎯
+這是 Lite Pack 中段的外部服務案例。若你已完成 Gmail OAuth，接著可依序閱讀 #10–#14；若先跳過 #09，直接從 #10 繼續即可。前面的 #01–#08 已建立 webhook、檔案處理、Expression 與錯誤分支基礎。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-workflow-08-expression.html">← 上一節：n8n Expression 語法速查表：改造其他 workflow 必看</a><a class="primary" href="../lessons/m0-workflow-10-folder-organize.html">下一節：客戶資料夾自動整理：丟一堆混雜檔案，n8n 自動分類 + 命名 + 產交接 index →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

@@ -587,12 +587,18 @@ figure[data-kind="示意"] .copy-btn.ok,figure[data-kind="互動"] .copy-btn.ok{
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第零章 · 0-2</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">M0 · QUICKSTART · MAC</p><h1>從零在 Mac 安裝 Lite Pack：60-90 分鐘建立可驗證環境</h1><p data-kind="導言">這是「先用後學」路線的入口頁。你不用先懂 Docker、不用先懂 n8n、不用先懂 webhook —— 跟著本頁四階段做下去，60-90 分鐘後你的 Mac 上會有一個能持續使用的 n8n 工作站，內含 14 個現成 workflow，其中 13 個是核心驗證流程，#09 Gmail 分類是需要 OAuth 的進階選修；未設定 Gmail 時可先跳過。請先確認 macOS 在 Docker 官方目前支援範圍內（課程建議至少 macOS 14）、下載了 Intel／Apple Silicon 對應版本，並能輸入系統密碼處理 Gatekeeper。原理之後再去 Module 1-4 慢慢學。</p><section data-kind="重點"><section data-kind="重點"><p>🧭</p></section><section data-kind="重點"><p><strong>先做入場 Gate，再開始安裝：</strong>若 Docker Desktop 無法啟動、系統不允許輸入密碼／允許安全性元件，先回到 <a href="m1-1-overview.html">1.1.0 參與門檻頁</a>，安排借用機、遠端備援或請 IT 處理。</p></section></section><figure data-kind="示意"><div class="outcomes">
+<main data-正文="" id="main"><p data-kind="眉標">M0 · QUICKSTART · MAC</p><h1>從零在 Mac 安裝 Lite Pack：60-90 分鐘建立可驗證環境</h1><p data-kind="導言">這是「先用後學」路線的入口頁。你不用先懂 Docker、不用先懂 n8n、不用先懂 webhook —— 跟著本頁四階段做下去，60-90 分鐘後你的 Mac 上會有一個能持續使用的 n8n 工作站，內含 14 個現成 workflow，其中 13 個是核心驗證流程，#09 Gmail 分類是需要 OAuth 的進階選修；未設定 Gmail 時可先跳過。請先確認 macOS 在 Docker 官方目前支援範圍內（課程建議至少 macOS 14）、下載了 Intel／Apple Silicon 對應版本，並能輸入系統密碼處理 Gatekeeper。原理之後再去 Module 1-4 慢慢學。</p><section data-kind="重點"><p>🧭
+<strong>先做入場 Gate，再開始安裝：</strong>若 Docker Desktop 無法啟動、系統不允許輸入密碼／允許安全性元件，先回到 <a href="m1-1-overview.html">1.1.0 參與門檻頁</a>，安排借用機、遠端備援或請 IT 處理。
+</p></section><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
 <div class="outcome-item">能在 Mac（Intel / Apple Silicon 皆可）從零安裝 Docker Desktop + n8n 並完成首次設定</div>
 <div class="outcome-item">能執行 setup-wizard.command；Gemini API key 為必要條件，Telegram 金鑰只在選擇通知分支時準備</div>
 <div class="outcome-item">能在自己電腦上選 1 個基準 demo workflow 驗證輸出；Telegram、PDF、批次、日報與 Webhook 案例依憑證與環境選做</div>
-</div></figure><p data-kind="眉標">(00) STEP ZERO · 重灌學員必做｜新手跳過</p><h2>先把 Mac 上既有的 n8n / Docker 殘留清乾淨</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">如果你以前裝過 n8n（自己摸索、跟別的教學、舊版 Desktop App），這次重灌會撞 port、撞 volume、撞 cloudflared process — 新跑的 n8n 啟動失敗或行為怪異 90% 是這個原因。把舊的全清掉再從新版下手，比邊裝邊修快得多。</p><section data-kind="重點"><section data-kind="重點"><p>🆕</p></section><section data-kind="重點"><p><strong>完全沒裝過 Docker / n8n 的新手？</strong>步驟 0 內所有指令都需要 Docker（如 docker info / docker rm）。<strong>請直接跳到 <a href="#phaseA">Phase A</a> 從零裝</strong>，裝完不用回來做步驟 0（你電腦本來就乾淨無殘留）。步驟 0 是「以前裝過 n8n / 跟過別的教學留下殘留」的學員才需要做的歸零步驟。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>會清掉</strong>：所有 n8n / postgres container + volume + network、cloudflared 殘留 process、所有 starter-kit / lite-pack 解壓資料夾、所有殘留 zip。<br/><strong>不會動到</strong>：Docker Desktop 本身、Docker image cache（重灌會直接拿 cache，不重新下載 GB 級 image）、Telegram bot、Gemini API key、Cloudflare 帳號（這些都在雲端）。</p></section></section><section data-kind="步驟" data-label="1"><h3>STEP 0-1</h3><p>先把終端機準備好
+</div></figure><p data-kind="眉標">(00) STEP ZERO · 重灌學員必做｜新手跳過</p><h2>先把 Mac 上既有的 n8n / Docker 殘留清乾淨</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">如果你以前裝過 n8n（自己摸索、跟別的教學、舊版 Desktop App），這次重灌會撞 port、撞 volume、撞 cloudflared process — 新跑的 n8n 啟動失敗或行為怪異 90% 是這個原因。把舊的全清掉再從新版下手，比邊裝邊修快得多。</p><section data-kind="重點"><p>🆕
+<strong>完全沒裝過 Docker / n8n 的新手？</strong>步驟 0 內所有指令都需要 Docker（如 docker info / docker rm）。<strong>請直接跳到 <a href="#phaseA">Phase A</a> 從零裝</strong>，裝完不用回來做步驟 0（你電腦本來就乾淨無殘留）。步驟 0 是「以前裝過 n8n / 跟過別的教學留下殘留」的學員才需要做的歸零步驟。
+</p></section><section data-kind="重點"><p>⚠️
+<strong>會清掉</strong>：所有 n8n / postgres container + volume + network、cloudflared 殘留 process、所有 starter-kit / lite-pack 解壓資料夾、所有殘留 zip。<br/><strong>不會動到</strong>：Docker Desktop 本身、Docker image cache（重灌會直接拿 cache，不重新下載 GB 級 image）、Telegram bot、Gemini API key、Cloudflare 帳號（這些都在雲端）。
+</p></section><section data-kind="步驟" data-label="1"><h3>STEP 0-1</h3><p>先把終端機準備好
 </p><p>打開 <strong>Terminal</strong>（應用程式 → 工具程式 → 終端機，或 Spotlight 搜「Terminal」）。第一行先跑這個讓 zsh 認得 # 註解：</p><pre data-kind="複製">setopt interactivecomments</pre><p>沒跑這行的話，後面所有 # 註解會被當成指令導致 zsh 噴 command not found: #（不影響實際執行但很嚇人）。</p></section><section data-kind="步驟" data-label="2"><h3>STEP 0-2</h3><p>確認 Docker Desktop 在跑
 </p><p>選單列右上角應該有鯨魚 icon（不再動畫表示就緒）。沒安裝的話跳到 Phase A 先裝。</p><pre data-kind="複製">docker info &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "✅ Docker daemon 正常" || echo "❌ 先打開 Docker Desktop"</pre></section><section data-kind="步驟" data-label="3"><h3>STEP 0-3</h3><p>清掉所有 n8n / postgres container + volume + network
 </p><pre data-kind="複製"># 用 docker compose down -v 走正規路徑（如果 starter-kit 還在）
@@ -622,13 +628,14 @@ done &lt; &lt;(docker network ls --filter "name=n8n" -q)</pre></section><section
 </p><pre data-kind="複製"># 之前雙擊 tunnel-quick.command 開的 cloudflared 可能還在跑
 pkill -f "cloudflared.*trycloudflare" 2&gt;/dev/null || true
 pkill -f "cloudflared tunnel" 2&gt;/dev/null || true
-ps aux | grep -v grep | grep cloudflared || echo "✅ cloudflared 已清乾淨"</pre><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p>如果驗證還看到 <strong>root 權限的 cloudflared</strong>，是以前裝過 cloudflared service install 的 launchd service，需要 sudo 卸載：
+ps aux | grep -v grep | grep cloudflared || echo "✅ cloudflared 已清乾淨"</pre><section data-kind="重點"><p>⚠️
+如果驗證還看到 <strong>root 權限的 cloudflared</strong>，是以前裝過 cloudflared service install 的 launchd service，需要 sudo 卸載：
           </p><pre data-kind="複製"># 卸載 launchd service
 sudo launchctl list | grep -i cloudflare
 sudo cloudflared service uninstall 2&gt;/dev/null || true
 sudo pkill -f cloudflared 2&gt;/dev/null || true
 sleep 2
-ps aux | grep -v grep | grep cloudflared || echo "✅ 完全清乾淨"</pre></section></section></section><section data-kind="步驟" data-label="5"><h3>STEP 0-5</h3><p>刪所有解壓資料夾 + 殘留 zip
+ps aux | grep -v grep | grep cloudflared || echo "✅ 完全清乾淨"</pre></section></section><section data-kind="步驟" data-label="5"><h3>STEP 0-5</h3><p>刪所有解壓資料夾 + 殘留 zip
 </p><pre data-kind="複製"># 含 macOS 防覆蓋產生的 starter-kit 2 / 3
 rm -rf ~/Downloads/n8n-starter-kit*
 rm -rf ~/Desktop/n8n-starter-kit*
@@ -655,9 +662,13 @@ echo "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</
 </p><p>到 <strong>https://www.docker.com/products/docker-desktop/</strong> 下載 Mac 版安裝。</p><ul>
 <li>Apple Silicon（M1/M2/M3/M4）→ 選 <strong>Apple Silicon</strong> 那個下載按鈕</li>
 <li>Intel Mac → 選 <strong>Intel Chip</strong> 那個按鈕</li>
-</ul><p>下載 .dmg → 雙擊 → 把 Docker.app 拖到 Applications → 第一次打開要 input 密碼授權。等選單列鯨魚 icon 不再動畫表示就緒。</p><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p>不用註冊 Docker Hub 帳號就能用本課程所有功能。Docker Desktop 啟動時跳註冊頁可以直接 X 關掉。</p></section></section></section><section data-kind="步驟" data-label="8"><h3>A2</h3><p>下載 n8n-starter-kit.zip
+</ul><p>下載 .dmg → 雙擊 → 把 Docker.app 拖到 Applications → 第一次打開要 input 密碼授權。等選單列鯨魚 icon 不再動畫表示就緒。</p><section data-kind="重點"><p>💡
+不用註冊 Docker Hub 帳號就能用本課程所有功能。Docker Desktop 啟動時跳註冊頁可以直接 X 關掉。
+</p></section></section><section data-kind="步驟" data-label="8"><h3>A2</h3><p>下載 n8n-starter-kit.zip
 </p><p>從本課程下載試跑包：</p><p><a href="../assets/n8n-starter-kit.zip?v=1.1.0">⬇ 下載 n8n-starter-kit.zip（n8n 本機環境試跑包）</a>
-</p><p>下載後在 Finder Downloads 雙擊解壓 → 同層產生 ~/Downloads/n8n-starter-kit/。</p><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p>如果你前面步驟 0 沒清，會解壓成 n8n-starter-kit 2（macOS 防覆蓋）→ 回步驟 0 重做歸零。</p></section></section></section><section data-kind="步驟" data-label="9"><h3>A3</h3><p>macOS Gatekeeper：處理被擋的 .command
+</p><p>下載後在 Finder Downloads 雙擊解壓 → 同層產生 ~/Downloads/n8n-starter-kit/。</p><section data-kind="重點"><p>⚠️
+如果你前面步驟 0 沒清，會解壓成 n8n-starter-kit 2（macOS 防覆蓋）→ 回步驟 0 重做歸零。
+</p></section></section><section data-kind="步驟" data-label="9"><h3>A3</h3><p>macOS Gatekeeper：處理被擋的 .command
 </p><p>解壓後資料夾內有 start / stop / update / tunnel-quick 共 4 個 .command 腳本。若第一次雙擊時被 Gatekeeper 擋，依下列方式處理；若沒有被擋，直接進入 A4：</p><ol>
 <li>逐一雙擊仍被擋的 .command；若跳出「無法打開」對話框，按「取消」後繼續下一個</li>
 <li>開啟「系統設定 → 隱私權與安全性」，捲到「安全性」區塊</li>
@@ -667,12 +678,20 @@ echo "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</
         需要使用的 .command 都能雙擊執行；若某個檔案仍被擋，只處理該檔案即可。
       
 </p></section><section data-kind="步驟" data-label="10"><h3>A4</h3><p>第一次雙擊 start.command（建 .env）
-</p><p>雙擊 ~/Downloads/n8n-starter-kit/start.command。第一次會自動把 .env.example 複製成 .env 並打開 TextEdit 讓你編輯。</p><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>改密碼</strong>：把 POSTGRES_PASSWORD=please_change_me_to_a_strong_password 那行的值改成自己的強密碼（至少 16 字元、混合英數字符），存檔關閉。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>不要再改第二次</strong>：Postgres 密碼第一次寫進 volume 之後，之後改 .env 不會自動同步，會造成「password authentication failed」。設好就不要再改。</p></section></section></section><section data-kind="步驟" data-label="11"><h3>A5</h3><p>再次雙擊 start.command（真的啟動）
+</p><p>雙擊 ~/Downloads/n8n-starter-kit/start.command。第一次會自動把 .env.example 複製成 .env 並打開 TextEdit 讓你編輯。</p><section data-kind="重點"><p>⚠️
+<strong>改密碼</strong>：把 POSTGRES_PASSWORD=please_change_me_to_a_strong_password 那行的值改成自己的強密碼（至少 16 字元、混合英數字符），存檔關閉。
+</p></section><section data-kind="重點"><p>🚨
+<strong>不要再改第二次</strong>：Postgres 密碼第一次寫進 volume 之後，之後改 .env 不會自動同步，會造成「password authentication failed」。設好就不要再改。
+</p></section></section><section data-kind="步驟" data-label="11"><h3>A5</h3><p>再次雙擊 start.command（真的啟動）
 </p><p>這次會真的拉 Docker image + 啟動 container。<strong>首次需 1-5 分鐘下載 postgres / n8n image</strong>。終端機每 10 秒輸出進度。</p><p data-kind="看到">預期看到（成功）</p><p data-kind="看到">
         終端機顯示 ✅ n8n 已啟動：http://localhost:5678，瀏覽器自動開到 n8n 主介面。
       
-</p><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p>如果跳「Port 5678 已被佔用」→ 按「停掉並重啟」自動清理。<br/>如果跳「postgres 密碼認證失敗」→ 按「重置並重啟」自動 down -v 清 volume。</p></section></section></section><section data-kind="步驟" data-label="12"><h3>A6</h3><p>建立 n8n Owner Account
-</p><p>瀏覽器開 http://localhost:5678，看到 <strong>「Set up owner account」</strong>引導頁。</p><section data-kind="重點"><section data-kind="重點"><p>🚨</p></section><section data-kind="重點"><p><strong>用 Chrome / Firefox / Edge，不要用 Safari</strong>（Safari 對 localhost cookie 限制嚴格，可能登入後一直跳回登入頁）。</p></section></section><ol>
+</p><section data-kind="重點"><p>⚠️
+如果跳「Port 5678 已被佔用」→ 按「停掉並重啟」自動清理。<br/>如果跳「postgres 密碼認證失敗」→ 按「重置並重啟」自動 down -v 清 volume。
+</p></section></section><section data-kind="步驟" data-label="12"><h3>A6</h3><p>建立 n8n Owner Account
+</p><p>瀏覽器開 http://localhost:5678，看到 <strong>「Set up owner account」</strong>引導頁。</p><section data-kind="重點"><p>🚨
+<strong>用 Chrome / Firefox / Edge，不要用 Safari</strong>（Safari 對 localhost cookie 限制嚴格，可能登入後一直跳回登入頁）。
+</p></section><ol>
 <li>Email：填你的（任意 email，不會驗證）</li>
 <li>密碼：自定（至少 8 字元含大小寫與數字）</li>
 <li>跳過後續行銷問卷</li>
@@ -686,12 +705,16 @@ echo "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</
 
 
 
-</p><p data-kind="眉標">(02) PHASE B</p><h2>Lite Pack 一鍵安裝（10 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這一階段用 setup-wizard 把 14 個 workflow 匯入 n8n。執行 wizard 前，n8n 必須已啟動，而且一定要準備 Gemini API key；Telegram 是選配，Gmail OAuth 只在要執行 #09 時才需要。wizard 會依你的選擇建立 1 或 2 個 credentials，Gemini smoke test 必做，Telegram smoke test 只在啟用 Telegram 時執行。</p><section data-kind="重點"><section data-kind="重點"><p>📋</p></section><section data-kind="重點"><p><strong>事前準備</strong>：Gemini 是必要條件；Telegram 只有在你要測試通知 workflow 時才需要。<br/>
+</p><p data-kind="眉標">(02) PHASE B</p><h2>Lite Pack 一鍵安裝（10 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這一階段用 setup-wizard 把 14 個 workflow 匯入 n8n。執行 wizard 前，n8n 必須已啟動，而且一定要準備 Gemini API key；Telegram 是選配，Gmail OAuth 只在要執行 #09 時才需要。wizard 會依你的選擇建立 1 或 2 個 credentials，Gemini smoke test 必做，Telegram smoke test 只在啟用 Telegram 時執行。</p><section data-kind="重點"><p>📋
+<strong>事前準備</strong>：Gemini 是必要條件；Telegram 只有在你要測試通知 workflow 時才需要。<br/>
     1. <strong>必要：Gemini API key</strong>：到 <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>，依帳號與方案建立金鑰。新建立的 authorization key 常見 AQ. 開頭；舊的 standard key 可能是 AIza...。請貼上完整內容，精靈最後會用 Gemini smoke test 驗證是否可用。<br/>
     2. <strong>選配：Telegram bot token</strong>：Telegram 找 @BotFather → /newbot → 依指示建立 bot。<br/>
-    3. <strong>選配：Telegram chat ID</strong>：對你的 bot 發任意訊息，再開 https://api.telegram.org/bot&lt;你的TOKEN&gt;/getUpdates，找 chat.id 的數字。</p></section></section><section data-kind="步驟" data-label="13"><h3>B1</h3><p>下載 Lite Pack zip
+    3. <strong>選配：Telegram chat ID</strong>：對你的 bot 發任意訊息，再開 https://api.telegram.org/bot&lt;你的TOKEN&gt;/getUpdates，找 chat.id 的數字。
+</p></section><section data-kind="步驟" data-label="13"><h3>B1</h3><p>下載 Lite Pack zip
 <a href="../assets/n8n-lite-pack.zip?v=1.3.7">⬇ 下載 n8n-lite-pack.zip（14 個 workflow 範例集）</a>
-</p><section data-kind="重點"><section data-kind="重點"><p>🩹</p></section><section data-kind="重點"><p><strong>已安裝 Lite Pack 的學員：</strong>若 #06 或 #12 的本機操作頁錯誤顯示課程網站密碼頁，請下載<a href="../assets/n8n-lite-pack-ui-fix.zip?v=1.0.0">本機 UI 局部修補包</a>。它只更新這兩個頁面，不需重裝或清除其他練習；操作前請先確認 Docker Desktop 與 n8n-starter-kit 正在執行。</p></section></section><p>下載後 Finder 雙擊解壓 → 同層產生 ~/Downloads/n8n-lite-pack/。</p></section><section data-kind="步驟" data-label="14"><h3>B2</h3><p>macOS Gatekeeper 解鎖 setup-wizard.command
+</p><section data-kind="重點"><p>🩹
+<strong>已安裝 Lite Pack 的學員：</strong>若 #06 或 #12 的本機操作頁錯誤顯示課程網站密碼頁，請下載<a href="../assets/n8n-lite-pack-ui-fix.zip?v=1.0.0">本機 UI 局部修補包</a>。它只更新這兩個頁面，不需重裝或清除其他練習；操作前請先確認 Docker Desktop 與 n8n-starter-kit 正在執行。
+</p></section><p>下載後 Finder 雙擊解壓 → 同層產生 ~/Downloads/n8n-lite-pack/。</p></section><section data-kind="步驟" data-label="14"><h3>B2</h3><p>macOS Gatekeeper 解鎖 setup-wizard.command
 </p><ol>
 <li>進 ~/Downloads/n8n-lite-pack/ 雙擊 setup-wizard.command；若跳「無法打開」，按「取消」後進行下一步</li>
 <li>只有出現阻擋時，開啟「系統設定 → 隱私權與安全性」→ 找到「setup-wizard.command 已被阻擋使用」→ 按「強制打開」→ 確認密碼；若直接啟動，繼續 B3</li>
@@ -786,7 +809,9 @@ echo "今日完成：n8n Lite Pack 安裝。明日待辦：跑 5 個 demo workfl
         (3) Telegram 收到通知<br/>
         (4) Code 節點 Output 的 aiError 為 null
       
-</p></section><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p><strong>Phase C 完成判定</strong>：每個 demo 都要依自己的憑證與測試資料逐一記錄。Gemini-only 路徑至少完成 C3～C5；啟用 Telegram 後才可完成 C2 與 C6。若要宣稱 5 個案例全鏈路通過，需啟用 Telegram 並完成 C2～C6。其餘 workflow 先保留作為改造練習素材。<br/>下一步去 <a href="m0-workflow-tour.html">工作流設計拆解</a>學習每個 workflow 怎麼設計、為什麼這樣設計、自己怎麼改造。</p></section></section><p data-kind="眉標">(04) TROUBLESHOOT</p><h2>卡關時看這</h2><section data-kind="步驟" data-label="23"><h3>A4 雙擊 start.command 沒反應 / 終端機馬上關</h3><p>對 .command 按右鍵 → 用「終端機」開啟，看終端機輸出錯誤訊息。常見：Docker Desktop 沒開（先到選單列點鯨魚 icon 啟動）。</p></section><section data-kind="步驟" data-label="24"><h3>A6 localhost:5678 連不上 / 載入一直轉</h3><ol>
+</p></section><section data-kind="重點"><p>🎯
+<strong>Phase C 完成判定</strong>：每個 demo 都要依自己的憑證與測試資料逐一記錄。Gemini-only 路徑至少完成 C3～C5；啟用 Telegram 後才可完成 C2 與 C6。若要宣稱 5 個案例全鏈路通過，需啟用 Telegram 並完成 C2～C6。其餘 workflow 先保留作為改造練習素材。<br/>下一步去 <a href="m0-workflow-tour.html">工作流設計拆解</a>學習每個 workflow 怎麼設計、為什麼這樣設計、自己怎麼改造。
+</p></section><p data-kind="眉標">(04) TROUBLESHOOT</p><h2>卡關時看這</h2><section data-kind="步驟" data-label="23"><h3>A4 雙擊 start.command 沒反應 / 終端機馬上關</h3><p>對 .command 按右鍵 → 用「終端機」開啟，看終端機輸出錯誤訊息。常見：Docker Desktop 沒開（先到選單列點鯨魚 icon 啟動）。</p></section><section data-kind="步驟" data-label="24"><h3>A6 localhost:5678 連不上 / 載入一直轉</h3><ol>
 <li>確認 Docker Desktop 鯨魚 icon 不再動畫</li>
 <li>終端機跑 docker ps | grep n8n 應有 2 個 container（n8n + postgres）狀態 healthy</li>
 <li>如果 container 不在，重雙擊 start.command</li>

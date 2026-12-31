@@ -670,14 +670,20 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{color:
 <div class="node-body">
 <p><code>fileName: {{ $json.outputPath }}</code> 寫到 <code>shared/daily-output/daily-YYYY-MM-DD.md</code>。完成後打開檔案，核對四段內容、來源檔案清單與 Code JSON 的數量。</p>
 </div>
-</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計</h2><section data-kind="重點"><section data-kind="重點"><p>💭</p></section><section data-kind="重點"><p><strong>為什麼 maxOutputTokens 設 2000 而 #02 只設 200</strong>？<br/>
-    Markdown 日報含 4 段結構化內容容易 800-1500 tokens。設 2000 留餘裕；同時使用 <code>thinkingConfig: { thinkingLevel: 'minimal' }</code>，避免推理消耗過多輸出額度。</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>輸入太少，摘要容易失真</strong>：實測時如果 daily-input/ 內只有 1–2 份簡短測試檔（總字數 &lt; 200），模型可能補出輸入沒有的產品名或待辦。課堂請使用可辨識的會議記錄、待辦或專案檔案；完成後以 <code>filesProcessed</code>、來源清單與原檔逐項核對，才採用日報內容。</p></section></section><p data-kind="眉標">(04) 改造方向</p><h2>5 種改造方向</h2><ol>
+</div></figure><p data-kind="眉標">(03) DESIGN RATIONALE</p><h2>為什麼這樣設計</h2><section data-kind="重點"><p>💭
+<strong>為什麼 maxOutputTokens 設 2000 而 #02 只設 200</strong>？<br/>
+    Markdown 日報含 4 段結構化內容容易 800-1500 tokens。設 2000 留餘裕；同時使用 <code>thinkingConfig: { thinkingLevel: 'minimal' }</code>，避免推理消耗過多輸出額度。
+</p></section><section data-kind="重點"><p>⚠️
+<strong>輸入太少，摘要容易失真</strong>：實測時如果 daily-input/ 內只有 1–2 份簡短測試檔（總字數 &lt; 200），模型可能補出輸入沒有的產品名或待辦。課堂請使用可辨識的會議記錄、待辦或專案檔案；完成後以 <code>filesProcessed</code>、來源清單與原檔逐項核對，才採用日報內容。
+</p></section><p data-kind="眉標">(04) 改造方向</p><h2>5 種改造方向</h2><ol>
 <li><strong>改 cron 排程</strong>：8:00 換成你的工作節奏（凌晨 6:00、中午 12:00、晚上 23:00）。週報設 <code>0 9 * * 1</code>（每週一早上 9 點）。</li>
 <li><strong>換 prompt 改風格</strong>：「給高層看的精煉版（每段 1-2 句）」/「給同事看的詳細版」/「給客戶看的成果報告」。同個架構切換不同對象。</li>
 <li><strong>串 Email 寄日報</strong>：在 Write 之後加 Email Send 節點（Gmail / SMTP），每天日報自動寄到自己信箱。</li>
 <li><strong>串 Telegram 推日報</strong>：複製 #05 Telegram 節點接在 Code 後面，把 markdown 推到你的 Telegram。</li>
 <li><strong>多語言版本</strong>：同個 input 跑 2 次 prompt（中 + 英），輸出兩份 daily-{date}-zh.md / daily-{date}-en.md。</li>
-</ol><section data-kind="重點"><section data-kind="重點"><p>🎯</p></section><section data-kind="重點"><p>下一個 <a href="m0-workflow-05-telegram.html">#05 Telegram 通知</a>是最簡 3 節點，回到基礎理解 Telegram bot 串接。</p></section></section></main>
+</ol><section data-kind="重點"><p>🎯
+下一個 <a href="m0-workflow-05-telegram.html">#05 Telegram 通知</a>是最簡 3 節點，回到基礎理解 Telegram bot 串接。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m0-workflow-03-batch.html">← 上一節：資料工廠精髓：100 份混合品質 PDF 自動分流，壞檔不會炸整批</a><a class="primary" href="../lessons/m0-workflow-05-telegram.html">下一節：最簡 Telegram bot 推訊息：3 節點驗證 credentials 通暢 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>
