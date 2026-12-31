@@ -1009,16 +1009,13 @@ PDF Text → Code → Write</pre>
 n8n workflow JSON 裡，節點之間靠 id 與 connections 區段串聯。LLM 在整份重寫時極容易動到 ID 或漏掉 connection，你匯入後會發現節點全斷線。<br/><br/>
     要求 LLM「只回傳節點區段」+ 你在 n8n UI 上做替換，就是為了繞開這個坑。整個 connections 結構保持不動，只換節點本身的設定。<br/><br/>
     若你確實需要新增或刪除節點（不是修改既有節點），connections 必須回到 n8n UI 上手動重接——UI 拖線 30 秒，LLM 寫錯一個 ID 你 debug 30 分鐘。
-</p></section><p data-kind="眉標">(07)</p><h2>步驟 4：匯入測試（全人工，約 10 分鐘）</h2><p data-kind="導言">Duplicate 已在第 3 章 step 6 做完，本步只 verify</p><p data-kind="導言">你從步驟 3 拿到 LLM 給的節點區段、在 n8n UI 替換進 -edit 複本之後，先確認複本本身健全，再點 Execute。三條硬指標任一不過，退回第 3 章 step 6 重做 Duplicate。</p><h3>4.1 — verify Duplicate 結果（三硬指標）</h3><p>在 n8n UI Workflows 列表找到 02-pdf-ai-rename-edit，點開，依序確認：</p><section data-kind="步驟" data-label="14"><h3>a</h3><p><strong>節點數與原版一致</strong><br/>
+</p></section><p data-kind="眉標">(07)</p><h2>步驟 4：匯入測試（全人工，約 10 分鐘）</h2><p data-kind="導言">Duplicate 已在第 3 章 step 6 做完，本步只 verify</p><p data-kind="導言">你從步驟 3 拿到 LLM 給的節點區段、在 n8n UI 替換進 -edit 複本之後，先確認複本本身健全，再點 Execute。三條硬指標任一不過，退回第 3 章 step 6 重做 Duplicate。</p><h3>4.1 — verify Duplicate 結果（三硬指標）</h3><p>在 n8n UI Workflows 列表找到 02-pdf-ai-rename-edit，點開，依序確認：</p><section data-kind="步驟" data-label="14"><h3>a 節點數與原版一致</h3><p><br/>
         在原版開一個分頁對照數一遍。例如原版 5 個節點，-edit 也要是 5 個。
-        驗收：兩個分頁節點數字相同
-</p></section><section data-kind="步驟" data-label="15"><h3>b</h3><p><strong>credentials 跟著來了</strong><br/>
+        驗收：兩個分頁節點數字相同</p></section><section data-kind="步驟" data-label="15"><h3>b credentials 跟著來了</h3><p><br/>
         點任一含 credential 的節點（例：HTTP Request、Gemini、Google Drive），看 Credentials 欄位是否還掛著原本那個。n8n Duplicate 預設會繼承；若顯示「Select Credential」表示沒繼承，要手動選回去。
-        驗收：Credentials 欄位顯示具體帳號名，不是「Select Credential」
-</p></section><section data-kind="步驟" data-label="16"><h3>c</h3><p><strong>Workflow 顯示未發布</strong><br/>
+        驗收：Credentials 欄位顯示具體帳號名，不是「Select Credential」</p></section><section data-kind="步驟" data-label="16"><h3>c Workflow 顯示未發布</h3><p><br/>
         Duplicate 預設未發布，但仍要肉眼確認。看 workflow 右上角是否顯示 Published；若未發布即可手動測試。
-        驗收：右上角不是 Published（舊版介面可能顯示 Inactive 或灰色 OFF）
-</p></section><section data-kind="重點"><p>任一條不過 → 退回
+        驗收：右上角不是 Published（舊版介面可能顯示 Inactive 或灰色 OFF）</p></section><section data-kind="重點"><p>任一條不過 → 退回
 退回第 3 章 step 6 重做 Duplicate，不要在不健全的複本上繼續跑。複本有問題，後面所有步驟的結果都不可信。
 </p></section><h3>4.2 — 準備測試樣本並執行</h3><section data-kind="步驟" data-label="1"><h3>準備 1 張測試 PDF</h3><p><br/>
         把 1 張你已經有的真實供應商發票（或任何舊合約 PDF 當煙霧測試）放到 /files/shared/pdf-inbox/。<br/>

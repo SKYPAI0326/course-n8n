@@ -654,41 +654,34 @@ Get-Process cloudflared -ErrorAction SilentlyContinue || Write-Host "✅ cloudfl
 Write-Host "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</p><p data-kind="看到">
         5 個區塊都顯示 ✅ 已清乾淨。任何一行有殘留就重跑對應 step 0-3 ~ 0-5 的指令。
       
-</p></section><p data-kind="眉標">(01) PHASE A</p><h2>WSL2 + Docker Desktop + n8n 啟動（30-60 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">先確認 / 安裝 WSL2（Docker Desktop 在 Windows 的底層），裝 Docker Desktop，下載 starter-kit zip，雙擊 start.bat 把 n8n 跑起來，建立 Owner Account。完成後瀏覽器打開 localhost:5678 看到 n8n 主介面。</p><section data-kind="步驟" data-label="7"><h3>A1</h3><p>安裝 / 確認 WSL2
-</p><p>系統管理員 PowerShell 跑：</p><pre data-kind="複製">wsl --status
+</p></section><p data-kind="眉標">(01) PHASE A</p><h2>WSL2 + Docker Desktop + n8n 啟動（30-60 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">先確認 / 安裝 WSL2（Docker Desktop 在 Windows 的底層），裝 Docker Desktop，下載 starter-kit zip，雙擊 start.bat 把 n8n 跑起來，建立 Owner Account。完成後瀏覽器打開 localhost:5678 看到 n8n 主介面。</p><section data-kind="步驟" data-label="7"><h3>A1 安裝 / 確認 WSL2</h3><p>系統管理員 PowerShell 跑：</p><pre data-kind="複製">wsl --status
 wsl --version</pre><p>如果回 'wsl' 不是內部或外部命令 或顯示版本 1，跑安裝指令：</p><pre data-kind="複製">wsl --install
 wsl --set-default-version 2</pre><p>跑完<strong>重開機</strong>（Windows 強制要求）。重開後再回來繼續 A2。</p><section data-kind="重點"><p>⚠️
 如果 wsl --install 跳「主機板設定 BIOS Virtualization 沒開」→ 重開進 BIOS 找 <strong>Virtualization Technology / VT-x / SVM</strong> 設成 Enabled 再回來。沒這選項代表你 CPU 不支援虛擬化（極舊 CPU），這種情況本課程整體不適用。
-</p></section></section><section data-kind="步驟" data-label="8"><h3>A2</h3><p>安裝 Docker Desktop
-</p><p>到 <strong>https://www.docker.com/products/docker-desktop/</strong> 下載 Windows 版（會自動偵測 64-bit）。</p><p>下載 Docker Desktop Installer.exe → 雙擊 → 預設選項全打勾（特別注意「Use WSL 2 instead of Hyper-V」要打勾）→ 安裝完重開機。</p><p>重開後第一次啟動 Docker Desktop：</p><ol>
+</p></section></section><section data-kind="步驟" data-label="8"><h3>A2 安裝 Docker Desktop</h3><p>到 <strong>https://www.docker.com/products/docker-desktop/</strong> 下載 Windows 版（會自動偵測 64-bit）。</p><p>下載 Docker Desktop Installer.exe → 雙擊 → 預設選項全打勾（特別注意「Use WSL 2 instead of Hyper-V」要打勾）→ 安裝完重開機。</p><p>重開後第一次啟動 Docker Desktop：</p><ol>
 <li>同意服務條款</li>
 <li>跳註冊頁可以跳過（不註冊也能用本課程所有功能）</li>
 <li>等鯨魚 icon 不再動畫表示就緒</li>
-</ol><p>驗證安裝：PowerShell 跑 docker --version 應顯示版本號。</p></section><section data-kind="步驟" data-label="9"><h3>A3</h3><p>下載 n8n-starter-kit.zip
-<a href="../assets/n8n-starter-kit.zip?v=1.1.0">⬇ 下載 n8n-starter-kit.zip（n8n 本機環境試跑包）</a>
+</ol><p>驗證安裝：PowerShell 跑 docker --version 應顯示版本號。</p></section><section data-kind="步驟" data-label="9"><h3>A3 下載 n8n-starter-kit.zip</h3><p><a href="../assets/n8n-starter-kit.zip?v=1.1.0">⬇ 下載 n8n-starter-kit.zip（n8n 本機環境試跑包）</a>
 </p><p>下載後在檔案總管 Downloads 找到 zip → 右鍵「全部解壓縮」→ 解壓到同層 C:\Users\&lt;你的名字&gt;\Downloads\n8n-starter-kit\。</p><section data-kind="重點"><p>⚠️
 Windows 解壓預設會多一層資料夾（n8n-starter-kit\n8n-starter-kit\）。需要把內層的東西搬到外層，最終結構應為 Downloads\n8n-starter-kit\start.bat（start.bat 直接在資料夾底下）。
-</p></section></section><section data-kind="步驟" data-label="10"><h3>A4</h3><p>Windows SmartScreen 解鎖 .bat
-</p><p>Windows Defender SmartScreen 對網路下載的 .bat 會擋。處理方法：</p><ol>
+</p></section></section><section data-kind="步驟" data-label="10"><h3>A4 Windows SmartScreen 解鎖 .bat</h3><p>Windows Defender SmartScreen 對網路下載的 .bat 會擋。處理方法：</p><ol>
 <li>檔案總管進 Downloads\n8n-starter-kit\</li>
 <li>對 start.bat <strong>右鍵 → 內容</strong></li>
 <li>對話框最下方看到「安全性：這個檔案來自其他電腦，可能被封鎖」 → 勾「<strong>解除封鎖</strong>」 → 確定</li>
 <li>對 stop.bat / update.bat / tunnel-quick.bat 重複</li>
 </ol><section data-kind="重點"><p>💡
 如果右鍵「內容」沒看到「安全性」那欄表示這台 Windows 沒擋（少見），直接跳 A5。
-</p></section></section><section data-kind="步驟" data-label="11"><h3>A5</h3><p>第一次雙擊 start.bat（建 .env）
-</p><p>檔案總管雙擊 start.bat。第一次會自動把 .env.example 複製成 .env 並打開記事本讓你編輯。</p><section data-kind="重點"><p>⚠️
+</p></section></section><section data-kind="步驟" data-label="11"><h3>A5 第一次雙擊 start.bat（建 .env）</h3><p>檔案總管雙擊 start.bat。第一次會自動把 .env.example 複製成 .env 並打開記事本讓你編輯。</p><section data-kind="重點"><p>⚠️
 <strong>改密碼</strong>：把 POSTGRES_PASSWORD=please_change_me_to_a_strong_password 那行的值改成自己的強密碼（至少 16 字元、混合英數字符），存檔關閉。
 </p></section><section data-kind="重點"><p>🚨
 <strong>不要再改第二次</strong>：Postgres 密碼第一次寫進 volume 之後，之後改 .env 不會自動同步，會造成「password authentication failed」。設好就不要再改。
-</p></section></section><section data-kind="步驟" data-label="12"><h3>A6</h3><p>再次雙擊 start.bat（真的啟動）
-</p><p>會拉 Docker image + 啟動 container。<strong>首次需 1-5 分鐘下載 postgres / n8n image</strong>。命令提示字元視窗每 10 秒輸出進度。</p><p data-kind="看到">預期看到（成功）</p><p data-kind="看到">
+</p></section></section><section data-kind="步驟" data-label="12"><h3>A6 再次雙擊 start.bat（真的啟動）</h3><p>會拉 Docker image + 啟動 container。<strong>首次需 1-5 分鐘下載 postgres / n8n image</strong>。命令提示字元視窗每 10 秒輸出進度。</p><p data-kind="看到">預期看到（成功）</p><p data-kind="看到">
         命令提示字元顯示 ✅ n8n 已啟動：http://localhost:5678，瀏覽器自動開到 n8n 主介面。
       
 </p><section data-kind="重點"><p>⚠️
 如果跳「Port 5678 已被佔用」或「postgres 認證失敗」對話框，按對話框內的修補按鈕（停掉並重啟 / 重置並重啟）。
-</p></section></section><section data-kind="步驟" data-label="13"><h3>A7</h3><p>建立 n8n Owner Account
-</p><p>瀏覽器（用 <strong>Chrome / Firefox / Edge</strong>，不要用 IE）開 http://localhost:5678。</p><ol>
+</p></section></section><section data-kind="步驟" data-label="13"><h3>A7 建立 n8n Owner Account</h3><p>瀏覽器（用 <strong>Chrome / Firefox / Edge</strong>，不要用 IE）開 http://localhost:5678。</p><ol>
 <li>Email：填你的（任意，不會驗證）</li>
 <li>密碼：自定（至少 8 字元含大小寫與數字）</li>
 <li>跳過行銷問卷</li>
@@ -707,16 +700,13 @@ Windows 解壓預設會多一層資料夾（n8n-starter-kit\n8n-starter-kit\）�
     1. <strong>必要：Gemini API key</strong>：到 <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>，依帳號與方案建立金鑰。新建立的 authorization key 常見 AQ. 開頭；舊的 standard key 可能是 AIza...。請貼上完整內容，精靈最後會用 Gemini smoke test 驗證是否可用。<br/>
     2. <strong>選配：Telegram bot token</strong>：Telegram 找 @BotFather → /newbot → 依指示建立 bot。<br/>
     3. <strong>選配：Telegram chat ID</strong>：對你的 bot 發任意訊息，再開 https://api.telegram.org/bot&lt;你的TOKEN&gt;/getUpdates，找 chat.id 的數字。
-</p></section><section data-kind="步驟" data-label="14"><h3>B1</h3><p>下載 Lite Pack zip
-<a href="../assets/n8n-lite-pack.zip?v=1.3.7">⬇ 下載 n8n-lite-pack.zip（14 個 workflow 範例集）</a>
+</p></section><section data-kind="步驟" data-label="14"><h3>B1 下載 Lite Pack zip</h3><p><a href="../assets/n8n-lite-pack.zip?v=1.3.7">⬇ 下載 n8n-lite-pack.zip（14 個 workflow 範例集）</a>
 </p><section data-kind="重點"><p>🩹
 <strong>已安裝 Lite Pack 的學員：</strong>若 #06 或 #12 的本機操作頁錯誤顯示課程網站密碼頁，請下載<a href="../assets/n8n-lite-pack-ui-fix.zip?v=1.0.0">本機 UI 局部修補包</a>。它只更新這兩個頁面，不需重裝或清除其他練習；操作前請先確認 Docker Desktop 與 n8n-starter-kit 正在執行。
-</p></section><p>下載後右鍵「全部解壓縮」→ 同層產生 Downloads\n8n-lite-pack\。同樣注意內外兩層問題（最終結構應為 Downloads\n8n-lite-pack\setup-wizard.bat）。</p></section><section data-kind="步驟" data-label="15"><h3>B2</h3><p>SmartScreen 解鎖 setup-wizard.bat
-</p><ol>
+</p></section><p>下載後右鍵「全部解壓縮」→ 同層產生 Downloads\n8n-lite-pack\。同樣注意內外兩層問題（最終結構應為 Downloads\n8n-lite-pack\setup-wizard.bat）。</p></section><section data-kind="步驟" data-label="15"><h3>B2 SmartScreen 解鎖 setup-wizard.bat</h3><ol>
 <li>對 setup-wizard.bat 右鍵 → 內容 → 勾「解除封鎖」 → 確定</li>
 <li>第一次雙擊執行可能還跳「Windows 已保護你的電腦」 → 點「<strong>其他資訊</strong>」 → 「<strong>仍要執行</strong>」</li>
-</ol></section><section data-kind="步驟" data-label="16"><h3>B3</h3><p>雙擊 setup-wizard.bat 執行
-</p><p>Windows 版會在 PowerShell 先要求 Gemini API key，再詢問是否使用 Telegram。選擇使用 Telegram 才會繼續要求 bot token 與 chat ID；選擇略過時，wizard 會走 Gemini-only 路徑。Mac 版則以對話框輸入相同資料。</p><p>setup-wizard 跑 10 個步驟（約 1-3 分鐘）：</p><ol>
+</ol></section><section data-kind="步驟" data-label="16"><h3>B3 雙擊 setup-wizard.bat 執行</h3><p>Windows 版會在 PowerShell 先要求 Gemini API key，再詢問是否使用 Telegram。選擇使用 Telegram 才會繼續要求 bot token 與 chat ID；選擇略過時，wizard 會走 Gemini-only 路徑。Mac 版則以對話框輸入相同資料。</p><p>setup-wizard 跑 10 個步驟（約 1-3 分鐘）：</p><ol>
 <li>環境檢查（Docker + n8n 在跑 + 找到 starter-kit）</li>
 <li>收集 Gemini key，並依選擇收集 Telegram token／chat ID</li>
 <li>偵測 + patch file access 環境變數</li>
@@ -731,8 +721,7 @@ Windows 解壓預設會多一層資料夾（n8n-starter-kit\n8n-starter-kit\）�
         命令提示字元跳「Lite Pack 安裝完成」對話框 + 自動開瀏覽器到 n8n。<br/>
         必要通過條件：✅ 14 workflows 全部匯入（其中 13 個為核心、#09 Gmail 為選修）、✅ Gemini API 回覆包含 OK。若啟用 Telegram，還要看到 ✅ Telegram 收到安裝完成訊息；若略過 Telegram，畫面應明確顯示 Telegram skipped。未設定 Gmail OAuth 不算安裝失敗，可先跳過 #09。
       
-</p></section><section data-kind="步驟" data-label="17"><h3>B4</h3><p>n8n UI 確認 14 workflows 與 credentials（13 核心＋#09 選修）
-</p><p>瀏覽器到 http://localhost:5678 → 左側 <strong>Workflows</strong>：應該看到 14 個（編號 01～14）。<br/>
+</p></section><section data-kind="步驟" data-label="17"><h3>B4 n8n UI 確認 14 workflows 與 credentials（13 核心＋#09 選修）</h3><p>瀏覽器到 http://localhost:5678 → 左側 <strong>Workflows</strong>：應該看到 14 個（編號 01～14）。<br/>
       左側 <strong>Credentials</strong>：Gemini-only 路徑應看到 1 個 Lite Pack · Gemini API；啟用 Telegram 時應看到另外 1 個 Lite Pack · Telegram Bot，共 2 個。14 個 workflow 都會匯入；其中 13 個是核心，#09 另需 Gmail OAuth。未啟用 Telegram 時，含 Telegram 節點的案例要等你補上 credential 才能執行；未設定 Gmail 時只影響 #09，不影響其他核心流程。</p></section><p data-kind="看到">Phase B 檢查點</p><p data-kind="看到">
     在 Workflows 找到編號 01～14，並能開啟其中一個查看節點。確認 13 個核心流程可進入驗證；#09 只有在你要做 Gmail 選修時才補 OAuth。Credentials 數量符合你選的路徑；Gemini smoke test 必須通過，Telegram 僅在啟用時驗證。
   
@@ -740,8 +729,7 @@ Windows 解壓預設會多一層資料夾（n8n-starter-kit\n8n-starter-kit\）�
 
 
 
-</p><p data-kind="眉標">(03) PHASE C</p><h2>5 個招牌 demo 選做驗證（30-50 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這裡列出 5 個可選 demo（05 Telegram 通知 / 02 PDF AI 改名 / 03 批次處理 / 04 定時日報 / 06 Webhook AI）。先挑 1 個有可用憑證與測試資料的案例，依「範例輸入 → Execute → 查看輸出」驗證；其餘案例是參考素材，不把未試跑的案例宣稱為完整可用。</p><section data-kind="步驟" data-label="18"><h3>C1</h3><p>準備測試素材
-</p><p><strong>最快方式：下載演練素材包</strong>（推薦）</p><p><a href="../assets/n8n-sample-pack.zip?v=1.5">⬇ 下載 n8n-sample-pack.zip（7 個 workflow 演練素材）</a>
+</p><p data-kind="眉標">(03) PHASE C</p><h2>5 個招牌 demo 選做驗證（30-50 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這裡列出 5 個可選 demo（05 Telegram 通知 / 02 PDF AI 改名 / 03 批次處理 / 04 定時日報 / 06 Webhook AI）。先挑 1 個有可用憑證與測試資料的案例，依「範例輸入 → Execute → 查看輸出」驗證；其餘案例是參考素材，不把未試跑的案例宣稱為完整可用。</p><section data-kind="步驟" data-label="18"><h3>C1 準備測試素材</h3><p><strong>最快方式：下載演練素材包</strong>（推薦）</p><p><a href="../assets/n8n-sample-pack.zip?v=1.5">⬇ 下載 n8n-sample-pack.zip（7 個 workflow 演練素材）</a>
 </p><p>下載後 7-Zip / 內建解壓 → 同層產生 C:\Users\&lt;你的名字&gt;\Downloads\n8n-sample-pack\，內含 7 個子資料夾對應 7 個演練 workflow（pdf-inbox / batch-inbox / daily-input / client-inbox / leads-inbox / knowledge-docs / ops-input）。在 PowerShell 跑這條一次複製到位：</p><pre data-kind="複製">$Src = "$env:USERPROFILE\Downloads\n8n-sample-pack"
 $Dst = "$env:USERPROFILE\Downloads\n8n-starter-kit\shared"
 foreach ($folder in 'pdf-inbox','batch-inbox','daily-input','client-inbox','leads-inbox','knowledge-docs','ops-input') {
@@ -751,16 +739,14 @@ Write-Host "✓ 7 個子夾素材複製完成"</pre><p><strong>替代方式：�
 <li><strong>1-3 份合約 / 發票 / 說明 PDF</strong> 拖進 shared\pdf-inbox\</li>
 <li><strong>3-5 份 PDF（含 1 份故意是壞檔）</strong> 拖進 shared\batch-inbox\</li>
 <li><strong>1-2 份 .txt / .md（會議記錄、待辦）</strong> 拖進 shared\daily-input\</li>
-</ul><p>建壞檔測試（PowerShell 跑）：</p><pre data-kind="複製">"this is not a real PDF" | Out-File "$env:USERPROFILE\Downloads\n8n-starter-kit\shared\batch-inbox\壞檔測試.pdf" -Encoding UTF8</pre></section><section data-kind="步驟" data-label="19"><h3>C2</h3><p>驗證 #5 Telegram 通知（選配）
-</p><p><strong>使用條件</strong>：只有在 Phase B 選擇 Telegram 並看到 Lite Pack · Telegram Bot credential 時執行。Gemini-only 路徑請跳到 C3，之後補好 Telegram 再回來。</p><ol>
+</ul><p>建壞檔測試（PowerShell 跑）：</p><pre data-kind="複製">"this is not a real PDF" | Out-File "$env:USERPROFILE\Downloads\n8n-starter-kit\shared\batch-inbox\壞檔測試.pdf" -Encoding UTF8</pre></section><section data-kind="步驟" data-label="19"><h3>C2 驗證 #5 Telegram 通知（選配）</h3><p><strong>使用條件</strong>：只有在 Phase B 選擇 Telegram 並看到 Lite Pack · Telegram Bot credential 時執行。Gemini-only 路徑請跳到 C3，之後補好 Telegram 再回來。</p><ol>
 <li>n8n 左側 Workflows → 點開 05 · Telegram 通知</li>
 <li>畫布下方橘色 <strong>Execute workflow</strong></li>
 <li>3 個節點全綠</li>
 </ol><p data-kind="看到">通過判準</p><p data-kind="看到">
         你的 Telegram bot 收到「✅ Lite Pack 通知測試成功」訊息。
       
-</p></section><section data-kind="步驟" data-label="20"><h3>C3</h3><p>驗證 #2 PDF AI 改名（招牌 demo）
-</p><ol>
+</p></section><section data-kind="步驟" data-label="20"><h3>C3 驗證 #2 PDF AI 改名（招牌 demo）</h3><ol>
 <li>確認 shared\pdf-inbox\ 有 1 份 PDF</li>
 <li>n8n 進 02 · PDF AI 改名 → Execute workflow</li>
 <li>看 5 個節點全綠</li>
@@ -769,8 +755,7 @@ Write-Host "✓ 7 個子夾素材複製完成"</pre><p><strong>替代方式：�
 </ol><p data-kind="看到">通過判準</p><p data-kind="看到">
         新檔名長相 YYYYMMDD_類型_關鍵字.pdf。
       
-</p></section><section data-kind="步驟" data-label="21"><h3>C4</h3><p>驗證 #3 批次處理錯誤恢復
-</p><ol>
+</p></section><section data-kind="步驟" data-label="21"><h3>C4 驗證 #3 批次處理錯誤恢復</h3><ol>
 <li>確認 shared\batch-inbox\ 有 3-5 份 PDF（含 1 份壞檔）</li>
 <li>n8n 進 03 · 批次處理錯誤恢復 → Execute workflow</li>
 <li>看 canvas 雙路徑：合法 PDF → processed/，壞檔 → failed/</li>
@@ -778,8 +763,7 @@ Write-Host "✓ 7 個子夾素材複製完成"</pre><p><strong>替代方式：�
 </ol><p data-kind="看到">通過判準</p><p data-kind="看到">
         processed/ 內合法 PDF 都改名。failed/ 內壞檔 fileName 正確。
       
-</p></section><section data-kind="步驟" data-label="22"><h3>C5</h3><p>驗證 #4 定時 AI 日報
-</p><ol>
+</p></section><section data-kind="步驟" data-label="22"><h3>C5 驗證 #4 定時 AI 日報</h3><ol>
 <li>確認 shared\daily-input\ 有至少 1 份 .md / .txt</li>
 <li>n8n 進 04 · 定時 AI 日報 → Execute workflow（測試用，不等到明早 8:00）</li>
 <li>檔案總管看 shared\daily-output\daily-2026-XX-XX.md，記事本打開檢查</li>
@@ -787,8 +771,7 @@ Write-Host "✓ 7 個子夾素材複製完成"</pre><p><strong>替代方式：�
         Markdown 內容含 4 段結構化內容；Code 節點 Output 的 aiError 為 null，filesCount 等於成功抽取且可摘要的檔案數（本測試資料應與輸入檔數相等），filesProcessed 列出實際檔名。<br/>
         日報檔尾有「來源檔案」區塊，且每個輸入檔名至少出現一次 [來源：檔名]。若缺少來源、出現未提供的人名／金額／日期，先回到原始檔案人工核對，再判定流程通過。
       
-</p></section><section data-kind="步驟" data-label="23"><h3>C6</h3><p>驗證 #6 Webhook AI（需 Telegram credential）
-</p><p><strong>使用條件</strong>：此 workflow 含 Telegram 通知節點，需先在 Phase B 啟用 Telegram。Gemini-only 路徑請先跳過，補好 credential 後再執行。</p><ol>
+</p></section><section data-kind="步驟" data-label="23"><h3>C6 驗證 #6 Webhook AI（需 Telegram credential）</h3><p><strong>使用條件</strong>：此 workflow 含 Telegram 通知節點，需先在 Phase B 啟用 Telegram。Gemini-only 路徑請先跳過，補好 credential 後再執行。</p><ol>
 <li>n8n 進 06 · Webhook → Gemini → 本機檔 → 按畫布下方橘色 Execute workflow，確認 Webhook 節點提示 Waiting for you to call the Test URL；舊版介面可能顯示 Listening</li>
 <li>新開 PowerShell（不要關原本的）跑：</li>
 </ol><pre data-kind="複製">curl.exe -X POST http://localhost:5678/webhook-test/ai-ask -H "Content-Type: application/json" -d "{\"question\":\"什麼是 n8n？三句話內回答。\"}"</pre><section data-kind="重點"><p>💡
