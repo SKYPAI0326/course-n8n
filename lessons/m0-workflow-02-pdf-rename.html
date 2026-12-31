@@ -740,7 +740,7 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;const pct
 document.querySelectorAll('.copy-btn').forEach(btn=>{btn.addEventListener('click',()=>{const id=btn.getAttribute('data-target');const code=document.getElementById(id);if(!code)return;navigator.clipboard.writeText(code.innerText).then(()=>{btn.textContent='已複製 ✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent='複製';btn.classList.remove('ok');},1500);});});});
 </script>
 <script src="../assets/course-shell/map.js"></script>
-<script>window.__COURSE_SHELL=Object.assign({"course": "n8n", "storeKey": "n8n_progress_v1", "prefKey": "n8n_prefs_v1", "page": {"type": "lesson", "key": "lessons/m0-workflow-02-pdf-rename.html", "rel": "../", "ch": 0, "les": 7, "label": "第零章 0-7：Lite Pack 招牌：丟 PDF 進資料夾，AI 自動取語意檔名"}},{map:window.__COURSE_MAP});</script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "n8n", "storeKey": "n8n_progress_v1", "prefKey": "n8n_prefs_v1", "page": {"type": "lesson", "key": "lessons/m0-workflow-02-pdf-rename.html", "rel": "../", "ch": 0, "les": 7, "label": "第零章 0-7：Lite Pack 招牌：丟 PDF 進資料夾，AI 自動取語意檔名"}, "adapter": {"features": {"autoLink": false}}},{map:window.__COURSE_MAP});</script>
 <script src="../assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>
