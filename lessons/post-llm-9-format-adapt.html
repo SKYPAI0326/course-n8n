@@ -1,195 +1,622 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>跨格式改寫 — 從 PDF 跨到 Word / Excel / 圖片 / 純文字｜AI 資料工廠</title>
 <meta name="description" content="商業學員真實業務拿到的不只 PDF — 教你把 #03 改造處理 Word / Excel / 圖片 / 純文字的 5 種格式 dispatch 策略">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="跨格式改寫 — 從 PDF 跨到 Word / Excel / 圖片 / 純文字｜AI 資料工廠">
-<meta property="og:description" content="商業學員真實業務拿到的不只 PDF — 教你把 #03 改造處理 Word / Excel / 圖片 / 純文字的 5 種格式 dispatch 策略">
-<meta property="og:url" content="https://skypai0326.github.io/course-n8n/lessons/post-llm-9-format-adapt.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="跨格式改寫 — 從 PDF 跨到 Word / Excel / 圖片 / 純文字｜AI 資料工廠">
-<meta name="twitter:description" content="商業學員真實業務拿到的不只 PDF — 教你把 #03 改造處理 Word / Excel / 圖片 / 純文字的 5 種格式 dispatch 策略">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-n8n/lessons/post-llm-9-format-adapt.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#b5703a;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--c-a5:#7a9ea3;--c-main:#5a7a5a;--radius:4px;--radius-sm:3px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius) 0;font-size:.85rem;text-decoration:none}
-.skip-link:focus{left:0}
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.72rem;color:var(--c-main);border:1px solid rgba(90,122,90,.3);background:transparent;padding:3px 12px;border-radius:99px;font-weight:500;letter-spacing:.06em}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);opacity:.75;width:0%;transition:width .1s}
-.page-hero{max-width:var(--content-w);margin:0 auto;padding:64px 48px 48px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--c-muted);text-decoration:none;margin-bottom:28px}
-.back-link:hover{color:var(--c-text)}
-.hero-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em;max-width:26ch}
-.lesson-tagline{font-size:.92rem;color:var(--c-muted);line-height:1.9;margin-bottom:36px}
-.outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
-.outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-.outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
-.lesson-section{max-width:var(--content-w);margin:0 auto;padding:32px 48px}
-.section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
-.section-heading em{font-style:normal;color:var(--c-text)}
-.sub-heading{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin:28px 0 12px;line-height:1.4}
-.section-rule{border:0;border-top:1px solid var(--c-border-soft);margin:40px auto;max-width:var(--content-w)}
-.body-text{font-size:.92rem;color:var(--c-text);line-height:1.9;margin-bottom:16px}
-.intro-band{padding:4px 0 4px 24px;margin:0 0 32px;border-left:1px solid var(--c-text)}
-.intro-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:10px}
-.intro-text{font-size:.92rem;color:var(--c-muted);line-height:1.9}
-/* callout 統一單色 */
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0;background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout.info,.callout.tip,.callout.key{background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout-icon{flex-shrink:0;font-size:1.1rem}
-.callout-body{font-size:.9rem;line-height:1.85}
-/* 警告 callout（橘底）*/
-.callout-warning{background:#fdf0e6;border-left:3px solid #b5703a;border-radius:var(--radius);padding:20px 24px;margin:24px 0}
-.callout-warning-label{font-size:.72rem;color:#b5703a;letter-spacing:.15em;font-weight:700;margin-bottom:8px}
-.callout-warning-body{font-size:.92rem;color:var(--c-text);line-height:1.95}
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
+
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
+
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
+
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
 /* 表格 */
-.data-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.88rem}
-.data-table thead tr{background:var(--c-surface)}
-.data-table th{padding:10px 14px;text-align:left;font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;border-bottom:1px solid var(--c-border)}
-.data-table td{padding:10px 14px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.75}
-.data-table tr:last-child td{border-bottom:0}
-.data-table code{font-family:'Courier New',monospace;font-size:.82em;background:var(--c-surface);border:1px solid var(--c-border);padding:1px 5px;border-radius:var(--radius-sm)}
-/* 4層分層表 強調 */
-.layer-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.88rem}
-.layer-table th{padding:12px 16px;text-align:left;font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;border-bottom:2px solid var(--c-border);background:var(--c-surface)}
-.layer-table td{padding:12px 16px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.75}
-.layer-table tr:last-child td{border-bottom:0}
-.layer-table .layer-name{font-weight:700;color:var(--c-text)}
-.layer-table .layer-nodyn{background:#eaf2ea;color:#3d6b3d;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:700;display:inline-block}
-.layer-table .layer-dyn{background:#fdf0e6;color:#b5703a;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:700;display:inline-block}
-/* 步驟列表 */
-.step-list{list-style:none;margin:20px 0;display:flex;flex-direction:column;gap:12px}
-.step-item{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:16px 18px}
-.step-num{font-family:'Shippori Mincho',serif;font-size:.85rem;font-weight:700;color:var(--c-faint);padding-top:2px}
-.step-body{font-size:.9rem;color:var(--c-text);line-height:1.85}
-.step-body strong{font-weight:700}
-/* code block */
-.code-block{background:#2c2b28;color:#e8e4dc;border-radius:var(--radius);padding:18px 22px;margin:16px 0;font-family:'Courier New',monospace;font-size:.83rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
-.code-block-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:700;margin-bottom:6px;margin-top:16px}
-.code-wrap{position:relative;margin:16px 0;padding-right:72px;}
-.copy-btn{position:absolute;top:8px;right:8px;font-size:.72rem;color:var(--c-faint);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);padding:4px 10px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .2s,color .2s}
-.copy-btn:hover{background:rgba(255,255,255,.15);color:#e8e4dc}
-/* 模板區塊 */
-.template-block{margin:28px 0;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
-.template-header{padding:10px 18px;background:var(--c-surface);border-bottom:1px solid var(--c-border);display:flex;align-items:center;gap:10px}
-.template-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--c-text)}
-.template-tag{font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid rgba(90,122,90,.4);color:var(--c-main);background:rgba(90,122,90,.07)}
-.template-body{padding:0}
-/* 驗收清單 */
-.checklist{list-style:none;display:flex;flex-direction:column;gap:12px;margin:16px 0}
-.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.85;color:var(--c-text)}
-.checklist li::before{content:"□";flex-shrink:0;margin-top:2px;font-size:1rem;color:var(--c-faint)}
-.checklist li strong{font-weight:500}
-.check-detail{margin-top:6px;font-size:.85rem;color:var(--c-muted);line-height:1.8}
-/* 變體對照表 */
-.variants-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
-.variant-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
-.variant-header{padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border);display:flex;align-items:center;gap:8px}
-.variant-badge{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--c-text)}
-.variant-status{font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid}
-.variant-status.pass{color:#5a7a5a;border-color:rgba(90,122,90,.4);background:rgba(90,122,90,.07)}
-.variant-status.fail{color:#b5703a;border-color:rgba(181,112,58,.4);background:rgba(181,112,58,.07)}
-.variant-body{padding:14px 16px;font-size:.83rem;line-height:1.75;color:var(--c-text)}
-.variant-note{font-size:.83rem;color:var(--c-muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--c-border-soft);line-height:1.75}
-/* 常見錯誤 */
-.error-list{display:flex;flex-direction:column;gap:16px;margin:20px 0}
-.error-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px}
-.error-tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--c-muted);margin-bottom:6px}
-.error-title{font-size:.95rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
-.error-section-label{font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;margin-top:12px;margin-bottom:4px}
-.error-body{font-size:.88rem;color:var(--c-muted);line-height:1.85}
-/* 路線決策 grid */
-.route-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.route-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
-.route-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--c-text);margin-bottom:8px}
-.route-title{font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
-.route-body{font-size:.85rem;color:var(--c-muted);line-height:1.8}
-.route-card.recommended{border-color:rgba(90,122,90,.4);background:rgba(90,122,90,.04)}
-.route-card.recommended .route-label{color:var(--c-main)}
-/* 章末導引表 */
-.nav-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.88rem}
-.nav-table th{padding:10px 14px;text-align:left;font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;border-bottom:1px solid var(--c-border);background:var(--c-surface)}
-.nav-table td{padding:10px 14px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.75}
-.nav-table tr:last-child td{border-bottom:0}
-/* cheat sheet dispatch 表（列印友善）*/
-.cheat-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.83rem}
-.cheat-table th{padding:10px 12px;text-align:left;font-size:.73rem;font-weight:700;color:var(--c-text);letter-spacing:.07em;border-bottom:2px solid var(--c-border);background:var(--c-surface)}
-.cheat-table td{padding:9px 12px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.7}
-.cheat-table tr:last-child td{border-bottom:0}
-.cheat-table code{font-family:'Courier New',monospace;font-size:.82em;background:var(--c-surface);border:1px solid var(--c-border);padding:1px 4px;border-radius:var(--radius-sm)}
-.cheat-nodyn{display:inline-block;background:#eaf2ea;color:#3d6b3d;border-radius:99px;padding:1px 8px;font-size:.75rem;font-weight:700}
-.cheat-dyn{display:inline-block;background:#fdf0e6;color:#b5703a;border-radius:99px;padding:1px 8px;font-size:.75rem;font-weight:700}
-/* inline code */
-code{font-family:'Courier New',monospace;font-size:.85em;background:var(--c-surface);border:1px solid var(--c-border);padding:1px 5px;border-radius:var(--radius-sm)}
-/* 格式區段 anchor box */
-.format-anchor{display:block;padding:14px 18px;background:var(--c-surface);border-radius:var(--radius);margin:24px 0;border-left:3px solid var(--c-text)}
-.format-anchor-label{font-size:.72rem;letter-spacing:.15em;font-weight:700;color:var(--c-text);margin-bottom:4px}
-.format-anchor-title{font-size:1.05rem;font-weight:700;font-family:'Shippori Mincho',serif;color:var(--c-text)}
-/* nav footer */
-.nav-footer{max-width:var(--content-w);margin:0 auto;padding:32px 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-main);text-decoration:none;padding:10px 20px;border:1px solid rgba(90,122,90,.3);border-radius:var(--radius);transition:background .2s,border-color .2s}
-.nav-btn:hover{background:rgba(90,122,90,.07);border-color:var(--c-main)}
-.nav-btn.primary{background:var(--c-main);color:#fff;border-color:var(--c-main)}
-.nav-btn.primary:hover{filter:brightness(.92)}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-.footer-meta{font-size:.7rem;color:var(--c-faint);margin-left:auto;letter-spacing:.05em}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:600px){
-  .topbar,.page-hero,.lesson-section,.nav-footer,.footer{padding-left:24px;padding-right:24px}
-  .lesson-title{max-width:100%}
-  .route-grid{grid-template-columns:1fr}
-  .variants-grid{grid-template-columns:1fr}
-  .data-table,.layer-table,.cheat-table{display:block;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 }
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
 @media print{
-  .topbar,.progress-strip,.nav-footer,.footer,.back-link,.skip-link{display:none!important}
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
   body{background:#fff;color:#000}
-  .cheat-table{page-break-inside:avoid;break-inside:avoid}
-  .layer-table{page-break-inside:avoid;break-inside:avoid}
-  .template-block{page-break-inside:avoid;break-inside:avoid}
-  .error-item{page-break-inside:avoid;break-inside:avoid}
-  .checklist{page-break-inside:avoid;break-inside:avoid}
-  .data-table{page-break-inside:avoid;break-inside:avoid}
-  .route-grid{page-break-inside:avoid;break-inside:avoid}
-  .variants-grid{page-break-inside:avoid;break-inside:avoid}
-  .section-rule{border-top:1px solid #ccc}
-  .code-block{background:#f0f0f0;color:#000;border:1px solid #ccc;white-space:pre-wrap;font-size:.78rem}
-  .callout-warning{background:#fff9f5;border-left:3px solid #b5703a}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
 }
-</style>
-<style id="navigation-action-fix">
-.nav-return{max-width:var(--content-w,780px);margin:0 auto;padding:0 48px 16px;display:flex;justify-content:center}
-.nav-return-link{font-size:.82rem!important;color:var(--c-muted,#7a766d)!important;background:transparent!important;border-color:var(--c-border,#d8d4cb)!important}
-.nav-return-link:hover{color:var(--c-main,#6f624f)!important;background:var(--c-surface,#edeae3)!important;border-color:var(--c-main,#6f624f)!important}
-.nav-disabled{color:var(--c-faint,#bcb8ae)!important;background:transparent!important;border-color:var(--c-border-soft,#e8e4da)!important;cursor:not-allowed;opacity:.8}
-.nav-disabled:hover{color:var(--c-faint,#bcb8ae)!important;background:transparent!important;border-color:var(--c-border-soft,#e8e4da)!important}
-@media(max-width:768px){.nav-return{padding-left:20px;padding-right:20px}}
-@media(max-width:600px){.nav-return{padding-left:24px;padding-right:24px}}
-.nav-return{align-items:center;gap:10px;flex-wrap:wrap}
-.nav-return-note{font-size:.82rem;color:var(--c-muted,#7a766d);line-height:1.7}
-</style>
+
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#b5703a;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--c-a5:#7a9ea3;--c-main:#5a7a5a;--radius:4px;--radius-sm:3px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:var(--c-text)}
+figure[data-kind="示意"] thead tr,figure[data-kind="互動"] thead tr{background:var(--c-surface)}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th{padding:10px 14px;text-align:left;font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;border-bottom:1px solid var(--c-border)}
+figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:10px 14px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.75}
+figure[data-kind="示意"] tr:last-child td,figure[data-kind="互動"] tr:last-child td{border-bottom:0}
+figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Courier New',monospace;font-size:.82em;background:var(--c-surface);border:1px solid var(--c-border);padding:1px 5px;border-radius:var(--radius-sm)}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th{padding:12px 16px;text-align:left;font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;border-bottom:2px solid var(--c-border);background:var(--c-surface)}
+figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:12px 16px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.75}
+figure[data-kind="示意"] tr:last-child td,figure[data-kind="互動"] tr:last-child td{border-bottom:0}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{font-weight:700}
+figure[data-kind="示意"] .code-block,figure[data-kind="互動"] .code-block{background:#2c2b28;color:#e8e4dc;border-radius:var(--radius);padding:18px 22px;margin:16px 0;font-family:'Courier New',monospace;font-size:.83rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+figure[data-kind="示意"] .code-block-label,figure[data-kind="互動"] .code-block-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:700;margin-bottom:6px;margin-top:16px}
+figure[data-kind="示意"] .code-wrap,figure[data-kind="互動"] .code-wrap{position:relative;margin:16px 0;padding-right:72px;}
+figure[data-kind="示意"] .template-block,figure[data-kind="互動"] .template-block{margin:28px 0;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
+figure[data-kind="示意"] .template-header,figure[data-kind="互動"] .template-header{padding:10px 18px;background:var(--c-surface);border-bottom:1px solid var(--c-border);display:flex;align-items:center;gap:10px}
+figure[data-kind="示意"] .template-label,figure[data-kind="互動"] .template-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--c-text)}
+figure[data-kind="示意"] .template-tag,figure[data-kind="互動"] .template-tag{font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid rgba(90,122,90,.4);color:var(--c-main);background:rgba(90,122,90,.07)}
+figure[data-kind="示意"] .template-body,figure[data-kind="互動"] .template-body{padding:0}
+figure[data-kind="示意"] li,figure[data-kind="互動"] li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.85;color:var(--c-text)}
+figure[data-kind="示意"] li::before,figure[data-kind="互動"] li::before{content:"□";flex-shrink:0;margin-top:2px;font-size:1rem;color:var(--c-faint)}
+figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{font-weight:500}
+figure[data-kind="示意"] .check-detail,figure[data-kind="互動"] .check-detail{margin-top:6px;font-size:.85rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] .variants-grid,figure[data-kind="互動"] .variants-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+figure[data-kind="示意"] .variant-card,figure[data-kind="互動"] .variant-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
+figure[data-kind="示意"] .variant-header,figure[data-kind="互動"] .variant-header{padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border);display:flex;align-items:center;gap:8px}
+figure[data-kind="示意"] .variant-badge,figure[data-kind="互動"] .variant-badge{font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--c-text)}
+figure[data-kind="示意"] .variant-status,figure[data-kind="互動"] .variant-status{font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid}
+figure[data-kind="示意"] .variant-status.pass,figure[data-kind="互動"] .variant-status.pass{color:#5a7a5a;border-color:rgba(90,122,90,.4);background:rgba(90,122,90,.07)}
+figure[data-kind="示意"] .variant-status.fail,figure[data-kind="互動"] .variant-status.fail{color:#b5703a;border-color:rgba(181,112,58,.4);background:rgba(181,112,58,.07)}
+figure[data-kind="示意"] .variant-body,figure[data-kind="互動"] .variant-body{padding:14px 16px;font-size:.83rem;line-height:1.75;color:var(--c-text)}
+figure[data-kind="示意"] .variant-note,figure[data-kind="互動"] .variant-note{font-size:.83rem;color:var(--c-muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--c-border-soft);line-height:1.75}
+figure[data-kind="示意"] .error-list,figure[data-kind="互動"] .error-list{display:flex;flex-direction:column;gap:16px;margin:20px 0}
+figure[data-kind="示意"] .error-item,figure[data-kind="互動"] .error-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px}
+figure[data-kind="示意"] .error-tag,figure[data-kind="互動"] .error-tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--c-muted);margin-bottom:6px}
+figure[data-kind="示意"] .error-title,figure[data-kind="互動"] .error-title{font-size:.95rem;font-weight:700;color:var(--c-text);margin-bottom:10px}
+figure[data-kind="示意"] .error-section-label,figure[data-kind="互動"] .error-section-label{font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;margin-top:12px;margin-bottom:4px}
+figure[data-kind="示意"] .error-body,figure[data-kind="互動"] .error-body{font-size:.88rem;color:var(--c-muted);line-height:1.85}
+figure[data-kind="示意"] .route-grid,figure[data-kind="互動"] .route-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+figure[data-kind="示意"] .route-card,figure[data-kind="互動"] .route-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
+figure[data-kind="示意"] .route-label,figure[data-kind="互動"] .route-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--c-text);margin-bottom:8px}
+figure[data-kind="示意"] .route-title,figure[data-kind="互動"] .route-title{font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
+figure[data-kind="示意"] .route-body,figure[data-kind="互動"] .route-body{font-size:.85rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] .route-card.recommended,figure[data-kind="互動"] .route-card.recommended{border-color:rgba(90,122,90,.4);background:rgba(90,122,90,.04)}
+figure[data-kind="示意"] .route-card.recommended .route-label,figure[data-kind="互動"] .route-card.recommended .route-label{color:var(--c-main)}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th{padding:10px 14px;text-align:left;font-size:.75rem;font-weight:700;color:var(--c-text);letter-spacing:.08em;border-bottom:1px solid var(--c-border);background:var(--c-surface)}
+figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:10px 14px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.75}
+figure[data-kind="示意"] tr:last-child td,figure[data-kind="互動"] tr:last-child td{border-bottom:0}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th{padding:10px 12px;text-align:left;font-size:.73rem;font-weight:700;color:var(--c-text);letter-spacing:.07em;border-bottom:2px solid var(--c-border);background:var(--c-surface)}
+figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:9px 12px;border-bottom:1px solid var(--c-border-soft);vertical-align:top;line-height:1.7}
+figure[data-kind="示意"] tr:last-child td,figure[data-kind="互動"] tr:last-child td{border-bottom:0}
+figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Courier New',monospace;font-size:.82em;background:var(--c-surface);border:1px solid var(--c-border);padding:1px 4px;border-radius:var(--radius-sm)}
+figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Courier New',monospace;font-size:.85em;background:var(--c-surface);border:1px solid var(--c-border);padding:1px 5px;border-radius:var(--radius-sm)}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important;transition:none!important}}
+@media(max-width:600px){figure[data-kind="示意"] .route-grid,figure[data-kind="互動"] .route-grid{grid-template-columns:1fr}}
+@media(max-width:600px){figure[data-kind="示意"] .variants-grid,figure[data-kind="互動"] .variants-grid{grid-template-columns:1fr}}
+@media print{figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip{display:none!important}}
+@media print{figure[data-kind="示意"],figure[data-kind="互動"]{color:#000}}
+@media print{figure[data-kind="示意"] .template-block,figure[data-kind="互動"] .template-block{page-break-inside:avoid;break-inside:avoid}}
+@media print{figure[data-kind="示意"] .error-item,figure[data-kind="互動"] .error-item{page-break-inside:avoid;break-inside:avoid}}
+@media print{figure[data-kind="示意"] .route-grid,figure[data-kind="互動"] .route-grid{page-break-inside:avoid;break-inside:avoid}}
+@media print{figure[data-kind="示意"] .variants-grid,figure[data-kind="互動"] .variants-grid{page-break-inside:avoid;break-inside:avoid}}
+@media print{figure[data-kind="示意"] .code-block,figure[data-kind="互動"] .code-block{background:#f0f0f0;color:#000;border:1px solid #ccc;white-space:pre-wrap;font-size:.78rem}}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('n8n_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -214,192 +641,104 @@ code{font-family:'Courier New',monospace;font-size:.85em;background:var(--c-surf
 </div>
 <script>
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
 <a href="#main" class="skip-link">跳至主要內容</a>
-
-<header class="topbar">
-  <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <span class="topbar-sub">AI 資料工廠</span>
-  <div class="spacer"></div>
-  <span class="topbar-tag">POST 9/9</span>
-</header>
-<div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
-
-<main id="main">
-
-<!-- ===== HERO ===== -->
-<div class="page-hero">
-  <a href="../index.html" class="back-link"><span aria-hidden="true">←</span> 返回課程總覽</a>
-  <div class="hero-eyebrow">8 頁系列 · 第 8/8 · post-llm 末章</div>
-  <h1 class="lesson-title">跨格式改寫 — 從 PDF 跨到 Word / Excel / 圖片 / 純文字</h1>
-  <p class="lesson-tagline">結業後第一個業務需求很少還是「PDF 改名」。Word 報價單、Excel 客戶清單、LINE 截圖、業務 CSV 匯出——本章教你把 #03 改造成處理這 5 種格式的具體做法：只動 4 層中的前 3 層，業務規則層永遠不動。</p>
-  <div class="outcomes">
-    <div class="outcomes-label">讀完這頁你會能做到 · OUTCOMES</div>
-    <div class="outcome-item">看到任一格式（docx / xlsx / png / csv / txt / md），30 分鐘內把 #03 改成處理該格式，業務規則層 0 動</div>
-    <div class="outcome-item">看到 LLM 回應 30 秒內辨認「純前 3 層改造」還是「擴張到業務規則層」，後者直接拒絕</div>
-    <div class="outcome-item">列印本章 dispatch 對照表貼螢幕邊，每次跨格式改寫前掃 30 秒</div>
-  </div>
-</div>
-
-<!-- ===== (01) 學員此時的痛點 ===== -->
-<section class="lesson-section" id="s01">
-  <div class="section-eyebrow">(01)</div>
-  <h2 class="section-heading">結業後你拿到的不會是 PDF</h2>
-  <div class="intro-band">
-    <div class="intro-label">學員課後問卷最常出現的版本</div>
-    <div class="intro-text">「我有 50 個 Word 報價單要照 #03 那種方式改名 + 分類」<br>「主管丟了 200 列的 Excel 客戶清單，要我用 AI 幫每筆寫個 follow-up 摘要」<br>「同事傳了一資料夾 LINE 截圖（.png）要我整理成檔案名」<br>「業務每天匯出 .csv 我要做摘要寄給主管」</div>
-  </div>
-  <p class="body-text">學員打開 #02 / #03 看——整個 workflow 從 <code>fileSelector *.pdf</code> 到 Extract 節點 <code>operation: pdf</code> 全在處理 PDF。心理卡住的地方通常是三個：</p>
-  <ul class="step-list">
-    <li class="step-item">
-      <span class="step-num">1</span>
-      <div class="step-body"><strong>「我要把這份改成 .docx，第一步動哪？」</strong><br>不知道「改格式」要動哪幾個節點，感覺要大改。</div>
-    </li>
-    <li class="step-item">
-      <span class="step-num">2</span>
-      <div class="step-body"><strong>「我問 ChatGPT 怎麼改，它一口氣把整份 workflow 重寫」</strong><br>看不出哪裡是「我要的」哪裡是「它順手加的」，不敢貼進去。</div>
-    </li>
-    <li class="step-item">
-      <span class="step-num">3</span>
-      <div class="step-body"><strong>「跑了一張綠燈，但 AI 改名出來變 <code>null_null.png</code>」</strong><br>input 是圖片，不知道從哪 debug，跟發票那次症狀一樣但原因不同。</div>
-    </li>
-  </ul>
-  <p class="body-text">本章給你一個統一的心智模型（4 層分層），以及 5 種格式各自的具體做法。讀完加上第 6 章 walkthrough，你的課後改寫場景有 90% 被涵蓋。</p>
-</section>
-
-<hr class="section-rule">
-
-<!-- ===== (02) 4層分層表 - 核心觀念 ===== -->
-<section class="lesson-section" id="s02">
-  <div class="section-eyebrow">(02)</div>
-  <h2 class="section-heading">核心觀念：4 層分層，跨格式只動前 3 層</h2>
-  <p class="body-text">把 #03 workflow 想成 4 層堆疊。跨格式改寫的所有操作，都只在前 3 層——業務規則層永遠不動。</p>
-
-  <table class="layer-table" aria-label="4 層分層表">
-    <thead>
-      <tr>
-        <th>層</th>
-        <th>內容</th>
-        <th>跨格式時</th>
-        <th>具體到哪個節點 / 欄位</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="layer-name">入口層</td>
-        <td>fileSelector（讀哪些檔）</td>
-        <td><span class="layer-dyn">必動</span> 換副檔名</td>
-        <td>Read 節點 → File Selector 欄位</td>
-      </tr>
-      <tr>
-        <td class="layer-name">Extract / Decode 層</td>
-        <td>Extract from File operation / Read 直接拿 string</td>
-        <td><span class="layer-dyn">通常動</span> 換 operation 或跳過（disable）</td>
-        <td>Extract from File 節點 → Operation 欄位</td>
-      </tr>
-      <tr>
-        <td class="layer-name">lpCall helper 層</td>
-        <td>retry / 429 / RPM throttle 工具層</td>
-        <td><span class="layer-dyn">只有圖片需動</span> 加 <code>contents</code> 參數（2 行 patch）</td>
-        <td>Code 節點頂部 lpCall 函式定義（line 30-60 區）</td>
-      </tr>
-      <tr>
-        <td class="layer-name">業務規則層</td>
-        <td>prompt 目標 / 改名規則 / Write 路徑</td>
-        <td><span class="layer-nodyn">完全不動</span></td>
-        <td>Code 節點的 prompt 字串、newFilename 拼接、results.push、Write 節點 fileName</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="callout key">
-    <div class="callout-icon" aria-hidden="true">■</div>
-    <div class="callout-body">
-      <strong>新口號：「業務規則層不動」</strong><br>
-      prompt 目標字串、newFilename 拼接邏輯、Write 節點 fileName 表達式——這 3 件事永遠不動。跨格式只動上面 3 層（最多 3 個欄位；圖片格式多加 2 行 lpCall helper patch）。<br><br>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第五章 · 5-9</span></header>
+<main data-正文="" id="main"><p data-kind="眉標">8 頁系列 · 第 8/8 · post-llm 末章</p><h1>跨格式改寫 — 從 PDF 跨到 Word / Excel / 圖片 / 純文字</h1><p data-kind="導言">結業後第一個業務需求很少還是「PDF 改名」。Word 報價單、Excel 客戶清單、LINE 截圖、業務 CSV 匯出——本章教你把 #03 改造成處理這 5 種格式的具體做法：只動 4 層中的前 3 層，業務規則層永遠不動。</p><figure data-kind="示意"><div class="outcomes">
+<div class="outcomes-label">讀完這頁你會能做到 · OUTCOMES</div>
+<div class="outcome-item">看到任一格式（docx / xlsx / png / csv / txt / md），30 分鐘內把 #03 改成處理該格式，業務規則層 0 動</div>
+<div class="outcome-item">看到 LLM 回應 30 秒內辨認「純前 3 層改造」還是「擴張到業務規則層」，後者直接拒絕</div>
+<div class="outcome-item">列印本章 dispatch 對照表貼螢幕邊，每次跨格式改寫前掃 30 秒</div>
+</div></figure><p data-kind="眉標">(01)</p><h2>結業後你拿到的不會是 PDF</h2><p data-kind="導言">學員課後問卷最常出現的版本</p><p data-kind="導言">「我有 50 個 Word 報價單要照 #03 那種方式改名 + 分類」<br/>「主管丟了 200 列的 Excel 客戶清單，要我用 AI 幫每筆寫個 follow-up 摘要」<br/>「同事傳了一資料夾 LINE 截圖（.png）要我整理成檔案名」<br/>「業務每天匯出 .csv 我要做摘要寄給主管」</p><p>學員打開 #02 / #03 看——整個 workflow 從 <code>fileSelector *.pdf</code> 到 Extract 節點 <code>operation: pdf</code> 全在處理 PDF。心理卡住的地方通常是三個：</p><li>
+1
+<section data-kind="步驟" data-label="1"><h3>「我要把這份改成 .docx，第一步動哪？」</h3><p><br/>不知道「改格式」要動哪幾個節點，感覺要大改。</p></section>
+</li><li>
+2
+<strong>「我問 ChatGPT 怎麼改，它一口氣把整份 workflow 重寫」</strong><br/>看不出哪裡是「我要的」哪裡是「它順手加的」，不敢貼進去。
+</li><li>
+3
+<section data-kind="步驟" data-label="2"><h3>「跑了一張綠燈，但 AI 改名出來變 <code>null_null.png</code>」</h3><p><br/>input 是圖片，不知道從哪 debug，跟發票那次症狀一樣但原因不同。</p></section>
+</li><p>本章給你一個統一的心智模型（4 層分層），以及 5 種格式各自的具體做法。讀完加上第 6 章 walkthrough，你的課後改寫場景有 90% 被涵蓋。</p><p data-kind="眉標">(02)</p><h2>核心觀念：4 層分層，跨格式只動前 3 層</h2><p>把 #03 workflow 想成 4 層堆疊。跨格式改寫的所有操作，都只在前 3 層——業務規則層永遠不動。</p><table>
+<thead>
+<tr>
+<th>層</th>
+<th>內容</th>
+<th>跨格式時</th>
+<th>具體到哪個節點 / 欄位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入口層</td>
+<td>fileSelector（讀哪些檔）</td>
+<td>必動 換副檔名</td>
+<td>Read 節點 → File Selector 欄位</td>
+</tr>
+<tr>
+<td>Extract / Decode 層</td>
+<td>Extract from File operation / Read 直接拿 string</td>
+<td>通常動 換 operation 或跳過（disable）</td>
+<td>Extract from File 節點 → Operation 欄位</td>
+</tr>
+<tr>
+<td>lpCall helper 層</td>
+<td>retry / 429 / RPM throttle 工具層</td>
+<td>只有圖片需動 加 <code>contents</code> 參數（2 行 patch）</td>
+<td>Code 節點頂部 lpCall 函式定義（line 30-60 區）</td>
+</tr>
+<tr>
+<td>業務規則層</td>
+<td>prompt 目標 / 改名規則 / Write 路徑</td>
+<td>完全不動</td>
+<td>Code 節點的 prompt 字串、newFilename 拼接、results.push、Write 節點 fileName</td>
+</tr>
+</tbody>
+</table><section data-kind="重點"><section data-kind="重點"><p>■</p></section><section data-kind="重點"><p><strong>新口號：「業務規則層不動」</strong><br/>
+      prompt 目標字串、newFilename 拼接邏輯、Write 節點 fileName 表達式——這 3 件事永遠不動。跨格式只動上面 3 層（最多 3 個欄位；圖片格式多加 2 行 lpCall helper patch）。<br/><br/>
       LLM 回應裡只要動到這 3 件事其中一個，就是「擴張到業務規則層」——用模板 5 拒絕。
-    </div>
-  </div>
-
-  <p class="body-text">這跟第 5 章紅線 2「不要讓 LLM 直接產出完整 workflow JSON」直接呼應——前 3 層只動 2-3 個欄位（圖片再加 2 行），根本不需要整份重寫。</p>
-
-  <h3 class="sub-heading">動線總覽（4 步固定，不論格式）</h3>
-  <ul class="step-list">
-    <li class="step-item">
-      <span class="step-num">1</span>
-      <div class="step-body"><strong>判斷格式</strong>——學員手上的檔案副檔名是什麼？有文字層（docx / xlsx / txt / csv）還是無文字層（png / jpg / 掃描 PDF）？</div>
-    </li>
-    <li class="step-item">
-      <span class="step-num">2</span>
-      <div class="step-body"><strong>選 Extract 策略</strong>——對照本章第 (08) 節「5 格式 dispatch 對照表」，找到對應策略。</div>
-    </li>
-    <li class="step-item">
-      <span class="step-num">3</span>
-      <div class="step-body"><strong>動前 3 層（最多 3 個地方）</strong>——入口層 fileSelector 副檔名 + Extract/Decode 層設定 + （只有圖片）lpCall helper 層加 contents 參數。</div>
-    </li>
-    <li class="step-item">
-      <span class="step-num">4</span>
-      <div class="step-body"><strong>業務規則層保持原狀</strong>——Code 節點裡 prompt 目標字串、改名規則、Write 節點 fileName 表達式全部不動。</div>
-    </li>
-  </ul>
-
-  <div class="callout info">
-    <div class="callout-icon" aria-hidden="true">△</div>
-    <div class="callout-body"><strong>跟第 6 章的差別：</strong>第 6 章 walkthrough 是「同格式（PDF）但業務目標換」，動的是業務規則層。本章是「業務目標一樣但格式換」，動的是前 3 層。兩章合起來涵蓋學員 90% 的課後改寫場景。</div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- ===== (03) 格式 A：docx ===== -->
-<section class="lesson-section" id="s03-docx">
-  <div class="section-eyebrow">(03)</div>
-  <h2 class="section-heading">格式 A：.docx — 先做單檔實測，再選中介格式策略</h2>
-
-  <div class="callout-warning">
-    <div class="callout-warning-label">docx 支援需先做單檔實測</div>
-    <div class="callout-warning-body">
-      本頁引用的是 n8n 1.x 的舊實測：當時 Extract from File <strong>沒有 docx 專屬 operation</strong>，直接用 <code>text</code> 可能抽到 zip/XML 結構而非內文。n8n 2.37.7 尚未在本課完成 docx 實機重驗，請先用 1 份測試檔確認 operation 與 Output；若實測仍無 docx operation 或內容不可讀，再走中介格式策略。<br>
+    </p></section></section><p>這跟第 5 章紅線 2「不要讓 LLM 直接產出完整 workflow JSON」直接呼應——前 3 層只動 2-3 個欄位（圖片再加 2 行），根本不需要整份重寫。</p><h3>動線總覽（4 步固定，不論格式）</h3><li>
+1
+<section data-kind="步驟" data-label="3"><h3>判斷格式</h3><p>——學員手上的檔案副檔名是什麼？有文字層（docx / xlsx / txt / csv）還是無文字層（png / jpg / 掃描 PDF）？</p></section>
+</li><li>
+2
+<section data-kind="步驟" data-label="4"><h3>選 Extract 策略</h3><p>——對照本章第 (08) 節「5 格式 dispatch 對照表」，找到對應策略。</p></section>
+</li><li>
+3
+<section data-kind="步驟" data-label="5"><h3>動前 3 層（最多 3 個地方）</h3><p>——入口層 fileSelector 副檔名 + Extract/Decode 層設定 + （只有圖片）lpCall helper 層加 contents 參數。</p></section>
+</li><li>
+4
+<section data-kind="步驟" data-label="6"><h3>業務規則層保持原狀</h3><p>——Code 節點裡 prompt 目標字串、改名規則、Write 節點 fileName 表達式全部不動。</p></section>
+</li><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p><strong>跟第 6 章的差別：</strong>第 6 章 walkthrough 是「同格式（PDF）但業務目標換」，動的是業務規則層。本章是「業務目標一樣但格式換」，動的是前 3 層。兩章合起來涵蓋學員 90% 的課後改寫場景。</p></section></section><p data-kind="眉標">(03)</p><h2>格式 A：.docx — 先做單檔實測，再選中介格式策略</h2><section data-kind="重點"><section data-kind="重點"><p>docx 支援需先做單檔實測</p></section><section data-kind="重點"><p>
+      本頁引用的是 n8n 1.x 的舊實測：當時 Extract from File <strong>沒有 docx 專屬 operation</strong>，直接用 <code>text</code> 可能抽到 zip/XML 結構而非內文。n8n 2.37.7 尚未在本課完成 docx 實機重驗，請先用 1 份測試檔確認 operation 與 Output；若實測仍無 docx operation 或內容不可讀，再走中介格式策略。<br/>
       若實測仍無 docx operation，再採<strong>中介格式策略</strong>（先轉 PDF 或匯出 .md）。
-    </div>
-  </div>
-
-  <div class="route-grid">
-    <div class="route-card recommended">
-      <div class="route-label">路線 1 · 推薦給商業學員</div>
-      <div class="route-title">手動 batch 轉 PDF 再走 #03</div>
-      <div class="route-body">
-        Word / Pages / LibreOffice 內建批次 export PDF：<br>
-        · <strong>Word</strong>：檔案 → 另存新檔 → 選 PDF（或 macOS 自動化動作 / Win 巨集 batch 跑）<br>
-        · <strong>Pages（Mac）</strong>：批次匯出 → PDF<br>
-        · <strong>LibreOffice</strong>：Tools → Macros → 批次 ConvertDocuments<br><br>
+    </p></section></section><figure data-kind="示意"><div class="route-grid">
+<div class="route-card recommended">
+<div class="route-label">路線 1 · 推薦給商業學員</div>
+<div class="route-title">手動 batch 轉 PDF 再走 #03</div>
+<div class="route-body">
+        Word / Pages / LibreOffice 內建批次 export PDF：<br/>
+        · <strong>Word</strong>：檔案 → 另存新檔 → 選 PDF（或 macOS 自動化動作 / Win 巨集 batch 跑）<br/>
+        · <strong>Pages（Mac）</strong>：批次匯出 → PDF<br/>
+        · <strong>LibreOffice</strong>：Tools → Macros → 批次 ConvertDocuments<br/><br/>
         轉完直接用既有 #03。<strong>零 workflow 改動。</strong>
-      </div>
-    </div>
-    <div class="route-card">
-      <div class="route-label">路線 2 · 進階學員</div>
-      <div class="route-title">HTTP Request 接 Microsoft Graph / Google Docs API</div>
-      <div class="route-body">
+</div>
+</div>
+<div class="route-card">
+<div class="route-label">路線 2 · 進階學員</div>
+<div class="route-title">HTTP Request 接 Microsoft Graph / Google Docs API</div>
+<div class="route-body">
         不在本章範圍（屬於 #06 webhook + 外部 API 整合教學）。如果學員量大或要全自動化才走這條。
       </div>
-    </div>
-  </div>
-
-  <h3 class="sub-heading">不要走的死路（學員會踩的雷）</h3>
-  <p class="body-text">❌ 未經驗證就把 #03 fileSelector 改 <code>*.docx</code> + Extract operation 留 <code>text</code> → 在部分版本／情況可能抽到 zip/XML 內容，AI 可能拿到與內文無關的字串而亂猜檔名<br>
-  ❌ 試圖叫 LLM 寫 docx parser 進 Code 節點 → mammoth 之類的 npm 模組 n8n 預設沒裝，學員裝不了<br>
-  ❌ 用 Read 直接拿 binary 後 Code 節點手寫 unzip → 走進工程地獄</p>
-
-  <h3 class="sub-heading">模板 9-A（可直接複製貼上）</h3>
-  <div class="template-block">
-    <div class="template-header">
-      <span class="template-label">TEMPLATE 9-A</span>
-      <span class="template-tag">docx → 中介格式策略</span>
-    </div>
-    <div class="template-body">
-      <div class="code-wrap">
-        <pre class="code-block">我有一批 .docx 想用 #03 batch-error-recovery 改名 + 分類。
+</div>
+</div></figure><h3>不要走的死路（學員會踩的雷）</h3><p>❌ 未經驗證就把 #03 fileSelector 改 <code>*.docx</code> + Extract operation 留 <code>text</code> → 在部分版本／情況可能抽到 zip/XML 內容，AI 可能拿到與內文無關的字串而亂猜檔名<br/>
+  ❌ 試圖叫 LLM 寫 docx parser 進 Code 節點 → mammoth 之類的 npm 模組 n8n 預設沒裝，學員裝不了<br/>
+  ❌ 用 Read 直接拿 binary 後 Code 節點手寫 unzip → 走進工程地獄</p><h3>模板 9-A（可直接複製貼上）</h3><figure data-kind="示意"><div class="template-block">
+<div class="template-header">
+<span class="template-label">TEMPLATE 9-A</span>
+<span class="template-tag">docx → 中介格式策略</span>
+</div>
+<div class="template-body">
+<div class="code-wrap">
+<pre class="code-block">我有一批 .docx 想用 #03 batch-error-recovery 改名 + 分類。
 我已知 n8n Extract from File 沒有 docx 專屬 operation，也不能用 text operation 直抽
 （會拿到 zip XML 亂碼）。請走路線 1：批次轉 PDF 再走 #03。
 
@@ -414,58 +753,38 @@ code{font-family:'Courier New',monospace;font-size:.85em;background:var(--c-surf
 - 業務規則層 0 改動（我跑既有 #03 就好）
 
 不要 JSON、不要重寫 workflow。</pre>
-        <button class="copy-btn" onclick="copyCode(this)" aria-label="複製模板 9-A">複製</button>
-      </div>
-    </div>
-  </div>
 
-  <h3 class="sub-heading">驗收硬指標（3 條）</h3>
-  <ul class="checklist">
-    <li><div><strong>批次轉檔完成</strong><div class="check-detail">.docx 全部已透過 Word / Pages / LibreOffice batch export 成 .pdf，丟 batch-inbox</div></div></li>
-    <li><div><strong>#03 零改動</strong><div class="check-detail">fileSelector / Extract operation / Code 節點 / Write 節點全部 0 改動</div></div></li>
-    <li><div><strong>跑通驗收</strong><div class="check-detail">跑 1 份轉好的 PDF → AI 改名輸出合理（例：<code>20260508_報價單_AA有限公司</code>）— 跟原 PDF 路線輸出一致</div></div></li>
-  </ul>
-</section>
-
-<hr class="section-rule">
-
-<!-- ===== (04) 格式 B：xlsx ===== -->
-<section class="lesson-section" id="s04-xlsx">
-  <div class="section-eyebrow">(04)</div>
-  <h2 class="section-heading">格式 B：.xlsx — 多一層：處理多 sheet 邏輯</h2>
-
-  <p class="body-text"><strong>改造點：</strong><code>fileSelector: "*.pdf"</code> → <code>"*.xlsx"</code>、<code>operation: "pdf"</code> → <code>"xlsx"</code>（這個 enum n8n 真有）。</p>
-
-  <p class="body-text"><strong>比 .docx 多的那一層</strong>：Excel 檔通常有多個 sheet。n8n Extract from File 的 xlsx operation 預設行為是「讀第一張 sheet」——但學員業務 case 常常不是「永遠取第一張」。</p>
-
-  <div class="route-grid">
-    <div class="route-card recommended">
-      <div class="route-label">策略 B-1 · 推薦（強制第一次走這條）</div>
-      <div class="route-title">取第一張 sheet</div>
-      <div class="route-body">
-        適合「.xlsx 永遠單 sheet」或「我手動把要處理的 sheet 移到第一張」的場景。Extract operation 設 <code>xlsx</code>，n8n 預設給第一張。<br><br>
+</div>
+</div>
+</div></figure><h3>驗收硬指標（3 條）</h3><ul>
+<li><strong>批次轉檔完成</strong><figure data-kind="示意"><div class="check-detail">.docx 全部已透過 Word / Pages / LibreOffice batch export 成 .pdf，丟 batch-inbox</div></figure></li>
+<li><strong>#03 零改動</strong><figure data-kind="示意"><div class="check-detail">fileSelector / Extract operation / Code 節點 / Write 節點全部 0 改動</div></figure></li>
+<li><strong>跑通驗收</strong><figure data-kind="示意"><div class="check-detail">跑 1 份轉好的 PDF → AI 改名輸出合理（例：<code>20260508_報價單_AA有限公司</code>）— 跟原 PDF 路線輸出一致</div></figure></li>
+</ul><p data-kind="眉標">(04)</p><h2>格式 B：.xlsx — 多一層：處理多 sheet 邏輯</h2><p><strong>改造點：</strong><code>fileSelector: "*.pdf"</code> → <code>"*.xlsx"</code>、<code>operation: "pdf"</code> → <code>"xlsx"</code>（這個 enum n8n 真有）。</p><p><strong>比 .docx 多的那一層</strong>：Excel 檔通常有多個 sheet。n8n Extract from File 的 xlsx operation 預設行為是「讀第一張 sheet」——但學員業務 case 常常不是「永遠取第一張」。</p><figure data-kind="示意"><div class="route-grid">
+<div class="route-card recommended">
+<div class="route-label">策略 B-1 · 推薦（強制第一次走這條）</div>
+<div class="route-title">取第一張 sheet</div>
+<div class="route-body">
+        適合「.xlsx 永遠單 sheet」或「我手動把要處理的 sheet 移到第一張」的場景。Extract operation 設 <code>xlsx</code>，n8n 預設給第一張。<br/><br/>
         業務規則層拿到的是第一張 sheet 的 row array——下方 prompt、改名、Write 完全不動。
       </div>
-    </div>
-    <div class="route-card">
-      <div class="route-label">策略 B-2 · 進階（熟了再升級）</div>
-      <div class="route-title">多 sheet 都要</div>
-      <div class="route-body">
-        Extract 節點 Options → Sheet → All，output 是「sheet 名稱 → row array」物件。<br><br>
-        <strong>注意：這會踩到業務規則層</strong>——prompt 需要加 sheet 名稱。對非工程師學員，B-1 的成本（手動移 sheet）遠比業務規則層被污染好維護。
+</div>
+<div class="route-card">
+<div class="route-label">策略 B-2 · 進階（熟了再升級）</div>
+<div class="route-title">多 sheet 都要</div>
+<div class="route-body">
+        Extract 節點 Options → Sheet → All，output 是「sheet 名稱 → row array」物件。<br/><br/>
+<strong>注意：這會踩到業務規則層</strong>——prompt 需要加 sheet 名稱。對非工程師學員，B-1 的成本（手動移 sheet）遠比業務規則層被污染好維護。
       </div>
-    </div>
-  </div>
-
-  <h3 class="sub-heading">模板 9-B（可直接複製貼上）</h3>
-  <div class="template-block">
-    <div class="template-header">
-      <span class="template-label">TEMPLATE 9-B</span>
-      <span class="template-tag">xlsx → B-1 單 sheet</span>
-    </div>
-    <div class="template-body">
-      <div class="code-wrap">
-        <pre class="code-block">我要把 #03 batch-error-recovery 改成處理 .xlsx 客戶清單，每月 1 份檔案。
+</div>
+</div></figure><h3>模板 9-B（可直接複製貼上）</h3><figure data-kind="示意"><div class="template-block">
+<div class="template-header">
+<span class="template-label">TEMPLATE 9-B</span>
+<span class="template-tag">xlsx → B-1 單 sheet</span>
+</div>
+<div class="template-body">
+<div class="code-wrap">
+<pre class="code-block">我要把 #03 batch-error-recovery 改成處理 .xlsx 客戶清單，每月 1 份檔案。
 我手動把目標 sheet 移到第一張，所以你只要處理「取第一張 sheet」策略（B-1），
 不要建議多 sheet 處理。
 
@@ -477,123 +796,84 @@ code{font-family:'Courier New',monospace;font-size:.85em;background:var(--c-surf
 我要的是「同一套業務規則處理不同入口」，不是「為 xlsx 客製化新邏輯」。
 
 不要 JSON、不要重寫 workflow、不要加 row filter / 空白檢查（我跑通後再決定）。</pre>
-        <button class="copy-btn" onclick="copyCode(this)" aria-label="複製模板 9-B">複製</button>
-      </div>
-    </div>
-  </div>
 
-  <h3 class="sub-heading">LLM 最常做的擴張——辨認 + 拒絕</h3>
-  <p class="body-text">LLM 通常會額外「順手」加 row filter 邏輯（典型擴張）：</p>
-  <div class="variants-grid">
-    <div class="variant-card">
-      <div class="variant-header">
-        <span class="variant-badge">理想回應</span>
-        <span class="variant-status pass">接受</span>
-      </div>
-      <div class="variant-body">
-        條列 2 條：<br>
-        1. <code>fileSelector</code> 改成 <code>*.xlsx</code><br>
-        2. <code>operation</code> 改成 <code>xlsx</code><br>
-        <div class="variant-note">只動入口層 + Extract/Decode 層兩個欄位，業務規則層完全沒提。</div>
-      </div>
-    </div>
-    <div class="variant-card">
-      <div class="variant-header">
-        <span class="variant-badge">歪掉變體</span>
-        <span class="variant-status fail">拒絕</span>
-      </div>
-      <div class="variant-body">
-        1. fileSelector 改成 *.xlsx<br>
-        2. operation 改成 xlsx<br><br>
-        <strong>【建議：Code 節點 prompt 補一段】</strong><br>
-        原本 prompt：「分析以下 PDF 文字，生成語意化檔名」<br>
-        改成：「分析以下 Excel 客戶清單（每筆 row 是一個客戶），生成語意化檔名」<br><br>
-        <strong>【建議】加 row 過濾：</strong><br>
-        <code>if (!rows.客戶名 || rows.客戶名.trim() === '') return [];</code>
-        <div class="variant-note">辨認訊號：動到 Code 節點業務規則層。用下方拒絕模板。</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="code-block-label">拒絕擴張的模板（直接貼回 LLM）</div>
-  <div class="code-wrap">
-    <pre class="code-block">比較你最早的版本（單純改 fileSelector + operation）和現在這個建議：
+</div>
+</div>
+</div></figure><h3>LLM 最常做的擴張——辨認 + 拒絕</h3><p>LLM 通常會額外「順手」加 row filter 邏輯（典型擴張）：</p><figure data-kind="示意"><div class="variants-grid">
+<div class="variant-card">
+<div class="variant-header">
+<span class="variant-badge">理想回應</span>
+<span class="variant-status pass">接受</span>
+</div>
+<div class="variant-body">
+        條列 2 條：<br/>
+        1. <code>fileSelector</code> 改成 <code>*.xlsx</code><br/>
+        2. <code>operation</code> 改成 <code>xlsx</code><br/>
+<div class="variant-note">只動入口層 + Extract/Decode 層兩個欄位，業務規則層完全沒提。</div>
+</div>
+</div>
+<div class="variant-card">
+<div class="variant-header">
+<span class="variant-badge">歪掉變體</span>
+<span class="variant-status fail">拒絕</span>
+</div>
+<div class="variant-body">
+        1. fileSelector 改成 *.xlsx<br/>
+        2. operation 改成 xlsx<br/><br/>
+<strong>【建議：Code 節點 prompt 補一段】</strong><br/>
+        原本 prompt：「分析以下 PDF 文字，生成語意化檔名」<br/>
+        改成：「分析以下 Excel 客戶清單（每筆 row 是一個客戶），生成語意化檔名」<br/><br/>
+<strong>【建議】加 row 過濾：</strong><br/>
+<code>if (!rows.客戶名 || rows.客戶名.trim() === '') return [];</code>
+<div class="variant-note">辨認訊號：動到 Code 節點業務規則層。用下方拒絕模板。</div>
+</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="code-block-label">拒絕擴張的模板（直接貼回 LLM）</div></figure><figure data-kind="示意"><div class="code-wrap">
+<pre class="code-block">比較你最早的版本（單純改 fileSelector + operation）和現在這個建議：
 - 必要的（保留）：fileSelector + operation 兩條
 - 新增的擴張（移除）：prompt 字串改寫、空白 row 過濾
 
 我這次只要「同一套業務規則換成跑 xlsx」。row 過濾 / prompt 強化我自己用 #03 跑通後再決定要不要做。請只回 1 和 2。</pre>
-    <button class="copy-btn" onclick="copyCode(this)" aria-label="複製拒絕模板">複製</button>
-  </div>
 
-  <h3 class="sub-heading">驗收硬指標（4 條）</h3>
-  <ul class="checklist">
-    <li><div><strong>fileSelector 是 <code>*.xlsx</code></strong></div></li>
-    <li><div><strong>Extract operation 是 <code>xlsx</code></strong></div></li>
-    <li><div><strong>跑 1 個多 sheet .xlsx → Extract output 是第一張 sheet 的 row array</strong><div class="check-detail">不是全部 sheet 攤平、不是 binary</div></div></li>
-    <li><div><strong>AI 改名後檔名格式合理</strong><div class="check-detail">例：<code>20260415_客戶清單_AA有限公司</code>——業務規則層確實沒動，輸出結構跟跑 PDF 時一致</div></div></li>
-  </ul>
-</section>
-
-<hr class="section-rule">
-
-<!-- ===== (05) 格式 C：圖片 ===== -->
-<section class="lesson-section" id="s05-image">
-  <div class="section-eyebrow">(05)</div>
-  <h2 class="section-heading">格式 C：.png / .jpg — 最大轉折，要動 lpCall 用 multimodal</h2>
-
-  <div class="callout key">
-    <div class="callout-icon" aria-hidden="true">■</div>
-    <div class="callout-body">
-      <strong>為什麼圖片格式特殊：</strong>前面所有格式（pdf / docx / xlsx / csv / txt / md）都有「文字層」——n8n Extract from File 抽得出文字，Code 節點業務規則層拿到的 input 是字串。<br><br>
-      圖片完全相反：<strong>沒有文字層。</strong>掃描的收據、LINE 截圖、產品照片——Extract from File 出來只有 binary，沒文字。<br><br>
+</div></figure><h3>驗收硬指標（4 條）</h3><ul>
+<li><strong>fileSelector 是 <code>*.xlsx</code></strong></li>
+<li><strong>Extract operation 是 <code>xlsx</code></strong></li>
+<li><strong>跑 1 個多 sheet .xlsx → Extract output 是第一張 sheet 的 row array</strong><figure data-kind="示意"><div class="check-detail">不是全部 sheet 攤平、不是 binary</div></figure></li>
+<li><strong>AI 改名後檔名格式合理</strong><figure data-kind="示意"><div class="check-detail">例：<code>20260415_客戶清單_AA有限公司</code>——業務規則層確實沒動，輸出結構跟跑 PDF 時一致</div></figure></li>
+</ul><p data-kind="眉標">(05)</p><h2>格式 C：.png / .jpg — 最大轉折，要動 lpCall 用 multimodal</h2><section data-kind="重點"><section data-kind="重點"><p>■</p></section><section data-kind="重點"><p><strong>為什麼圖片格式特殊：</strong>前面所有格式（pdf / docx / xlsx / csv / txt / md）都有「文字層」——n8n Extract from File 抽得出文字，Code 節點業務規則層拿到的 input 是字串。<br/><br/>
+      圖片完全相反：<strong>沒有文字層。</strong>掃描的收據、LINE 截圖、產品照片——Extract from File 出來只有 binary，沒文字。<br/><br/>
       所以策略要轉折：<strong>不再走 Extract from File，改用 LLM multimodal。</strong>把圖片 base64 餵進 Gemini 3.6 Flash（lpCall helper），它「真的看圖」回你內容描述。
-    </div>
-  </div>
-
-  <h3 class="sub-heading">lpCall 路線選擇</h3>
-  <div class="route-grid">
-    <div class="route-card recommended">
-      <div class="route-label">路線 C-1 · 強制走這條</div>
-      <div class="route-title">小幅改 lpCall helper（2 行 patch）</div>
-      <div class="route-body">
-        在 lpCall 函式內加一段 <code>if (contents) use contents; else use text</code>。<br><br>
-        優點：lpCall 從此同時支援 text 和 multimodal，未來其他 workflow 都能用。改動只有 2 行。<br><br>
-        <strong>為什麼強制走這條：</strong>lpCall 加 2 行是「infrastructure 一次性升級」，升級完整個 #03 / #02 / 未來圖片 workflow 都受惠。
+    </p></section></section><h3>lpCall 路線選擇</h3><figure data-kind="示意"><div class="route-grid">
+<div class="route-card recommended">
+<div class="route-label">路線 C-1 · 強制走這條</div>
+<div class="route-title">小幅改 lpCall helper（2 行 patch）</div>
+<div class="route-body">
+        在 lpCall 函式內加一段 <code>if (contents) use contents; else use text</code>。<br/><br/>
+        優點：lpCall 從此同時支援 text 和 multimodal，未來其他 workflow 都能用。改動只有 2 行。<br/><br/>
+<strong>為什麼強制走這條：</strong>lpCall 加 2 行是「infrastructure 一次性升級」，升級完整個 #03 / #02 / 未來圖片 workflow 都受惠。
       </div>
-    </div>
-    <div class="route-card">
-      <div class="route-label">路線 C-2 · 不建議</div>
-      <div class="route-title">外面構好 contents 直接 httpRequest</div>
-      <div class="route-body">
-        放棄 lpCall，在圖片 workflow 直接 <code>this.helpers.httpRequest</code>。<br><br>
-        看起來「不動 lpCall」，但失去 lpCall 內建的 retry / 429 / RPM throttle / size check——對每月 200 張掃描收據的學員會撞 RPM 限額。<br><br>
-        <strong>C-2 看起來簡單，但代價是地雷。</strong>
-      </div>
-    </div>
-  </div>
-
-  <h3 class="sub-heading">步驟 1：fileSelector 設定（避開 brace expansion 風險）</h3>
-  <p class="body-text">n8n docs 只保證 <code>*</code> <code>**</code> <code>?</code> 三個 wildcard。<code>*.{png,jpg}</code> brace expansion 在不同 fileSelector 實作可能不 match。穩妥做法 2 選 1：</p>
-  <div class="route-grid">
-    <div class="route-card recommended">
-      <div class="route-label">方案 A · 推薦</div>
-      <div class="route-title">統一副檔名</div>
-      <div class="route-body">把 jpg 全 export 成 png（macOS Preview / Win 內建檢視器都能 export 成 png），fileSelector 統一用 <code>*.png</code>。</div>
-    </div>
-    <div class="route-card">
-      <div class="route-label">方案 B</div>
-      <div class="route-title">混合 png/jpg：兩個 Read node</div>
-      <div class="route-body">加第二個 Read 節點走 <code>*.jpg</code>，再用 Merge node 合流。Workflow 多 2 個節點但能處理混合。</div>
-    </div>
-  </div>
-  <p class="body-text">❌ <strong>不要做的事：</strong>直接用 <code>*.{png,jpg}</code> 不測試就交付學員；用 <code>*</code> 然後 Code 節點過濾副檔名（multimodal 對 .pdf / .txt 等非圖片會直接撞 API 錯誤）。</p>
-
-  <h3 class="sub-heading">步驟 2：lpCall helper patch（before / after 完整對照，2 行改動）</h3>
-  <p class="body-text">打開 #03 的 Code 節點，找到 lpCall 函式定義（line 30-60 區）。下方 before/after <strong>只示範改動的兩行段落</strong>（<code>// ...省略...</code> 處保持原 jsCode 不動）——學員照位置對齊改即可，不是把整段 paste 取代。</p>
-
-  <div class="code-block-label">BEFORE（保留 PDF / 文字模式）</div>
-  <div class="code-wrap">
-    <pre class="code-block">async function lpCall({ prompt, gen = {}, _att = 0 }) {
+</div>
+<div class="route-card">
+<div class="route-label">路線 C-2 · 不建議</div>
+<div class="route-title">外面構好 contents 直接 httpRequest</div>
+<div class="route-body">
+        放棄 lpCall，在圖片 workflow 直接 <code>this.helpers.httpRequest</code>。<br/><br/>
+        看起來「不動 lpCall」，但失去 lpCall 內建的 retry / 429 / RPM throttle / size check——對每月 200 張掃描收據的學員會撞 RPM 限額。<br/><br/>
+<strong>C-2 看起來簡單，但代價是地雷。</strong>
+</div>
+</div>
+</div></figure><h3>步驟 1：fileSelector 設定（避開 brace expansion 風險）</h3><p>n8n docs 只保證 <code>*</code> <code>**</code> <code>?</code> 三個 wildcard。<code>*.{png,jpg}</code> brace expansion 在不同 fileSelector 實作可能不 match。穩妥做法 2 選 1：</p><figure data-kind="示意"><div class="route-grid">
+<div class="route-card recommended">
+<div class="route-label">方案 A · 推薦</div>
+<div class="route-title">統一副檔名</div>
+<div class="route-body">把 jpg 全 export 成 png（macOS Preview / Win 內建檢視器都能 export 成 png），fileSelector 統一用 <code>*.png</code>。</div>
+</div>
+<div class="route-card">
+<div class="route-label">方案 B</div>
+<div class="route-title">混合 png/jpg：兩個 Read node</div>
+<div class="route-body">加第二個 Read 節點走 <code>*.jpg</code>，再用 Merge node 合流。Workflow 多 2 個節點但能處理混合。</div>
+</div>
+</div></figure><p>❌ <strong>不要做的事：</strong>直接用 <code>*.{png,jpg}</code> 不測試就交付學員；用 <code>*</code> 然後 Code 節點過濾副檔名（multimodal 對 .pdf / .txt 等非圖片會直接撞 API 錯誤）。</p><h3>步驟 2：lpCall helper patch（before / after 完整對照，2 行改動）</h3><p>打開 #03 的 Code 節點，找到 lpCall 函式定義（line 30-60 區）。下方 before/after <strong>只示範改動的兩行段落</strong>（<code>// ...省略...</code> 處保持原 jsCode 不動）——學員照位置對齊改即可，不是把整段 paste 取代。</p><figure data-kind="示意"><div class="code-block-label">BEFORE（保留 PDF / 文字模式）</div></figure><pre data-kind="複製">async function lpCall({ prompt, gen = {}, _att = 0 }) {
   if (!prompt || typeof prompt !== 'string') return { ok: false, text: '', error: 'empty prompt' };
   try {
     const r = await this.helpers.httpRequest({
@@ -603,14 +883,9 @@ code{font-family:'Courier New',monospace;font-size:.85em;background:var(--c-surf
         // ...省略...
       },
     });
-    // ...</pre>
-  </div>
-
-  <div class="code-block-label">AFTER（同時相容 PDF/文字 + 圖片 multimodal）—— 只動 2 行</div>
-  <div class="code-wrap">
-    <pre class="code-block">async function lpCall({ prompt, contents, gen = {}, _att = 0 }) {
+    // ...</pre><figure data-kind="示意"><div class="code-block-label">AFTER（同時相容 PDF/文字 + 圖片 multimodal）—— 只動 2 行</div></figure><pre data-kind="複製">async function lpCall({ prompt, contents, gen = {}, _att = 0 }) {
   // 雙路徑：圖片用 contents，文字用 prompt
-  if (!prompt && !contents) return { ok: false, text: '', error: 'empty input' };
+  if (!prompt &amp;&amp; !contents) return { ok: false, text: '', error: 'empty input' };
   try {
     const r = await this.helpers.httpRequest({
       // ...省略...
@@ -619,14 +894,8 @@ code{font-family:'Courier New',monospace;font-size:.85em;background:var(--c-surf
         // ...省略...
       },
     });
-    // ...</pre>
-  </div>
-  <p class="body-text"><strong>改動只有 2 行</strong>（簽名加 <code>contents</code> 參數、body.contents 改條件）。其他 helper 邏輯（retry / 429 / RPM throttle）完全不動。</p>
-
-  <h3 class="sub-heading">步驟 3：Code 節點業務段呼叫 multimodal lpCall（完整替換段）</h3>
-  <p class="body-text">把原本（PDF 路線）的 prompt 構造 + lpCall 呼叫，替換成以下段落：</p>
-  <div class="code-wrap">
-    <pre class="code-block">const imgBase64 = item.binary.data.data;
+    // ...</pre><p><strong>改動只有 2 行</strong>（簽名加 <code>contents</code> 參數、body.contents 改條件）。其他 helper 邏輯（retry / 429 / RPM throttle）完全不動。</p><h3>步驟 3：Code 節點業務段呼叫 multimodal lpCall（完整替換段）</h3><p>把原本（PDF 路線）的 prompt 構造 + lpCall 呼叫，替換成以下段落：</p><figure data-kind="示意"><div class="code-wrap">
+<pre class="code-block">const imgBase64 = item.binary.data.data;
 const imgMime = item.binary.data.mimeType || 'image/png';
 
 if (!lpSizeOK(imgBase64)) {
@@ -646,23 +915,15 @@ const lpResult = await lpCall.call(this, {
 });
 
 // 下方 lpResult.text 解析、檔名清理、results.push 全部不動（業務規則層 0 動）</pre>
-    <button class="copy-btn" onclick="copyCode(this)" aria-label="複製 multimodal 呼叫段">複製</button>
-  </div>
 
-  <div class="callout info">
-    <div class="callout-icon" aria-hidden="true">△</div>
-    <div class="callout-body"><strong>圖片大小注意：</strong>lpCall 內建 <code>lpSizeOK()</code>（上限 18MB）。✅ LINE 截圖、手機拍的名片收據（通常 &lt; 2MB）。❌ 動畫 GIF（常 10-30MB）、300dpi 以上全頁掃描（常 15-25MB）、HEIC（iPhone 預設）——這些要學員預先轉格式或降解析度。</div>
-  </div>
-
-  <h3 class="sub-heading">模板 9-C（可直接複製貼上）</h3>
-  <div class="template-block">
-    <div class="template-header">
-      <span class="template-label">TEMPLATE 9-C</span>
-      <span class="template-tag">圖片 → multimodal，路線 C-1</span>
-    </div>
-    <div class="template-body">
-      <div class="code-wrap">
-        <pre class="code-block">我要把 #03 batch-error-recovery 改成處理圖片（.png — 走方案 A，jpg 我會先 export 成 png），
+</div></figure><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p><strong>圖片大小注意：</strong>lpCall 內建 <code>lpSizeOK()</code>（上限 18MB）。✅ LINE 截圖、手機拍的名片收據（通常 &lt; 2MB）。❌ 動畫 GIF（常 10-30MB）、300dpi 以上全頁掃描（常 15-25MB）、HEIC（iPhone 預設）——這些要學員預先轉格式或降解析度。</p></section></section><h3>模板 9-C（可直接複製貼上）</h3><figure data-kind="示意"><div class="template-block">
+<div class="template-header">
+<span class="template-label">TEMPLATE 9-C</span>
+<span class="template-tag">圖片 → multimodal，路線 C-1</span>
+</div>
+<div class="template-body">
+<div class="code-wrap">
+<pre class="code-block">我要把 #03 batch-error-recovery 改成處理圖片（.png — 走方案 A，jpg 我會先 export 成 png），
 用 Gemini 3.6 Flash multimodal 看圖回語意化檔名。
 請走路線 C-1（lpCall helper 加 contents 參數，不要走 C-2 自寫 httpRequest）。
 
@@ -686,152 +947,115 @@ const lpResult = await lpCall.call(this, {
 - 不要加 retry / try/catch（lpCall 內建已經有）
 
 不要 JSON、不要重寫 workflow。</pre>
-        <button class="copy-btn" onclick="copyCode(this)" aria-label="複製模板 9-C">複製</button>
-      </div>
-    </div>
-  </div>
 
-  <h3 class="sub-heading">9-C：LLM 可能歪掉的 5 種樣子</h3>
-  <table class="data-table" aria-label="9-C 歪掉變體 5 種">
-    <thead>
-      <tr>
-        <th>變體</th>
-        <th>LLM 回應症狀</th>
-        <th>學員下一步</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>A 重寫整份</strong></td>
-        <td>回 5+ 個節點 JSON，動到 Read / Write / Switch 等不該動的</td>
-        <td>「請只回 lpCall 函式 patch 的 before/after，其他節點不要動」</td>
-      </tr>
-      <tr>
-        <td><strong>B 漏改簽名</strong></td>
-        <td>給的 contents 構造對，但 lpCall 函式定義沒加 <code>contents</code> 參數</td>
-        <td>「你忘了在 lpCall 函式簽名加 contents 參數，請補完整 patch」</td>
-      </tr>
-      <tr>
-        <td><strong>C 只傳 text 沒傳 inlineData</strong></td>
-        <td>contents 只有 <code>{ parts: [{ text: '分析圖片...' }] }</code>，沒給圖片資料</td>
-        <td>「prompt 沒帶圖片 base64 等於 LLM 看不到圖片，請補 inlineData 段」</td>
-      </tr>
-      <tr>
-        <td><strong>D 加 streaming 高玩</strong></td>
-        <td>加 <code>streamGenerateContent</code> / <code>responseSchema</code> 等本工作流不需要的進階參數</td>
-        <td>「我們不需要 streaming，請維持原本 generateContent endpoint」</td>
-      </tr>
-      <tr>
-        <td><strong>E 自寫 retry/try-catch</strong></td>
-        <td>在 Code 節點業務規則層加 try/catch 包 lpCall（lpCall 已有 retry）</td>
-        <td>「lpCall helper 已內建 retry，請移除這層 try-catch」</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3 class="sub-heading">驗收硬指標（5 條）</h3>
-  <ul class="checklist">
-    <li><div><strong>fileSelector 走方案 A（<code>*.png</code>）或方案 B（兩個 Read node）</strong><div class="check-detail">不是 <code>*.{png,jpg}</code> brace expansion。跑 1 張測試圖片有抓到。</div></div></li>
-    <li><div><strong>Extract from File 節點被 disable</strong><div class="check-detail">灰色，旁邊有暫停圖示。連線從 Read → Code 直連。</div></div></li>
-    <li><div><strong>lpCall 函式簽名加了 <code>contents</code> 參數</strong><div class="check-detail">呼叫端傳 contents 時走 multimodal、傳 prompt 時走原邏輯（兩種都能跑）。</div></div></li>
-    <li><div><strong>業務規則層保留</strong><div class="check-detail">lpCall 的 retry / lpThrottle / lpSizeOK / 檔名清理 + Write 節點都沒動。</div></div></li>
-    <li><div><strong>真的「看內容」測試通過</strong><div class="check-detail">拿一張簡單名片或收據截圖跑 → AI 改名是「能反映內容語意」的合理檔名（例：<code>20260508_名片_張先生</code>、<code>20260508_收據_全聯_385元</code>）——不是檔案 metadata 隨機字串、不是 null_null。</div></div></li>
-  </ul>
-</section>
-
-<hr class="section-rule">
-
-<!-- ===== (06) 格式 D/E：純文字 ===== -->
-<section class="lesson-section" id="s06-text">
-  <div class="section-eyebrow">(06)</div>
-  <h2 class="section-heading">格式 D/E：.csv / .txt / .md — 最簡單，跳過 Extract</h2>
-
-  <p class="body-text">.txt / .md 本身是純文字檔，n8n Read 節點讀進來 binary 解 utf8 就拿到字串——<strong>不需要 Extract from File 節點</strong>。.csv 有專屬 operation <code>csv</code>，但很多商業 case 只要「整段 CSV 字串塞給 LLM 讓它語意化摘要」——不需要結構化解析，同樣跳過 Extract。</p>
-
-  <div class="route-grid">
-    <div class="route-card recommended">
-      <div class="route-label">路線 D-1 · 推薦（強制第一次走這條）</div>
-      <div class="route-title">純文字 + 跳過 Extract</div>
-      <div class="route-body">
-        適合 .txt / .md / .csv「整段當字串餵給 LLM」場景。<br>
-        · fileSelector：<code>*.txt</code>（單一副檔名）<br>
-        · Extract from File：disable（保留節點 placeholder）<br>
-        · 連線：Read → Code 直連<br>
+</div>
+</div>
+</div></figure><h3>9-C：LLM 可能歪掉的 5 種樣子</h3><table>
+<thead>
+<tr>
+<th>變體</th>
+<th>LLM 回應症狀</th>
+<th>學員下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A 重寫整份</strong></td>
+<td>回 5+ 個節點 JSON，動到 Read / Write / Switch 等不該動的</td>
+<td>「請只回 lpCall 函式 patch 的 before/after，其他節點不要動」</td>
+</tr>
+<tr>
+<td><strong>B 漏改簽名</strong></td>
+<td>給的 contents 構造對，但 lpCall 函式定義沒加 <code>contents</code> 參數</td>
+<td>「你忘了在 lpCall 函式簽名加 contents 參數，請補完整 patch」</td>
+</tr>
+<tr>
+<td><strong>C 只傳 text 沒傳 inlineData</strong></td>
+<td>contents 只有 <code>{ parts: [{ text: '分析圖片...' }] }</code>，沒給圖片資料</td>
+<td>「prompt 沒帶圖片 base64 等於 LLM 看不到圖片，請補 inlineData 段」</td>
+</tr>
+<tr>
+<td><strong>D 加 streaming 高玩</strong></td>
+<td>加 <code>streamGenerateContent</code> / <code>responseSchema</code> 等本工作流不需要的進階參數</td>
+<td>「我們不需要 streaming，請維持原本 generateContent endpoint」</td>
+</tr>
+<tr>
+<td><strong>E 自寫 retry/try-catch</strong></td>
+<td>在 Code 節點業務規則層加 try/catch 包 lpCall（lpCall 已有 retry）</td>
+<td>「lpCall helper 已內建 retry，請移除這層 try-catch」</td>
+</tr>
+</tbody>
+</table><h3>驗收硬指標（5 條）</h3><ul>
+<li><strong>fileSelector 走方案 A（<code>*.png</code>）或方案 B（兩個 Read node）</strong><figure data-kind="示意"><div class="check-detail">不是 <code>*.{png,jpg}</code> brace expansion。跑 1 張測試圖片有抓到。</div></figure></li>
+<li><strong>Extract from File 節點被 disable</strong><figure data-kind="示意"><div class="check-detail">灰色，旁邊有暫停圖示。連線從 Read → Code 直連。</div></figure></li>
+<li><strong>lpCall 函式簽名加了 <code>contents</code> 參數</strong><figure data-kind="示意"><div class="check-detail">呼叫端傳 contents 時走 multimodal、傳 prompt 時走原邏輯（兩種都能跑）。</div></figure></li>
+<li><strong>業務規則層保留</strong><figure data-kind="示意"><div class="check-detail">lpCall 的 retry / lpThrottle / lpSizeOK / 檔名清理 + Write 節點都沒動。</div></figure></li>
+<li><strong>真的「看內容」測試通過</strong><figure data-kind="示意"><div class="check-detail">拿一張簡單名片或收據截圖跑 → AI 改名是「能反映內容語意」的合理檔名（例：<code>20260508_名片_張先生</code>、<code>20260508_收據_全聯_385元</code>）——不是檔案 metadata 隨機字串、不是 null_null。</div></figure></li>
+</ul><p data-kind="眉標">(06)</p><h2>格式 D/E：.csv / .txt / .md — 最簡單，跳過 Extract</h2><p>.txt / .md 本身是純文字檔，n8n Read 節點讀進來 binary 解 utf8 就拿到字串——<strong>不需要 Extract from File 節點</strong>。.csv 有專屬 operation <code>csv</code>，但很多商業 case 只要「整段 CSV 字串塞給 LLM 讓它語意化摘要」——不需要結構化解析，同樣跳過 Extract。</p><figure data-kind="示意"><div class="route-grid">
+<div class="route-card recommended">
+<div class="route-label">路線 D-1 · 推薦（強制第一次走這條）</div>
+<div class="route-title">純文字 + 跳過 Extract</div>
+<div class="route-body">
+        適合 .txt / .md / .csv「整段當字串餵給 LLM」場景。<br/>
+        · fileSelector：<code>*.txt</code>（單一副檔名）<br/>
+        · Extract from File：disable（保留節點 placeholder）<br/>
+        · 連線：Read → Code 直連<br/>
         · Code 節點 Extract/Decode 滲入段：binary 解 utf8 拿字串 → 餵 <code>lpCall.prompt</code>
+</div>
+</div>
+<div class="route-card">
+<div class="route-label">路線 D-2 · 進階</div>
+<div class="route-title">CSV 結構化 + Extract csv operation</div>
+<div class="route-body">
+        適合「.csv 每一 row 各跑一次 LLM」場景。<br/>
+        Extract operation = <code>csv</code>，output 是 row array。<br/>
+<strong>注意：這踩到業務規則層</strong>（input 從字串變 row 物件 array，要 loop 每 row 跑 lpCall）。第一次跨 .csv 強制走 D-1。
       </div>
-    </div>
-    <div class="route-card">
-      <div class="route-label">路線 D-2 · 進階</div>
-      <div class="route-title">CSV 結構化 + Extract csv operation</div>
-      <div class="route-body">
-        適合「.csv 每一 row 各跑一次 LLM」場景。<br>
-        Extract operation = <code>csv</code>，output 是 row array。<br>
-        <strong>注意：這踩到業務規則層</strong>（input 從字串變 row 物件 array，要 loop 每 row 跑 lpCall）。第一次跨 .csv 強制走 D-1。
-      </div>
-    </div>
-  </div>
-
-  <h3 class="sub-heading">binary 解 utf8 — 最小 patch（Code 節點 Extract/Decode 滲入段）</h3>
-  <div class="code-block-label">原本（PDF 路線）</div>
-  <div class="code-wrap">
-    <pre class="code-block">const pdfText = item.json.text || '';</pre>
-  </div>
-  <div class="code-block-label">替換成（純文字路線 D-1）</div>
-  <div class="code-wrap">
-    <pre class="code-block">const rawBinary = item.binary?.data?.data;
+</div>
+</div></figure><h3>binary 解 utf8 — 最小 patch（Code 節點 Extract/Decode 滲入段）</h3><figure data-kind="示意"><div class="code-block-label">原本（PDF 路線）</div></figure><pre data-kind="複製">const pdfText = item.json.text || '';</pre><figure data-kind="示意"><div class="code-block-label">替換成（純文字路線 D-1）</div></figure><figure data-kind="示意"><div class="code-wrap">
+<pre class="code-block">const rawBinary = item.binary?.data?.data;
 const pdfText = rawBinary
   ? Buffer.from(rawBinary, 'base64').toString('utf8')
   : '';
 // 注：變數名仍叫 pdfText 是為了業務規則層下方所有引用都不用改
 // 雖然語意上現在裝的是 .txt / .md / .csv 內容，
 // 但「同一套業務規則處理不同入口格式」就是要讓變數名穩定</pre>
-    <button class="copy-btn" onclick="copyCode(this)" aria-label="複製 binary decode patch">複製</button>
-  </div>
 
-  <div class="callout-warning">
-    <div class="callout-warning-label">brace expansion 同等風險</div>
-    <div class="callout-warning-body">混合 .txt / .md / .csv 三副檔名一起跑：不要用 <code>*.{txt,md,csv}</code> brace expansion（與 .png/.jpg 同風險）。改用 3 個 Read node 各走一個副檔名 + Merge 合流，或第一次先統一成單一副檔名跑通再擴充。</div>
-  </div>
-
-  <h3 class="sub-heading">LLM 最常做的擴張——辨認 + 拒絕</h3>
-  <div class="variants-grid">
-    <div class="variant-card">
-      <div class="variant-header">
-        <span class="variant-badge">理想回應（9-D）</span>
-        <span class="variant-status pass">接受</span>
-      </div>
-      <div class="variant-body">
-        1. fileSelector：<code>/files/shared/batch-inbox/*.txt</code><br>
-        2. Extract from File 節點：建議 disable（右鍵 Deactivate），保留節點 placeholder。連線 Read 直接到 Code。<br>
-        3. Code 節點最小 patch：<br>
-        <code>const rawBinary = item.binary?.data?.data;<br>const pdfText = rawBinary ? Buffer.from(rawBinary, 'base64').toString('utf8') : '';</code>
-        <div class="variant-note">下方 prompt 構造、lpCall、檔名清理、results.push 全部不動。</div>
-      </div>
-    </div>
-    <div class="variant-card">
-      <div class="variant-header">
-        <span class="variant-badge">歪掉變體（9-D）</span>
-        <span class="variant-status fail">拒絕</span>
-      </div>
-      <div class="variant-body">
-        <strong>「為了讓 code 更可讀，我建議：</strong><br>
-        · <code>pdfText</code> 改名為 <code>fileContent</code>（更通用）<br>
-        · 把 binary 解 utf8 抽成 helper 函式<br>
-        · 加一段檢查 binary 編碼（遇到 big5 時另行轉換）」<br>
-        <div class="variant-note">辨認訊號：主動 refactor 變數名、抽 helper、加編碼檢查——全部學員沒要求的。<br>拒絕：「我故意保留 pdfText 變數名，下方有十幾處引用——改名等於動到業務規則層整段。」</div>
-      </div>
-    </div>
-  </div>
-
-  <h3 class="sub-heading">模板 9-D（.csv 純文字）</h3>
-  <div class="template-block">
-    <div class="template-header">
-      <span class="template-label">TEMPLATE 9-D</span>
-      <span class="template-tag">csv → 純文字路線 D-1</span>
-    </div>
-    <div class="template-body">
-      <div class="code-wrap">
-        <pre class="code-block">我要把 #03 batch-error-recovery 改成處理 .csv（每月匯出的業務報表，整段內容當字串
+</div></figure><section data-kind="重點"><section data-kind="重點"><p>brace expansion 同等風險</p></section><section data-kind="重點"><p>混合 .txt / .md / .csv 三副檔名一起跑：不要用 <code>*.{txt,md,csv}</code> brace expansion（與 .png/.jpg 同風險）。改用 3 個 Read node 各走一個副檔名 + Merge 合流，或第一次先統一成單一副檔名跑通再擴充。</p></section></section><h3>LLM 最常做的擴張——辨認 + 拒絕</h3><figure data-kind="示意"><div class="variants-grid">
+<div class="variant-card">
+<div class="variant-header">
+<span class="variant-badge">理想回應（9-D）</span>
+<span class="variant-status pass">接受</span>
+</div>
+<div class="variant-body">
+        1. fileSelector：<code>/files/shared/batch-inbox/*.txt</code><br/>
+        2. Extract from File 節點：建議 disable（右鍵 Deactivate），保留節點 placeholder。連線 Read 直接到 Code。<br/>
+        3. Code 節點最小 patch：<br/>
+<code>const rawBinary = item.binary?.data?.data;<br/>const pdfText = rawBinary ? Buffer.from(rawBinary, 'base64').toString('utf8') : '';</code>
+<div class="variant-note">下方 prompt 構造、lpCall、檔名清理、results.push 全部不動。</div>
+</div>
+</div>
+<div class="variant-card">
+<div class="variant-header">
+<span class="variant-badge">歪掉變體（9-D）</span>
+<span class="variant-status fail">拒絕</span>
+</div>
+<div class="variant-body">
+<strong>「為了讓 code 更可讀，我建議：</strong><br/>
+        · <code>pdfText</code> 改名為 <code>fileContent</code>（更通用）<br/>
+        · 把 binary 解 utf8 抽成 helper 函式<br/>
+        · 加一段檢查 binary 編碼（遇到 big5 時另行轉換）」<br/>
+<div class="variant-note">辨認訊號：主動 refactor 變數名、抽 helper、加編碼檢查——全部學員沒要求的。<br/>拒絕：「我故意保留 pdfText 變數名，下方有十幾處引用——改名等於動到業務規則層整段。」</div>
+</div>
+</div>
+</div></figure><h3>模板 9-D（.csv 純文字）</h3><figure data-kind="示意"><div class="template-block">
+<div class="template-header">
+<span class="template-label">TEMPLATE 9-D</span>
+<span class="template-tag">csv → 純文字路線 D-1</span>
+</div>
+<div class="template-body">
+<div class="code-wrap">
+<pre class="code-block">我要把 #03 batch-error-recovery 改成處理 .csv（每月匯出的業務報表，整段內容當字串
 餵給 Gemini 做摘要 + 改名）。請走路線 D-1（純文字、不要結構化 row 解析）。
 
 請只回三件事：
@@ -845,20 +1069,17 @@ const pdfText = rawBinary
 - 不要建議 refactor、抽 helper、加編碼偵測
 
 不要 JSON、不要重寫 workflow。</pre>
-        <button class="copy-btn" onclick="copyCode(this)" aria-label="複製模板 9-D">複製</button>
-      </div>
-    </div>
-  </div>
 
-  <h3 class="sub-heading">模板 9-E（.txt / .md 多副檔名）</h3>
-  <div class="template-block">
-    <div class="template-header">
-      <span class="template-label">TEMPLATE 9-E</span>
-      <span class="template-tag">txt/md → 純文字路線 D-1</span>
-    </div>
-    <div class="template-body">
-      <div class="code-wrap">
-        <pre class="code-block">我要把 #03 batch-error-recovery 改成同時處理 .txt 和 .md 純文字檔（會議紀錄、筆記、待辦清單），
+</div>
+</div>
+</div></figure><h3>模板 9-E（.txt / .md 多副檔名）</h3><figure data-kind="示意"><div class="template-block">
+<div class="template-header">
+<span class="template-label">TEMPLATE 9-E</span>
+<span class="template-tag">txt/md → 純文字路線 D-1</span>
+</div>
+<div class="template-body">
+<div class="code-wrap">
+<pre class="code-block">我要把 #03 batch-error-recovery 改成同時處理 .txt 和 .md 純文字檔（會議紀錄、筆記、待辦清單），
 整段內容當字串餵給 Gemini 做摘要 + 改名。
 
 請只回三件事：
@@ -872,344 +1093,247 @@ const pdfText = rawBinary
 - 不要建議「為了可讀性」改名或 refactor
 
 不要 JSON、不要重寫 workflow。</pre>
-        <button class="copy-btn" onclick="copyCode(this)" aria-label="複製模板 9-E">複製</button>
-      </div>
-    </div>
-  </div>
 
-  <h3 class="sub-heading">驗收硬指標（4 條）</h3>
-  <ul class="checklist">
-    <li><div><strong>fileSelector 用單一副檔名</strong><div class="check-detail"><code>*.txt</code>（或 <code>*.md</code> / <code>*.csv</code> 擇一）——不用 brace expansion</div></div></li>
-    <li><div><strong>Extract from File 是 disable 狀態</strong><div class="check-detail">不是刪除，連線 Read → Code 直連</div></div></li>
-    <li><div><strong>Code 節點 jsCode 只動了 <code>pdfText</code> 那一行的取值方式</strong><div class="check-detail">從 <code>item.json.text</code> 改成 binary 解 utf8——業務規則層（prompt 構造、lpCall、檔名清理、results.push）下方完全沒動</div></div></li>
-    <li><div><strong>跑 1 個 .txt → AI 改名輸出合理</strong><div class="check-detail">例：<code>20260508_會議紀錄_週會筆記</code></div></div></li>
-  </ul>
-</section>
-
-<hr class="section-rule">
-
-<!-- ===== (07) LLM 回應辨認查找表 ===== -->
-<section class="lesson-section" id="s07-signals">
-  <div class="section-eyebrow">(07)</div>
-  <h2 class="section-heading">LLM 回應辨認查找表 — 看到這些就拒絕</h2>
-
-  <div class="intro-band">
-    <div class="intro-label">使用方式</div>
-    <div class="intro-text">拿到 LLM 回應後先掃這張表 30 秒，辨認自己拿到的是哪型，再決定接受還是拒絕。</div>
-  </div>
-
-  <table class="data-table" aria-label="LLM 回應辨認查找表">
-    <thead>
-      <tr>
-        <th>模板</th>
-        <th>ideal 回應特徵</th>
-        <th>最常見歪掉變體</th>
-        <th>學員下一步</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>9-A docx</strong></td>
-        <td>條列 2 條：批次轉 PDF 做法 + 確認 #03 不動</td>
-        <td>未驗證就改 fileSelector 成 <code>*.docx</code> + Extract operation=text（可能與目前版本 Output 不符）</td>
-        <td>拒絕未驗證改法；先單檔實測，若無 docx operation 或內容不可讀，再走中介格式策略路線 1</td>
-      </tr>
-      <tr>
-        <td><strong>9-B xlsx</strong></td>
-        <td>條列 2 條：fileSelector + operation=xlsx</td>
-        <td>加 row filter / 空白檢查（業務沒要）</td>
-        <td>用拒絕模板，只要 1 和 2</td>
-      </tr>
-      <tr>
-        <td><strong>9-C 圖片</strong></td>
-        <td>三段：入口變更（<code>*.png</code>）+ lpCall 2 行 before/after patch + Code 段呼叫端替換</td>
-        <td>重寫整個 Code 節點 / 漏改 lpCall 簽名 / 只給 text 沒給 inlineData / 加 streaming / 自寫 retry</td>
-        <td>拒絕，要求回到 before/after 完整對照</td>
-      </tr>
-      <tr>
-        <td><strong>9-D csv</strong></td>
-        <td>三段：fileSelector + Extract disable + binary 解 utf8 patch</td>
-        <td>改變數名 / 抽 helper / 加編碼偵測</td>
-        <td>拒絕，pdfText 變數名保留</td>
-      </tr>
-      <tr>
-        <td><strong>9-E txt/md</strong></td>
-        <td>三段（同 9-D）</td>
-        <td>同 9-D + brace expansion 用法不穩定</td>
-        <td>同 9-D</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="callout key">
-    <div class="callout-icon" aria-hidden="true">■</div>
-    <div class="callout-body">
-      <strong>辨認訊號通用版（不分模板）：</strong>LLM 回應裡只要出現下面任一關鍵字，就是擴張——用模板 5 拒絕：<br>
-      · 「為了相容性 / 可讀性 / 可維護性」<br>
-      · 「順手 / 另外建議 / 同時建議」<br>
-      · 「重寫整個 / 全新 / 改造後的完整 workflow」<br>
-      · 「加 try/catch / retry / fallback」（lpCall 內建已有）<br>
+</div>
+</div>
+</div></figure><h3>驗收硬指標（4 條）</h3><ul>
+<li><strong>fileSelector 用單一副檔名</strong><figure data-kind="示意"><div class="check-detail"><code>*.txt</code>（或 <code>*.md</code> / <code>*.csv</code> 擇一）——不用 brace expansion</div></figure></li>
+<li><strong>Extract from File 是 disable 狀態</strong><figure data-kind="示意"><div class="check-detail">不是刪除，連線 Read → Code 直連</div></figure></li>
+<li><strong>Code 節點 jsCode 只動了 <code>pdfText</code> 那一行的取值方式</strong><figure data-kind="示意"><div class="check-detail">從 <code>item.json.text</code> 改成 binary 解 utf8——業務規則層（prompt 構造、lpCall、檔名清理、results.push）下方完全沒動</div></figure></li>
+<li><strong>跑 1 個 .txt → AI 改名輸出合理</strong><figure data-kind="示意"><div class="check-detail">例：<code>20260508_會議紀錄_週會筆記</code></div></figure></li>
+</ul><p data-kind="眉標">(07)</p><h2>LLM 回應辨認查找表 — 看到這些就拒絕</h2><p data-kind="導言">使用方式</p><p data-kind="導言">拿到 LLM 回應後先掃這張表 30 秒，辨認自己拿到的是哪型，再決定接受還是拒絕。</p><table>
+<thead>
+<tr>
+<th>模板</th>
+<th>ideal 回應特徵</th>
+<th>最常見歪掉變體</th>
+<th>學員下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>9-A docx</strong></td>
+<td>條列 2 條：批次轉 PDF 做法 + 確認 #03 不動</td>
+<td>未驗證就改 fileSelector 成 <code>*.docx</code> + Extract operation=text（可能與目前版本 Output 不符）</td>
+<td>拒絕未驗證改法；先單檔實測，若無 docx operation 或內容不可讀，再走中介格式策略路線 1</td>
+</tr>
+<tr>
+<td><strong>9-B xlsx</strong></td>
+<td>條列 2 條：fileSelector + operation=xlsx</td>
+<td>加 row filter / 空白檢查（業務沒要）</td>
+<td>用拒絕模板，只要 1 和 2</td>
+</tr>
+<tr>
+<td><strong>9-C 圖片</strong></td>
+<td>三段：入口變更（<code>*.png</code>）+ lpCall 2 行 before/after patch + Code 段呼叫端替換</td>
+<td>重寫整個 Code 節點 / 漏改 lpCall 簽名 / 只給 text 沒給 inlineData / 加 streaming / 自寫 retry</td>
+<td>拒絕，要求回到 before/after 完整對照</td>
+</tr>
+<tr>
+<td><strong>9-D csv</strong></td>
+<td>三段：fileSelector + Extract disable + binary 解 utf8 patch</td>
+<td>改變數名 / 抽 helper / 加編碼偵測</td>
+<td>拒絕，pdfText 變數名保留</td>
+</tr>
+<tr>
+<td><strong>9-E txt/md</strong></td>
+<td>三段（同 9-D）</td>
+<td>同 9-D + brace expansion 用法不穩定</td>
+<td>同 9-D</td>
+</tr>
+</tbody>
+</table><section data-kind="重點"><section data-kind="重點"><p>■</p></section><section data-kind="重點"><p><strong>辨認訊號通用版（不分模板）：</strong>LLM 回應裡只要出現下面任一關鍵字，就是擴張——用模板 5 拒絕：<br/>
+      · 「為了相容性 / 可讀性 / 可維護性」<br/>
+      · 「順手 / 另外建議 / 同時建議」<br/>
+      · 「重寫整個 / 全新 / 改造後的完整 workflow」<br/>
+      · 「加 try/catch / retry / fallback」（lpCall 內建已有）<br/>
       · 「自動偵測檔案類型」（學員沒要混合相容）
-    </div>
-  </div>
-</section>
+    </p></section></section><p data-kind="眉標">(08)</p><h2>5 格式 dispatch 對照表 — 建議列印貼螢幕邊</h2><p data-kind="導言">列印建議</p><p data-kind="導言">把這張表 + 第 (07) 節「LLM 回應辨認訊號」+ 5 條模板各一張印 A4，雙欄排版，貼螢幕邊。每次要跨格式改寫前掃 30 秒。</p><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>fileSelector 範例</th>
+<th>Extract 策略</th>
+<th>動 lpCall helper？</th>
+<th>動業務規則層？</th>
+<th>注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>.pdf</strong></td>
+<td><code>*.pdf</code></td>
+<td>Extract operation=<code>pdf</code></td>
+<td>不動</td>
+<td>不動</td>
+<td>預設 #02/#03 路線</td>
+</tr>
+<tr>
+<td><strong>.docx</strong></td>
+<td>先用 1 份檔案確認；不支援時用 <code>*.pdf</code>（中介策略）</td>
+<td>先實測 Extract from File 的 docx operation 與 Output；若不支援或內容不可讀，再由 Word/Pages/LibreOffice 批次 export PDF 後走既有 #03</td>
+<td>不動</td>
+<td>不動</td>
+<td>2.37.7 的 docx operation／<code>text</code> 輸出尚待本課實機確認；若不支援或內容不可讀，再走中介格式策略</td>
+</tr>
+<tr>
+<td><strong>.xlsx</strong></td>
+<td><code>*.xlsx</code></td>
+<td>Extract operation=<code>xlsx</code></td>
+<td>不動</td>
+<td>不動（B-1 單 sheet）</td>
+<td>預設取第一張 sheet；多 sheet 強制走 B-1（手動把目標 sheet 移第一）；B-2 多 sheet 會踩到業務規則層</td>
+</tr>
+<tr>
+<td><strong>.csv（純字串）</strong></td>
+<td><code>*.csv</code></td>
+<td>Extract disable，Read → Code 直連</td>
+<td>不動</td>
+<td>動 1 行（pdfText 取值）</td>
+<td>整段 CSV 當文字餵 LLM；不結構化解析</td>
+</tr>
+<tr>
+<td><strong>.csv（結構化）</strong></td>
+<td><code>*.csv</code></td>
+<td>Extract operation=<code>csv</code></td>
+<td>不動</td>
+<td>動（loop row 跑 lpCall）</td>
+<td>進階用法，初次強制走純字串路線</td>
+</tr>
+<tr>
+<td><strong>.txt / .md</strong></td>
+<td><code>*.txt</code>（單一）或兩個 Read 各走 <code>*.txt</code> / <code>*.md</code></td>
+<td>Extract disable，Read → Code 直連</td>
+<td>不動</td>
+<td>動 1 行（pdfText 取值）</td>
+<td>⚠️ 不要用 <code>*.{txt,md}</code> brace expansion；binary 解 utf8 即可</td>
+</tr>
+<tr>
+<td><strong>.png / .jpg</strong></td>
+<td><code>*.png</code>（方案 A）或兩個 Read 各走 <code>*.png</code> / <code>*.jpg</code>（方案 B）</td>
+<td>Extract disable，Read → Code 直連</td>
+<td>動（lpCall 加 contents 參數，2 行 patch）</td>
+<td>動（呼叫端 prompt 改 contents + inlineData；lpResult.text 解析以下不動）</td>
+<td>⚠️ 不要用 <code>*.{png,jpg}</code> brace expansion；18MB 上限；HEIC / 高解析掃描 / 動畫 GIF 要預先處理</td>
+</tr>
+</tbody>
+</table><p data-kind="眉標">(09)</p><h2>通用驗收 5 條 — 不分格式都要過</h2><p>跨格式改寫不論走哪條路線，學員自驗時都要對這 5 條：</p><ul>
+<li>
 
-<hr class="section-rule">
+<strong>前 3 層改了，業務規則層沒動</strong>
+<figure data-kind="示意"><div class="check-detail">n8n UI 點 Code 節點 → 看 jsCode 的 prompt 字串、改名 template、results.push 結構——跟原 #03 完全一樣（除了圖片或 D-1 純文字路線那 1 行 binary 取值是 Extract/Decode 層滲入，不算業務規則層）</div></figure>
 
-<!-- ===== (08) 5 格式 dispatch 對照表 ===== -->
-<section class="lesson-section" id="s08-dispatch">
-  <div class="section-eyebrow">(08)</div>
-  <h2 class="section-heading">5 格式 dispatch 對照表 — 建議列印貼螢幕邊</h2>
+</li>
+<li>
 
-  <div class="intro-band">
-    <div class="intro-label">列印建議</div>
-    <div class="intro-text">把這張表 + 第 (07) 節「LLM 回應辨認訊號」+ 5 條模板各一張印 A4，雙欄排版，貼螢幕邊。每次要跨格式改寫前掃 30 秒。</div>
-  </div>
+<strong>fileSelector 對得上格式</strong>
+<figure data-kind="示意"><div class="check-detail">副檔名清單跟學員手上實際檔案副檔名一字不差</div></figure>
 
-  <table class="cheat-table" aria-label="5 格式 dispatch 對照表（cheat sheet）">
-    <thead>
-      <tr>
-        <th>格式</th>
-        <th>fileSelector 範例</th>
-        <th>Extract 策略</th>
-        <th>動 lpCall helper？</th>
-        <th>動業務規則層？</th>
-        <th>注意事項</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>.pdf</strong></td>
-        <td><code>*.pdf</code></td>
-        <td>Extract operation=<code>pdf</code></td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td>預設 #02/#03 路線</td>
-      </tr>
-      <tr>
-        <td><strong>.docx</strong></td>
-        <td>先用 1 份檔案確認；不支援時用 <code>*.pdf</code>（中介策略）</td>
-        <td>先實測 Extract from File 的 docx operation 與 Output；若不支援或內容不可讀，再由 Word/Pages/LibreOffice 批次 export PDF 後走既有 #03</td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td>2.37.7 的 docx operation／<code>text</code> 輸出尚待本課實機確認；若不支援或內容不可讀，再走中介格式策略</td>
-      </tr>
-      <tr>
-        <td><strong>.xlsx</strong></td>
-        <td><code>*.xlsx</code></td>
-        <td>Extract operation=<code>xlsx</code></td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td><span class="cheat-nodyn">不動</span>（B-1 單 sheet）</td>
-        <td>預設取第一張 sheet；多 sheet 強制走 B-1（手動把目標 sheet 移第一）；B-2 多 sheet 會踩到業務規則層</td>
-      </tr>
-      <tr>
-        <td><strong>.csv（純字串）</strong></td>
-        <td><code>*.csv</code></td>
-        <td>Extract disable，Read → Code 直連</td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td><span class="cheat-dyn">動 1 行</span>（pdfText 取值）</td>
-        <td>整段 CSV 當文字餵 LLM；不結構化解析</td>
-      </tr>
-      <tr>
-        <td><strong>.csv（結構化）</strong></td>
-        <td><code>*.csv</code></td>
-        <td>Extract operation=<code>csv</code></td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td><span class="cheat-dyn">動</span>（loop row 跑 lpCall）</td>
-        <td>進階用法，初次強制走純字串路線</td>
-      </tr>
-      <tr>
-        <td><strong>.txt / .md</strong></td>
-        <td><code>*.txt</code>（單一）或兩個 Read 各走 <code>*.txt</code> / <code>*.md</code></td>
-        <td>Extract disable，Read → Code 直連</td>
-        <td><span class="cheat-nodyn">不動</span></td>
-        <td><span class="cheat-dyn">動 1 行</span>（pdfText 取值）</td>
-        <td>⚠️ 不要用 <code>*.{txt,md}</code> brace expansion；binary 解 utf8 即可</td>
-      </tr>
-      <tr>
-        <td><strong>.png / .jpg</strong></td>
-        <td><code>*.png</code>（方案 A）或兩個 Read 各走 <code>*.png</code> / <code>*.jpg</code>（方案 B）</td>
-        <td>Extract disable，Read → Code 直連</td>
-        <td><span class="cheat-dyn">動</span>（lpCall 加 contents 參數，2 行 patch）</td>
-        <td><span class="cheat-dyn">動</span>（呼叫端 prompt 改 contents + inlineData；lpResult.text 解析以下不動）</td>
-        <td>⚠️ 不要用 <code>*.{png,jpg}</code> brace expansion；18MB 上限；HEIC / 高解析掃描 / 動畫 GIF 要預先處理</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
+</li>
+<li>
 
-<hr class="section-rule">
+<strong>Extract 節點該 disable 的 disable，該換 operation 的換</strong>
+<figure data-kind="示意"><div class="check-detail">對照第 (08) 節 dispatch 對照表的「Extract 策略」欄</div></figure>
 
-<!-- ===== (09) 通用驗收 5 條 ===== -->
-<section class="lesson-section" id="s09-checklist">
-  <div class="section-eyebrow">(09)</div>
-  <h2 class="section-heading">通用驗收 5 條 — 不分格式都要過</h2>
-  <p class="body-text">跨格式改寫不論走哪條路線，學員自驗時都要對這 5 條：</p>
-  <ul class="checklist">
-    <li>
-      <div>
-        <strong>前 3 層改了，業務規則層沒動</strong>
-        <div class="check-detail">n8n UI 點 Code 節點 → 看 jsCode 的 prompt 字串、改名 template、results.push 結構——跟原 #03 完全一樣（除了圖片或 D-1 純文字路線那 1 行 binary 取值是 Extract/Decode 層滲入，不算業務規則層）</div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <strong>fileSelector 對得上格式</strong>
-        <div class="check-detail">副檔名清單跟學員手上實際檔案副檔名一字不差</div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <strong>Extract 節點該 disable 的 disable，該換 operation 的換</strong>
-        <div class="check-detail">對照第 (08) 節 dispatch 對照表的「Extract 策略」欄</div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <strong>跑 1 個測試檔通過 + AI 改名肉眼看合理</strong>
-        <div class="check-detail">不是 null_null、不是 binary garbage 截字串、檔名語意能反映檔案內容</div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <strong>跑 5-10 個測試檔通過率 ≥ 80%</strong>
-        <div class="check-detail">少數邊界 case（圖片是純圖無可辨識內容、xlsx 第一張 sheet 真的是空目錄）記備注人工處理，不為 1-2 張改流程（紅線 8 / 第 6 章 walkthrough Step 6）</div>
-      </div>
-    </li>
-  </ul>
-</section>
+</li>
+<li>
 
-<hr class="section-rule">
+<strong>跑 1 個測試檔通過 + AI 改名肉眼看合理</strong>
+<figure data-kind="示意"><div class="check-detail">不是 null_null、不是 binary garbage 截字串、檔名語意能反映檔案內容</div></figure>
 
-<!-- ===== (10) 常見錯誤 4 條 ===== -->
-<section class="lesson-section" id="s10-errors">
-  <div class="section-eyebrow">(10)</div>
-  <h2 class="section-heading">常見錯誤 + 怎麼解</h2>
+</li>
+<li>
 
-  <div class="error-list">
-    <div class="error-item">
-      <div class="error-tag">錯誤 1</div>
-      <div class="error-title">「.docx 我把 fileSelector 改 *.docx + Extract operation 改 text，AI 改名輸出亂猜的字」</div>
-      <div class="error-section-label">症狀</div>
-      <div class="error-body">fileSelector + operation 都改了，Extract 沒紅燈，但 AI 改名出來變成 <code>20260508_文件_xml1document</code> 這種看似有抓到內容但跟原 docx 內文無關的字串。</div>
-      <div class="error-section-label">根因</div>
-      <div class="error-body">n8n 的 <code>text</code> operation 不會「自動偵測類型抽純文字」——它把檔案 binary 當純文字解。Word .docx 是 zip + XML 結構，<code>text</code> operation 會抽到 zip 內部的 <code>&lt;?xml version="1.0"?&gt;...</code> XML 標籤亂碼。AI 拿到的 input 不是 docx 內文，是 zip XML。</div>
-      <div class="error-section-label">解法</div>
-      <div class="error-body">放棄直抽路線，走 <strong>9-A 中介格式策略路線 1</strong>——Word / Pages / LibreOffice 批次 export 成 PDF，再走既有 #03（fileSelector / Extract operation / 業務規則層全部回到 PDF 路線預設）。</div>
-      <div class="error-section-label">預防</div>
-      <div class="error-body">把第 (08) 節 dispatch 對照表貼螢幕邊——.docx 那行先做單檔實測；若不支援或內容不可讀，再走中介策略。</div>
-    </div>
+<strong>跑 5-10 個測試檔通過率 ≥ 80%</strong>
+<figure data-kind="示意"><div class="check-detail">少數邊界 case（圖片是純圖無可辨識內容、xlsx 第一張 sheet 真的是空目錄）記備注人工處理，不為 1-2 張改流程（紅線 8 / 第 6 章 walkthrough Step 6）</div></figure>
 
-    <div class="error-item">
-      <div class="error-tag">錯誤 2</div>
-      <div class="error-title">「圖片 multimodal 沒看 maxInlineBytes，撞 Gemini 20MB API limit」</div>
-      <div class="error-section-label">症狀</div>
-      <div class="error-body">跑了 10 張圖，前 8 張綠燈、第 9 張紅燈，Code 節點錯誤 <code>Request too large</code> 或 <code>Payload exceeds maximum size</code>。</div>
-      <div class="error-section-label">根因</div>
-      <div class="error-body">第 9 張可能是 HEIC（iPhone 拍）或 300dpi 全頁掃描，binary &gt; 20 MB。</div>
-      <div class="error-section-label">解法</div>
-      <div class="error-body">短期：把那張圖在 macOS Preview 開 → File → Export → 選 JPG 80% 品質，重新放回 inbox。長期：lpCall 內建 <code>lpSizeOK()</code> 預檢已經會把這類撞上限的標 <code>failed</code>——確認 Code 節點呼叫端有用 <code>lpSizeOK(imgBase64)</code> 預檢（看第 (05) 節步驟 3 的範例段落）。</div>
-      <div class="error-section-label">預防</div>
-      <div class="error-body">模板 9-C 的 ideal 回應段落有 <code>lpSizeOK</code> 預檢，學員替換 Code 節點時不要把這段砍掉。</div>
-    </div>
-
-    <div class="error-item">
-      <div class="error-tag">錯誤 3</div>
-      <div class="error-title">「.xlsx 多 sheet 不知道 LLM 拿到哪張，AI 改名跑出莫名其妙的內容」</div>
-      <div class="error-section-label">症狀</div>
-      <div class="error-body">跑了一份 5 sheet 的 .xlsx，AI 改名出來的檔名是 sheet 名「目錄」「索引」這種沒業務意義的字。</div>
-      <div class="error-section-label">根因</div>
-      <div class="error-body">n8n Extract from File <code>xlsx</code> operation 預設讀第一張 sheet——學員的 .xlsx 第一張剛好是「目錄」sheet，真正想處理的「客戶清單」在第二張。</div>
-      <div class="error-section-label">解法</div>
-      <div class="error-body">（B-1 路線）在 macOS Numbers / Excel 裡把目標 sheet 移到第一張，存檔。或上傳前先存一份只有目標 sheet 的副本（<code>xxx-清單only.xlsx</code>）。</div>
-      <div class="error-section-label">預防</div>
-      <div class="error-body">跨 .xlsx 改寫第一次強制走 B-1，把「我要哪張 sheet」這個業務決定離開 workflow。</div>
-    </div>
-
-    <div class="error-item">
-      <div class="error-tag">錯誤 4</div>
-      <div class="error-title">「圖片 fileSelector 用了 *.{png,jpg} brace expansion，但跑起來只抓到 .png 不抓 .jpg」</div>
-      <div class="error-section-label">症狀</div>
-      <div class="error-body">學員在 batch-inbox 放了 5 張 .png + 5 張 .jpg，跑 Read 節點只跑 5 張（其中一邊副檔名），另一邊全沒進。</div>
-      <div class="error-section-label">根因</div>
-      <div class="error-body">n8n docs 只保證 <code>*</code> <code>**</code> <code>?</code> 三個 wildcard。<code>*.{png,jpg}</code> brace expansion 在不同 fileSelector 實作不一定 match。</div>
-      <div class="error-section-label">解法</div>
-      <div class="error-body"><strong>方案 A（推薦）：</strong>把 jpg 全 export 成 png，fileSelector 統一用 <code>*.png</code>。<br><strong>方案 B：</strong>workflow 加第二個 Read 節點走 <code>*.jpg</code>，再用 Merge node 合流。</div>
-      <div class="error-section-label">預防</div>
-      <div class="error-body">模板 9-C 已強制走方案 A；對照表 .png/.jpg 那行也明確標 ⚠️ 不要用 brace expansion。</div>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- ===== (11) 章末動線 ===== -->
-<section class="lesson-section" id="s11-next">
-  <div class="section-eyebrow">(11)</div>
-  <h2 class="section-heading">章末動線 — 走完了去哪？卡住了去哪？</h2>
-
-  <p class="body-text"><strong>這章在 post-llm 系列的位置：</strong>第 6 章 + 第 9 章合起來涵蓋學員 90% 的課後改寫場景。前 8 章：ch1-2 核心觀念 + ch3-4 步驟詳解 + ch5 紅線 + ch6 walkthrough（同格式業務換）+ ch7 錯誤分流 + ch8 環境設定。本章（ch9）：跨格式改寫（業務目標一樣但格式換）。</p>
-
-  <p class="body-text"><strong>走完本章後你應該能做：</strong>拿到任一格式，30 分鐘內把 #03 改成處理該格式。看 LLM 回應 30 秒辨認擴張。列印對照表貼螢幕邊，每次改寫前掃 30 秒。</p>
-
-  <table class="nav-table" aria-label="章末三條動線">
-    <thead>
-      <tr>
-        <th>學員心理</th>
-        <th>去哪</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>「我跨 .docx 跑通了，想試另一格式」</td>
-        <td>同章選下一個格式重跑（5 個格式各 30 分鐘 = 一個下午跑完）</td>
-      </tr>
-      <tr>
-        <td>「我跨 .xlsx 跑紅燈了，看不懂錯誤」</td>
-        <td>第 7 章錯誤分流</td>
-      </tr>
-      <tr>
-        <td>「我把 LLM 給的整份 JSON 直接匯入結果炸了」</td>
-        <td>第 5 章紅線 2 + 紅線 5</td>
-      </tr>
-      <tr>
-        <td>「圖片我做完了，想擴大到產品照片分類」</td>
-        <td>以本章 9-C 模板的 multimodal 為基底，把 prompt 從「生成檔名」升級到「抽結構化 JSON」——抽去看 Lite Pack <code>#08-receipt-itemize</code>（如有）或 prompt-engineering 系列</td>
-      </tr>
-      <tr>
-        <td>「我有 200 個檔案混合 .pdf / .docx / .png」</td>
-        <td>回 <strong>#10 folder-organize</strong>（Lite Pack 14 個 workflow 之一）為基底——不是改 #03。#10 設計上就有 Switch 節點按副檔名分流到不同 Extract 策略。</td>
-      </tr>
-      <tr>
-        <td>「我做完整章了，想再回去看核心觀念」</td>
-        <td>第 1 章 timeline Story A/B + 第 2 章骨架</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="callout info">
-    <div class="callout-icon" aria-hidden="true">△</div>
-    <div class="callout-body">post-llm 系列到此結束。這套流程的核心不是 prompt 技巧，是「縮小範圍、逐步驗收」的工作紀律。改造案例歡迎分享到學員社群，你的實際情境對其他結業學員的參考價值，遠比任何教材範例都高。</div>
-  </div>
-</section>
-
-<div class="nav-return" role="navigation" aria-label="返回課程導覽">
-  <a class="nav-btn nav-return-link" aria-label="回到課程總覽" data-nav-role="return" href="../index.html">回到課程總覽 <span aria-hidden="true">→</span></a>
+</li>
+</ul><p data-kind="眉標">(10)</p><h2>常見錯誤 + 怎麼解</h2><figure data-kind="示意"><div class="error-list">
+<div class="error-item">
+<div class="error-tag">錯誤 1</div>
+<div class="error-title">「.docx 我把 fileSelector 改 *.docx + Extract operation 改 text，AI 改名輸出亂猜的字」</div>
+<div class="error-section-label">症狀</div>
+<div class="error-body">fileSelector + operation 都改了，Extract 沒紅燈，但 AI 改名出來變成 <code>20260508_文件_xml1document</code> 這種看似有抓到內容但跟原 docx 內文無關的字串。</div>
+<div class="error-section-label">根因</div>
+<div class="error-body">n8n 的 <code>text</code> operation 不會「自動偵測類型抽純文字」——它把檔案 binary 當純文字解。Word .docx 是 zip + XML 結構，<code>text</code> operation 會抽到 zip 內部的 <code>&lt;?xml version="1.0"?&gt;...</code> XML 標籤亂碼。AI 拿到的 input 不是 docx 內文，是 zip XML。</div>
+<div class="error-section-label">解法</div>
+<div class="error-body">放棄直抽路線，走 <strong>9-A 中介格式策略路線 1</strong>——Word / Pages / LibreOffice 批次 export 成 PDF，再走既有 #03（fileSelector / Extract operation / 業務規則層全部回到 PDF 路線預設）。</div>
+<div class="error-section-label">預防</div>
+<div class="error-body">把第 (08) 節 dispatch 對照表貼螢幕邊——.docx 那行先做單檔實測；若不支援或內容不可讀，再走中介策略。</div>
 </div>
-<div class="nav-footer">
-  <a href="post-llm-8-environment.html" class="nav-btn nav-prev" aria-label="上一單元" data-nav-role="prev"><span aria-hidden="true">←</span> 上一章：環境互鎖與真實驗收</a>
-
+<div class="error-item">
+<div class="error-tag">錯誤 2</div>
+<div class="error-title">「圖片 multimodal 沒看 maxInlineBytes，撞 Gemini 20MB API limit」</div>
+<div class="error-section-label">症狀</div>
+<div class="error-body">跑了 10 張圖，前 8 張綠燈、第 9 張紅燈，Code 節點錯誤 <code>Request too large</code> 或 <code>Payload exceeds maximum size</code>。</div>
+<div class="error-section-label">根因</div>
+<div class="error-body">第 9 張可能是 HEIC（iPhone 拍）或 300dpi 全頁掃描，binary &gt; 20 MB。</div>
+<div class="error-section-label">解法</div>
+<div class="error-body">短期：把那張圖在 macOS Preview 開 → File → Export → 選 JPG 80% 品質，重新放回 inbox。長期：lpCall 內建 <code>lpSizeOK()</code> 預檢已經會把這類撞上限的標 <code>failed</code>——確認 Code 節點呼叫端有用 <code>lpSizeOK(imgBase64)</code> 預檢（看第 (05) 節步驟 3 的範例段落）。</div>
+<div class="error-section-label">預防</div>
+<div class="error-body">模板 9-C 的 ideal 回應段落有 <code>lpSizeOK</code> 預檢，學員替換 Code 節點時不要把這段砍掉。</div>
 </div>
-
-</main>
-
-<footer class="footer">
-  <span class="footer-logo">弄一下工作室</span>
-  <div class="footer-div"></div>
-  <span class="footer-note">2026 春季</span>
-  <span class="footer-meta" data-platform-version="Docker Desktop / n8n 2.37.7 (Docker image n8nio/n8n:2.37.7; docx 行為待重驗)" data-built-at="2026-09-14">本頁依 n8n 2.37.7 製作，2026-09-14；docx 抽取行為尚待 2.37.7 實機重驗，Windows 尚待實機驗證。</span>
-</footer>
-
+<div class="error-item">
+<div class="error-tag">錯誤 3</div>
+<div class="error-title">「.xlsx 多 sheet 不知道 LLM 拿到哪張，AI 改名跑出莫名其妙的內容」</div>
+<div class="error-section-label">症狀</div>
+<div class="error-body">跑了一份 5 sheet 的 .xlsx，AI 改名出來的檔名是 sheet 名「目錄」「索引」這種沒業務意義的字。</div>
+<div class="error-section-label">根因</div>
+<div class="error-body">n8n Extract from File <code>xlsx</code> operation 預設讀第一張 sheet——學員的 .xlsx 第一張剛好是「目錄」sheet，真正想處理的「客戶清單」在第二張。</div>
+<div class="error-section-label">解法</div>
+<div class="error-body">（B-1 路線）在 macOS Numbers / Excel 裡把目標 sheet 移到第一張，存檔。或上傳前先存一份只有目標 sheet 的副本（<code>xxx-清單only.xlsx</code>）。</div>
+<div class="error-section-label">預防</div>
+<div class="error-body">跨 .xlsx 改寫第一次強制走 B-1，把「我要哪張 sheet」這個業務決定離開 workflow。</div>
+</div>
+<div class="error-item">
+<div class="error-tag">錯誤 4</div>
+<div class="error-title">「圖片 fileSelector 用了 *.{png,jpg} brace expansion，但跑起來只抓到 .png 不抓 .jpg」</div>
+<div class="error-section-label">症狀</div>
+<div class="error-body">學員在 batch-inbox 放了 5 張 .png + 5 張 .jpg，跑 Read 節點只跑 5 張（其中一邊副檔名），另一邊全沒進。</div>
+<div class="error-section-label">根因</div>
+<div class="error-body">n8n docs 只保證 <code>*</code> <code>**</code> <code>?</code> 三個 wildcard。<code>*.{png,jpg}</code> brace expansion 在不同 fileSelector 實作不一定 match。</div>
+<div class="error-section-label">解法</div>
+<div class="error-body"><strong>方案 A（推薦）：</strong>把 jpg 全 export 成 png，fileSelector 統一用 <code>*.png</code>。<br/><strong>方案 B：</strong>workflow 加第二個 Read 節點走 <code>*.jpg</code>，再用 Merge node 合流。</div>
+<div class="error-section-label">預防</div>
+<div class="error-body">模板 9-C 已強制走方案 A；對照表 .png/.jpg 那行也明確標 ⚠️ 不要用 brace expansion。</div>
+</div>
+</div></figure><p data-kind="眉標">(11)</p><h2>章末動線 — 走完了去哪？卡住了去哪？</h2><p><strong>這章在 post-llm 系列的位置：</strong>第 6 章 + 第 9 章合起來涵蓋學員 90% 的課後改寫場景。前 8 章：ch1-2 核心觀念 + ch3-4 步驟詳解 + ch5 紅線 + ch6 walkthrough（同格式業務換）+ ch7 錯誤分流 + ch8 環境設定。本章（ch9）：跨格式改寫（業務目標一樣但格式換）。</p><p><strong>走完本章後你應該能做：</strong>拿到任一格式，30 分鐘內把 #03 改成處理該格式。看 LLM 回應 30 秒辨認擴張。列印對照表貼螢幕邊，每次改寫前掃 30 秒。</p><table>
+<thead>
+<tr>
+<th>學員心理</th>
+<th>去哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「我跨 .docx 跑通了，想試另一格式」</td>
+<td>同章選下一個格式重跑（5 個格式各 30 分鐘 = 一個下午跑完）</td>
+</tr>
+<tr>
+<td>「我跨 .xlsx 跑紅燈了，看不懂錯誤」</td>
+<td>第 7 章錯誤分流</td>
+</tr>
+<tr>
+<td>「我把 LLM 給的整份 JSON 直接匯入結果炸了」</td>
+<td>第 5 章紅線 2 + 紅線 5</td>
+</tr>
+<tr>
+<td>「圖片我做完了，想擴大到產品照片分類」</td>
+<td>以本章 9-C 模板的 multimodal 為基底，把 prompt 從「生成檔名」升級到「抽結構化 JSON」——抽去看 Lite Pack <code>#08-receipt-itemize</code>（如有）或 prompt-engineering 系列</td>
+</tr>
+<tr>
+<td>「我有 200 個檔案混合 .pdf / .docx / .png」</td>
+<td>回 <strong>#10 folder-organize</strong>（Lite Pack 14 個 workflow 之一）為基底——不是改 #03。#10 設計上就有 Switch 節點按副檔名分流到不同 Extract 策略。</td>
+</tr>
+<tr>
+<td>「我做完整章了，想再回去看核心觀念」</td>
+<td>第 1 章 timeline Story A/B + 第 2 章骨架</td>
+</tr>
+</tbody>
+</table><section data-kind="重點"><section data-kind="重點"><p>△</p></section><section data-kind="重點"><p>post-llm 系列到此結束。這套流程的核心不是 prompt 技巧，是「縮小範圍、逐步驗收」的工作紀律。改造案例歡迎分享到學員社群，你的實際情境對其他結業學員的參考價值，遠比任何教材範例都高。</p></section></section></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="../lessons/post-llm-8-environment.html">← 上一節：環境互鎖 + 真實驗收 — 改 workflow 前先確認在哪跑</a><a class="primary" href="../lessons/index.html">這一章做完了，回到第五章目錄 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>
 <script>
 const fill=document.getElementById('prog');
 const strip=document.querySelector('.progress-strip');
@@ -1240,5 +1364,8 @@ function copyCode(btn){
   }
 }
 </script>
+<script src="../assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "n8n", "storeKey": "n8n_progress_v1", "prefKey": "n8n_prefs_v1", "page": {"type": "lesson", "key": "lessons/post-llm-9-format-adapt.html", "rel": "../", "ch": 5, "les": 9, "label": "第五章 5-9：跨格式改寫 — 從 PDF 跨到 Word / Excel / 圖片 / 純文字"}},{map:window.__COURSE_MAP});</script>
+<script src="../assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>

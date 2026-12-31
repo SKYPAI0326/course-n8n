@@ -1,109 +1,579 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.3 JSON 基礎與 Prompting 技巧｜AI 資料工廠</title>
 <meta name="description" content="學會理解 JSON 這種通用資料格式，掌握在 n8n 中讀寫數據的語法，並用 Prompting 讓 AI 穩定輸出結構化資料，讓後續節點能自動處理。">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="1.3 JSON 基礎與 Prompting 技巧｜AI 資料工廠">
-<meta property="og:description" content="學會理解 JSON 這種通用資料格式，掌握在 n8n 中讀寫數據的語法，並用 Prompting 讓 AI 穩定輸出結構化資料，讓後續節點能自動處理。">
-<meta property="og:url" content="https://skypai0326.github.io/course-n8n/lessons/m1-3-json.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1.3 JSON 基礎與 Prompting 技巧｜AI 資料工廠">
-<meta name="twitter:description" content="學會理解 JSON 這種通用資料格式，掌握在 n8n 中讀寫數據的語法，並用 Prompting 讓 AI 穩定輸出結構化資料，讓後續節點能自動處理。">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-n8n/lessons/m1-3-json.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --c-bg:#f5f3ee; --c-surface:#edeae3; --c-card:#ffffff;
-  --c-border:#d8d4cb; --c-text:#2c2b28; --c-muted:#7a766d;
-  --c-a1:#b5703a; --c-a2:#c9963a; --c-a3:#5a7a5a; --c-a4:#6b7fa3; --radius:6px; --content-w:720px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a3);border:1px solid rgba(90,122,90,.3);background:rgba(90,122,90,.08);padding:3px 12px;border-radius:99px;font-weight:500}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
-.step-hero{max-width:var(--content-w);margin:0 auto;padding:56px 48px 40px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:28px}
-.back-link:hover{color:var(--c-a3)}
-.hero-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.hero-section{font-size:.7rem;color:var(--c-muted);letter-spacing:1px;font-weight:500}
-.hero-sep{width:1px;height:12px;background:var(--c-border)}
-.hero-num{font-size:.7rem;color:var(--c-a3);letter-spacing:1px;font-weight:500}
-.step-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:12px}
-.step-subtitle{font-size:.92rem;color:var(--c-muted);line-height:1.8;max-width:560px;margin-bottom:20px}
-.meta-bar{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.meta-item{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--c-muted)}
-.meta-icon{font-size:.9rem}
-.step-body{max-width:var(--content-w);margin:0 auto;padding:0 48px 32px}
-.step-block{display:flex;gap:24px;margin-bottom:44px;position:relative}
-.step-block:not(:last-child)::after{content:'';position:absolute;left:19px;top:48px;width:2px;height:calc(100% - 16px);background:var(--c-border)}
-.step-num-col{flex-shrink:0}
-.step-circle{width:40px;height:40px;border-radius:50%;background:rgba(90,122,90,.1);border:2px solid var(--c-a3);display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-a3);flex-shrink:0}
-.step-content{flex:1;padding-top:6px}
-.step-label{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:8px;line-height:1.3}
-.step-desc{font-size:.9rem;color:var(--c-text);line-height:1.9;margin-bottom:12px}
-.screenshot{background:var(--c-surface);border:1.5px dashed var(--c-border);border-radius:var(--radius);padding:28px 24px;margin:14px 0;text-align:center}
-.screenshot-icon{font-size:1.45rem;margin-bottom:8px;opacity:.5}
-.screenshot-cap{font-size:.78rem;color:var(--c-muted);line-height:1.6}
-.step-tip{display:flex;gap:12px;padding:14px 18px;border-radius:var(--radius);margin:12px 0;font-size:.85rem;line-height:1.75}
-.step-tip.info{background:rgba(90,122,90,.07);border:1px solid rgba(90,122,90,.22)}
-.step-tip.warning{background:rgba(201,150,58,.06);border:1px solid rgba(201,150,58,.25)}
-.step-tip.success{background:rgba(90,122,90,.06);border:1px solid rgba(90,122,90,.2)}
-.tip-icon{flex-shrink:0;font-size:1rem;margin-top:1px}
-.tip-text{color:var(--c-text)}
-.tip-text strong{font-weight:700}
-.ic{font-family:'Courier New',monospace;font-size:.82em;background:rgba(90,122,90,.1);padding:1px 6px;border-radius:3px}
-.code-block{background:#2c2b28;color:#e8e4dc;font-family:'Courier New',monospace;font-size:.85rem;padding:20px 22px;border-radius:var(--radius);margin:14px 0;line-height:1.8;overflow-x:auto;white-space:pre}
-.code-block .key{color:#a8c4d4}
-.code-block .val{color:#c4a86e}
-.code-block .str{color:#98c48c}
-.code-block .comment{color:#6b8080;font-style:italic}
-.code-block .expr{color:#d4a0c8}
-.analogy-box{padding:22px 26px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);margin:14px 0}
-.analogy-label{font-size:.68rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:8px}
-.analogy-text{font-size:.9rem;color:var(--c-text);line-height:1.85}
-.verify-box{background:rgba(90,122,90,.06);border:1px solid rgba(90,122,90,.25);border-left:4px solid #5a7a5a;border-radius:var(--radius);padding:22px 26px;margin:8px 0 32px}
-.verify-label{font-size:.68rem;color:#5a7a5a;letter-spacing:1.5px;font-weight:500;margin-bottom:10px}
-.verify-title{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
-.verify-desc{font-size:.9rem;color:var(--c-text);line-height:1.8}
-.mini-checkpoint{background:rgba(181,112,58,.06);border:1px solid rgba(181,112,58,.25);border-left:3px solid var(--c-a1);border-radius:var(--radius);padding:14px 18px;margin:18px 0 8px}
-.mini-checkpoint strong{font-family:'Shippori Mincho',serif;font-size:.9rem;color:var(--c-text)}
-.mini-checkpoint p{font-size:.84rem;color:var(--c-muted);line-height:1.8;margin:6px 0 0}
-.trouble-section{margin:0 0 48px}
-.trouble-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
-.trouble-title{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:var(--c-text)}
-.trouble-line{flex:1;height:1px;background:var(--c-border)}
-.trouble-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px;margin-bottom:10px}
-.trouble-problem{font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px;display:flex;align-items:flex-start;gap:8px}
-.trouble-problem::before{content:'Q';font-family:'Shippori Mincho',serif;font-size:.8rem;color:var(--c-a3);font-weight:700;flex-shrink:0;margin-top:1px}
-.trouble-solution{font-size:.85rem;color:var(--c-muted);line-height:1.75;padding-left:20px}
-.step-nav{max-width:var(--content-w);margin:0 auto;padding:0 48px 64px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--c-border);padding-top:28px}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a3);text-decoration:none;padding:10px 20px;border:1px solid rgba(90,122,90,.3);border-radius:var(--radius);transition:background .2s}
-.nav-btn:hover{background:rgba(90,122,90,.07)}
-.nav-btn.primary{background:var(--c-a3);color:#fff;border-color:var(--c-a3)}
-.nav-btn.primary:hover{opacity:.85;background:var(--c-a3)}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-@media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
-@media(max-width:1024px){.topbar{padding:0 32px}.step-hero{padding:40px 32px 32px}.step-body{padding:0 32px 32px}.step-nav{padding:0 32px 48px}}
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
 
-/* a11y: focus-visible ring */
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 6px 0;font-size:.85rem;text-decoration:none}.skip-link:focus{left:0}</style>
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
+
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
+
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f5f3ee; --c-surface:#edeae3; --c-card:#ffffff; --c-border:#d8d4cb; --c-text:#2c2b28; --c-muted:#7a766d; --c-a1:#b5703a; --c-a2:#c9963a; --c-a3:#5a7a5a; --c-a4:#6b7fa3; --radius:6px; --content-w:720px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] .meta-bar,figure[data-kind="互動"] .meta-bar{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+figure[data-kind="示意"] .meta-item,figure[data-kind="互動"] .meta-item{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--c-muted)}
+figure[data-kind="示意"] .meta-icon,figure[data-kind="互動"] .meta-icon{font-size:.9rem}
+figure[data-kind="示意"] .screenshot,figure[data-kind="互動"] .screenshot{background:var(--c-surface);border:1.5px dashed var(--c-border);border-radius:var(--radius);padding:28px 24px;margin:14px 0;text-align:center}
+figure[data-kind="示意"] .screenshot-icon,figure[data-kind="互動"] .screenshot-icon{font-size:1.45rem;margin-bottom:8px;opacity:.5}
+figure[data-kind="示意"] .screenshot-cap,figure[data-kind="互動"] .screenshot-cap{font-size:.78rem;color:var(--c-muted);line-height:1.6}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{font-weight:700}
+figure[data-kind="示意"] .ic,figure[data-kind="互動"] .ic{font-family:'Courier New',monospace;font-size:.82em;background:rgba(90,122,90,.1);padding:1px 6px;border-radius:3px}
+figure[data-kind="示意"] .key,figure[data-kind="互動"] .key{color:#a8c4d4}
+figure[data-kind="示意"] .analogy-box,figure[data-kind="互動"] .analogy-box{padding:22px 26px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);margin:14px 0}
+figure[data-kind="示意"] .analogy-label,figure[data-kind="互動"] .analogy-label{font-size:.68rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:8px}
+figure[data-kind="示意"] .analogy-text,figure[data-kind="互動"] .analogy-text{font-size:.9rem;color:var(--c-text);line-height:1.85}
+figure[data-kind="示意"] .mini-checkpoint,figure[data-kind="互動"] .mini-checkpoint{background:rgba(181,112,58,.06);border:1px solid rgba(181,112,58,.25);border-left:3px solid var(--c-a1);border-radius:var(--radius);padding:14px 18px;margin:18px 0 8px}
+figure[data-kind="示意"] .mini-checkpoint strong,figure[data-kind="互動"] .mini-checkpoint strong{font-family:'Shippori Mincho',serif;font-size:.9rem;color:var(--c-text)}
+figure[data-kind="示意"] .mini-checkpoint p,figure[data-kind="互動"] .mini-checkpoint p{font-size:.84rem;color:var(--c-muted);line-height:1.8;margin:6px 0 0}
+figure[data-kind="示意"] .trouble-head,figure[data-kind="互動"] .trouble-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+figure[data-kind="示意"] .trouble-title,figure[data-kind="互動"] .trouble-title{font-family:'Shippori Mincho',serif;font-size:.92rem;font-weight:700;color:var(--c-text)}
+figure[data-kind="示意"] .trouble-line,figure[data-kind="互動"] .trouble-line{flex:1;height:1px;background:var(--c-border)}
+figure[data-kind="示意"] .trouble-item,figure[data-kind="互動"] .trouble-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px;margin-bottom:10px}
+figure[data-kind="示意"] .trouble-problem,figure[data-kind="互動"] .trouble-problem{font-size:.85rem;font-weight:700;color:var(--c-text);margin-bottom:6px;display:flex;align-items:flex-start;gap:8px}
+figure[data-kind="示意"] .trouble-problem::before,figure[data-kind="互動"] .trouble-problem::before{content:'Q';font-family:'Shippori Mincho',serif;font-size:.8rem;color:var(--c-a3);font-weight:700;flex-shrink:0;margin-top:1px}
+figure[data-kind="示意"] .trouble-solution,figure[data-kind="互動"] .trouble-solution{font-size:.85rem;color:var(--c-muted);line-height:1.75;padding-left:20px}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('n8n_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -128,283 +598,142 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </div>
 <script>
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
 <a href="#main" class="skip-link">跳至主要內容</a>
-<header class="topbar">
-  <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <span class="topbar-sub">AI 資料工廠</span>
-  <div class="spacer"></div>
-  <span class="topbar-tag">1.3 實作步驟</span>
-</header>
-<div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第一章 · 1-13</span></header>
+<main data-正文="" id="main"><p data-kind="導言">Module 01
+</p><p data-kind="導言">SECTION 1.3
 
-<div class="step-hero" id="main">
-  <a href="module1.html" class="back-link"><span aria-hidden="true">←</span> 返回 Module 1</a>
-  <div class="hero-meta">
-    <span class="hero-section">Module 01</span>
-    <div class="hero-sep"></div>
-    <span class="hero-num">SECTION 1.3</span>
-  </div>
-  <h1 class="step-title">JSON 基礎與 Prompting 技巧</h1>
-  <p class="step-subtitle">學會理解 JSON 這種通用資料格式，掌握在 n8n 中讀寫數據的語法，並用 Prompting 讓 AI 穩定輸出結構化資料，讓後續節點能自動處理。</p>
-  <div class="meta-bar">
-    <div class="meta-item"><span class="meta-icon">⏱</span><span>預估時間：30 分鐘（精簡版）/ 45 分鐘（完整版）</span></div>
-    <div class="meta-item"><span class="meta-icon">📋</span><span>7 個步驟</span></div>
-    <div class="meta-item"><span class="meta-icon">💡</span><span>不需寫程式背景</span></div>
-  </div>
-  <div class="step-tip info" style="margin-top:22px;max-width:620px;">
-    <span class="tip-icon">起點</span>
-    <span class="tip-text"><strong>你手上有：</strong><a href="../assets/m1-3-test-payload.json" download>固定測試 payload</a>、<a href="../assets/m1-3-ai-output-text.txt" download>AI 輸出文字</a> 與 <a href="../assets/m1-3-ai-output.json" download>解析後範例</a>；<strong>你要留下：</strong>一條 Webhook → Set → Code（JSON.parse）的測試 Workflow。整章都先用這些固定資料，完成後再替換成你的真實資料。</span>
-  </div>
-</div>
+</p><h1>JSON 基礎與 Prompting 技巧</h1><p>學會理解 JSON 這種通用資料格式，掌握在 n8n 中讀寫數據的語法，並用 Prompting 讓 AI 穩定輸出結構化資料，讓後續節點能自動處理。
+</p><figure data-kind="示意"><div class="meta-bar">
+<div class="meta-item"><span class="meta-icon">⏱</span><span>預估時間：30 分鐘（精簡版）/ 45 分鐘（完整版）</span></div>
+<div class="meta-item"><span class="meta-icon">📋</span><span>7 個步驟</span></div>
+<div class="meta-item"><span class="meta-icon">💡</span><span>不需寫程式背景</span></div>
+</div></figure><p>起點
+<strong>你手上有：</strong><a href="../assets/m1-3-test-payload.json">固定測試 payload</a>、<a href="../assets/m1-3-ai-output-text.txt">AI 輸出文字</a> 與 <a href="../assets/m1-3-ai-output.json">解析後範例</a>；<strong>你要留下：</strong>一條 Webhook → Set → Code（JSON.parse）的測試 Workflow。整章都先用這些固定資料，完成後再替換成你的真實資料。
 
-<div class="step-body">
 
-  <!-- Step 1 -->
-  <div class="step-block">
-    <div class="step-num-col"><div class="step-circle">1</div></div>
-    <div class="step-content">
-      <div class="step-label">什麼是 JSON？資料的「名牌標籤」</div>
-      <p class="step-desc">JSON 是電腦之間傳遞資料的通用格式。想像每件商品都有一張名牌，上面寫著品名、價格、顏色——JSON 就是這種結構化的「名牌」，讓不同的服務（n8n、Make、Google AI Studio）能讀懂彼此傳過來的資料，不會雞同鴨講。</p>
-      <div class="analogy-box">
-        <div class="analogy-label">生活類比</div>
-        <div class="analogy-text">一張合約如果只是純文字，電腦不知道哪段是「廠商名稱」、哪段是「金額」。但如果用 JSON 格式，就像幫每個資訊貼上標籤：<span class="ic">"廠商": "台積電"</span>、<span class="ic">"金額": 50000</span>，電腦立刻知道要讀哪個欄位。</div>
-      </div>
-      <div class="step-tip info">
-        <span class="tip-icon">💡</span>
-        <span class="tip-text">節點的結構化欄位通常以 JSON 傳遞；PDF、圖片等檔案會以 binary 欄位一起傳遞。M3 的檔案工作會用到 binary，因此現在先把兩種資料分開看。</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- Step 2 -->
-  <div class="step-block">
-    <div class="step-num-col"><div class="step-circle">2</div></div>
-    <div class="step-content">
-      <div class="step-label">認識 JSON 物件 <span class="ic">{}</span> 與陣列 <span class="ic">[]</span></div>
-      <p class="step-desc">JSON 有兩種基本結構。<strong>物件</strong>（大括號 <span class="ic">{}</span>）用來描述「一筆資料」，裡面是一組組的「欄位名稱 : 值」。<strong>陣列</strong>（中括號 <span class="ic">[]</span>）則是「多筆資料的清單」，裡面可以放很多個物件。以下是一個真實的訂單範例：</p>
-      <div class="code-block"><span class="comment">// 一筆完整的訂單資料（物件 + 陣列）</span>
+
+</p><section data-kind="步驟" data-label="1"><h3>什麼是 JSON？資料的「名牌標籤」</h3><p>JSON 是電腦之間傳遞資料的通用格式。想像每件商品都有一張名牌，上面寫著品名、價格、顏色——JSON 就是這種結構化的「名牌」，讓不同的服務（n8n、Make、Google AI Studio）能讀懂彼此傳過來的資料，不會雞同鴨講。</p><figure data-kind="示意"><div class="analogy-box">
+<div class="analogy-label">生活類比</div>
+<div class="analogy-text">一張合約如果只是純文字，電腦不知道哪段是「廠商名稱」、哪段是「金額」。但如果用 JSON 格式，就像幫每個資訊貼上標籤：<span class="ic">"廠商": "台積電"</span>、<span class="ic">"金額": 50000</span>，電腦立刻知道要讀哪個欄位。</div>
+</div></figure><p>💡
+節點的結構化欄位通常以 JSON 傳遞；PDF、圖片等檔案會以 binary 欄位一起傳遞。M3 的檔案工作會用到 binary，因此現在先把兩種資料分開看。
+</p></section><section data-kind="步驟" data-label="2"><h3>認識 JSON 物件 {} 與陣列 []</h3><p>JSON 有兩種基本結構。<strong>物件</strong>（大括號 {}）用來描述「一筆資料」，裡面是一組組的「欄位名稱 : 值」。<strong>陣列</strong>（中括號 []）則是「多筆資料的清單」，裡面可以放很多個物件。以下是一個真實的訂單範例：</p><pre data-kind="複製">// 一筆完整的訂單資料（物件 + 陣列）
 {
-  <span class="key">"客戶姓名"</span>: <span class="str">"王小明"</span>,
-  <span class="key">"訂單編號"</span>: <span class="str">"A20260315-001"</span>,
-  <span class="key">"總金額"</span>: <span class="val">3150</span>,
-  <span class="key">"商品列表"</span>: [
-    { <span class="key">"名稱"</span>: <span class="str">"無線耳機"</span>, <span class="key">"數量"</span>: <span class="val">1</span>, <span class="key">"單價"</span>: <span class="val">2800</span> },
-    { <span class="key">"名稱"</span>: <span class="str">"充電線"</span>, <span class="key">"數量"</span>: <span class="val">1</span>, <span class="key">"單價"</span>: <span class="val">350</span> }
+  "客戶姓名": "王小明",
+  "訂單編號": "A20260315-001",
+  "總金額": 3150,
+  "商品列表": [
+    { "名稱": "無線耳機", "數量": 1, "單價": 2800 },
+    { "名稱": "充電線", "數量": 1, "單價": 350 }
   ]
-}</div>
-      <div class="screenshot">
-        <div class="screenshot-icon">🗂</div>
-        <div class="screenshot-cap">n8n 節點輸出視窗中，展開 JSON 結構，看到物件欄位與陣列清單</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="mini-checkpoint">
-    <strong>Checkpoint 1 · 讀懂一筆資料</strong>
-    <p>現在應該能指出「王小明」在 <code class="ic">$json.客戶姓名</code>，「無線耳機」在 <code class="ic">$json.商品列表[0].名稱</code>。若找不到，回到 Step 2 展開物件與陣列，再進入 Expression。</p>
-  </div>
-
-  <!-- Step 3 -->
-  <div class="step-block">
-    <div class="step-num-col"><div class="step-circle">3</div></div>
-    <div class="step-content">
-      <div class="step-label">用 Expression 讀取 JSON 欄位</div>
-      <p class="step-desc">在 n8n 的任何欄位裡，點擊右側齒輪圖示切換到 Expression 模式，就可以用 <span class="ic">{{ $json.欄位名稱 }}</span> 的語法讀取資料。若要讀取巢狀欄位（物件裡面的物件），用「.」點下去一層層讀取。</p>
-      <div class="code-block"><span class="comment">// 以上方的訂單資料為例</span>
-
-<span class="expr">{{ $json.客戶姓名 }}</span>        <span class="comment"><span aria-hidden="true">→</span> "王小明"</span>
-<span class="expr">{{ $json.訂單編號 }}</span>        <span class="comment"><span aria-hidden="true">→</span> "A20260315-001"</span>
-<span class="expr">{{ $json.總金額 }}</span>          <span class="comment"><span aria-hidden="true">→</span> 3150</span></div>
-      <div class="screenshot">
-        <div class="screenshot-icon">✏️</div>
-        <div class="screenshot-cap">n8n 節點欄位切換到 Expression 模式，輸入 {{ $json.客戶姓名 }} 後顯示預覽值</div>
-      </div>
-      <div class="step-tip info">
-        <span class="tip-icon">🔄</span>
-        <span class="tip-text"><strong>對應 Make 的概念：</strong>這就像 Make 中在欄位裡點擊變數、選擇要帶入的資料欄位，只是 n8n 用文字語法表達，更靈活。</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Step 4 -->
-  <div class="step-block">
-    <div class="step-num-col"><div class="step-circle">4</div></div>
-    <div class="step-content">
-      <div class="step-label">讀取陣列中的特定項目</div>
-      <p class="step-desc">陣列的索引從 <span class="ic">0</span> 開始，<span class="ic">[0]</span> 是第一筆，<span class="ic">[1]</span> 是第二筆。讀取陣列裡某個物件的欄位，語法是：先用中括號指定第幾筆，再用點號讀取欄位名稱。</p>
-      <div class="code-block"><span class="comment">// 讀取商品列表中的第一筆和第二筆</span>
-
-<span class="expr">{{ $json.商品列表[0].名稱 }}</span>   <span class="comment"><span aria-hidden="true">→</span> "無線耳機"</span>
-<span class="expr">{{ $json.商品列表[0].單價 }}</span>   <span class="comment"><span aria-hidden="true">→</span> 2800</span>
-<span class="expr">{{ $json.商品列表[1].名稱 }}</span>   <span class="comment"><span aria-hidden="true">→</span> "充電線"</span>
-<span class="expr">{{ $json.商品列表[1].單價 }}</span>   <span class="comment"><span aria-hidden="true">→</span> 350</span></div>
-      <div class="step-tip warning">
-        <span class="tip-icon">⚠️</span>
-        <span class="tip-text">陣列索引以 0 起算；<span class="ic">[0]</span> 是第一筆，<span class="ic">[1]</span> 是第二筆。</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="mini-checkpoint">
-    <strong>Checkpoint 2 · Expression 有可見結果</strong>
-    <p>在預覽或 Output 面板看見「王小明」「A20260315-001」「3150」三個值後再繼續。若顯示 undefined，先確認欄位名稱與目前節點的 Item。</p>
-  </div>
-
-  <!-- Step 5 -->
-  <div class="step-block">
-    <div class="step-num-col"><div class="step-circle">5</div></div>
-    <div class="step-content">
-      <div class="step-label">用 Set 節點組合新的 JSON 物件</div>
-      <p class="step-desc">當你需要把從不同地方讀到的資料重新組合，可以用 n8n 的 <strong>Set 節點</strong>。點擊「Add field」，設定欄位名稱，值的欄位切換成 Expression 後填入對應語法，就能組出一個全新的 JSON 物件，傳給後續節點使用。</p>
-      <div class="code-block"><span class="comment">// 在 Set 節點新增以下三個欄位：</span>
-
-<span class="key">欄位名</span>: <span class="str">客戶簡報</span>
-<span class="key">值</span>（Expression）: <span class="expr">{{ $json.客戶姓名 }}</span>
-
-<span class="key">欄位名</span>: <span class="str">消費總額</span>
-<span class="key">值</span>（Expression）: <span class="expr">{{ $json.總金額 }}</span>
-
-<span class="key">欄位名</span>: <span class="str">訂單編號</span>
-<span class="key">值</span>（Expression）: <span class="expr">{{ $json.訂單編號 }}</span></div>
-      <div class="screenshot">
-        <div class="screenshot-icon">🔧</div>
-        <div class="screenshot-cap">n8n Set 節點介面，Add Field 後設定欄位名稱與 Expression 值</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="mini-checkpoint">
-    <strong>Checkpoint 3 · Set 交出三個欄位</strong>
-    <p>執行 Set 後，Output 應同時看到「客戶簡報：王小明」「消費總額：3150」「訂單編號：A20260315-001」。若欄位是空白，從 Set 的 Expression 預覽回查 Step 3。</p>
-  </div>
-
-  <!-- Step 6 -->
-  <div class="step-block">
-    <div class="step-num-col"><div class="step-circle">6</div></div>
-    <div class="step-content">
-      <div class="step-label">Prompting 技巧：讓 AI 回傳結構化 JSON</div>
-      <p class="step-desc">直接問 AI 問題，通常得到的是一段自由格式的文字，n8n 沒辦法自動讀取。解法是在 Prompt 中明確要求 AI 以 JSON 格式回覆，並附上你想要的格式範例——AI 就會照著結構輸出，後續節點才能精準讀取每個欄位。</p>
-      <div class="code-block"><span class="comment">// Prompt 範本：讓 AI 讀合約並輸出結構化資料</span>
+}</pre><figure data-kind="示意"><div class="screenshot">
+<div class="screenshot-icon">🗂</div>
+<div class="screenshot-cap">n8n 節點輸出視窗中，展開 JSON 結構，看到物件欄位與陣列清單</div>
+</div></figure></section><figure data-kind="示意"><div class="mini-checkpoint">
+<strong>Checkpoint 1 · 讀懂一筆資料</strong>
+<p>現在應該能指出「王小明」在 <code class="ic">$json.客戶姓名</code>，「無線耳機」在 <code class="ic">$json.商品列表[0].名稱</code>。若找不到，回到 Step 2 展開物件與陣列，再進入 Expression。</p>
+</div></figure><section data-kind="步驟" data-label="3"><h3>用 Expression 讀取 JSON 欄位</h3><p>在 n8n 的任何欄位裡，點擊右側齒輪圖示切換到 Expression 模式，就可以用 {{ $json.欄位名稱 }} 的語法讀取資料。若要讀取巢狀欄位（物件裡面的物件），用「.」點下去一層層讀取。</p><pre data-kind="複製">// 以上方的訂單資料為例
+{{ $json.客戶姓名 }} → "王小明"
+{{ $json.訂單編號 }} → "A20260315-001"
+{{ $json.總金額 }} → 3150</pre><figure data-kind="示意"><div class="screenshot">
+<div class="screenshot-icon">✏️</div>
+<div class="screenshot-cap">n8n 節點欄位切換到 Expression 模式，輸入 {{ $json.客戶姓名 }} 後顯示預覽值</div>
+</div></figure><p>🔄
+<strong>對應 Make 的概念：</strong>這就像 Make 中在欄位裡點擊變數、選擇要帶入的資料欄位，只是 n8n 用文字語法表達，更靈活。
+</p></section><section data-kind="步驟" data-label="4"><h3>讀取陣列中的特定項目</h3><p>陣列的索引從 0 開始，[0] 是第一筆，[1] 是第二筆。讀取陣列裡某個物件的欄位，語法是：先用中括號指定第幾筆，再用點號讀取欄位名稱。</p><pre data-kind="複製">// 讀取商品列表中的第一筆和第二筆
+{{ $json.商品列表[0].名稱 }} → "無線耳機"
+{{ $json.商品列表[0].單價 }} → 2800
+{{ $json.商品列表[1].名稱 }} → "充電線"
+{{ $json.商品列表[1].單價 }} → 350</pre><p>⚠️
+陣列索引以 0 起算；[0] 是第一筆，[1] 是第二筆。
+</p></section><figure data-kind="示意"><div class="mini-checkpoint">
+<strong>Checkpoint 2 · Expression 有可見結果</strong>
+<p>在預覽或 Output 面板看見「王小明」「A20260315-001」「3150」三個值後再繼續。若顯示 undefined，先確認欄位名稱與目前節點的 Item。</p>
+</div></figure><section data-kind="步驟" data-label="5"><h3>用 Set 節點組合新的 JSON 物件</h3><p>當你需要把從不同地方讀到的資料重新組合，可以用 n8n 的 <strong>Set 節點</strong>。點擊「Add field」，設定欄位名稱，值的欄位切換成 Expression 後填入對應語法，就能組出一個全新的 JSON 物件，傳給後續節點使用。</p><pre data-kind="複製">// 在 Set 節點新增以下三個欄位：
+欄位名: 客戶簡報
+值（Expression）: {{ $json.客戶姓名 }}
+欄位名: 消費總額
+值（Expression）: {{ $json.總金額 }}
+欄位名: 訂單編號
+值（Expression）: {{ $json.訂單編號 }}</pre><figure data-kind="示意"><div class="screenshot">
+<div class="screenshot-icon">🔧</div>
+<div class="screenshot-cap">n8n Set 節點介面，Add Field 後設定欄位名稱與 Expression 值</div>
+</div></figure></section><figure data-kind="示意"><div class="mini-checkpoint">
+<strong>Checkpoint 3 · Set 交出三個欄位</strong>
+<p>執行 Set 後，Output 應同時看到「客戶簡報：王小明」「消費總額：3150」「訂單編號：A20260315-001」。若欄位是空白，從 Set 的 Expression 預覽回查 Step 3。</p>
+</div></figure><section data-kind="步驟" data-label="6"><h3>Prompting 技巧：讓 AI 回傳結構化 JSON</h3><p>直接問 AI 問題，通常得到的是一段自由格式的文字，n8n 沒辦法自動讀取。解法是在 Prompt 中明確要求 AI 以 JSON 格式回覆，並附上你想要的格式範例——AI 就會照著結構輸出，後續節點才能精準讀取每個欄位。</p><pre data-kind="複製">// Prompt 範本：讓 AI 讀合約並輸出結構化資料
 
 請讀取以下合約文字，並以 JSON 格式回覆，
 格式如下，不要包含其他說明文字：
 
 {
-  <span class="key">"廠商名稱"</span>: <span class="str">"字串"</span>,
-  <span class="key">"合約金額"</span>: <span class="val">數字（不含符號）</span>,
-  <span class="key">"簽約日期"</span>: <span class="str">"YYYY-MM-DD"</span>,
-  <span class="key">"合約類型"</span>: <span class="str">"採購單 | 服務合約 | 其他"</span>
+  "廠商名稱": "字串",
+  "合約金額": 數字（不含符號）,
+  "簽約日期": "YYYY-MM-DD",
+  "合約類型": "採購單 | 服務合約 | 其他"
 }
 
 合約文字如下：
-<span class="expr">{{ $json.contract_text }}</span></div>
-      <div class="screenshot">
-        <div class="screenshot-icon">🤖</div>
-        <div class="screenshot-cap">n8n 中連接 Google AI Studio 節點，Prompt 欄位填入上方範本</div>
-      </div>
-      <div class="step-tip success">
-        <span class="tip-icon">✅</span>
-        <span class="tip-text"><strong>關鍵句型：</strong>「不要包含其他說明文字」這句很重要——沒有這句，AI 可能會在 JSON 前後加上「以下是回覆：」等文字，導致 Code 的 JSON.parse() 失敗。</span>
-      </div>
-    </div>
-  </div>
+{{ $json.contract_text }}</pre><figure data-kind="示意"><div class="screenshot">
+<div class="screenshot-icon">🤖</div>
+<div class="screenshot-cap">n8n 中連接 Google AI Studio 節點，Prompt 欄位填入上方範本</div>
+</div></figure><p>✅
+<strong>關鍵句型：</strong>「不要包含其他說明文字」這句很重要——沒有這句，AI 可能會在 JSON 前後加上「以下是回覆：」等文字，導致 Code 的 JSON.parse() 失敗。
+</p></section><figure data-kind="示意"><div class="mini-checkpoint">
+<strong>Checkpoint 4 · AI 回傳可解析的文字</strong>
+<p>先把下方 Prompt 送出一次，確認回覆只包含 JSON 物件。若前後出現說明文字，先修 Prompt，再把文字放入 Set 的 <span class="ic">ai_text</span>，交給 Code 解析。</p>
+</div></figure><section data-kind="步驟" data-label="7"><h3>用 Code 節點解析 AI 回傳的字串</h3><p>AI 輸出的 JSON 在 n8n 裡通常是一段文字，必須先轉成物件才能讀取欄位。n8n 目前的通用做法是使用 Code 節點呼叫 JSON.parse()。本次先用課程提供的 <a href="../assets/m1-3-ai-output-text.txt">固定 AI 輸出文字</a>，放進 Set 的 ai_text 欄位，再由 Code 解析，學會後即可換成 AI 節點的文字欄位。</p><pre data-kind="複製">// 在 Set／Edit Fields 新增一個文字欄位
+欄位名: ai_text
+值: 複製 固定 AI 輸出文字 的整行內容
 
-  <div class="mini-checkpoint">
-    <strong>Checkpoint 4 · AI 回傳可解析的文字</strong>
-    <p>先把下方 Prompt 送出一次，確認回覆只包含 JSON 物件。若前後出現說明文字，先修 Prompt，再把文字放入 Set 的 <span class="ic">ai_text</span>，交給 Code 解析。</p>
-  </div>
-
-  <!-- Step 7 -->
-  <div class="step-block">
-    <div class="step-num-col"><div class="step-circle">7</div></div>
-    <div class="step-content">
-      <div class="step-label">用 Code 節點解析 AI 回傳的字串</div>
-      <p class="step-desc">AI 輸出的 JSON 在 n8n 裡通常是一段文字，必須先轉成物件才能讀取欄位。n8n 目前的通用做法是使用 Code 節點呼叫 <span class="ic">JSON.parse()</span>。本次先用課程提供的 <a href="../assets/m1-3-ai-output-text.txt" download>固定 AI 輸出文字</a>，放進 Set 的 <span class="ic">ai_text</span> 欄位，再由 Code 解析，學會後即可換成 AI 節點的文字欄位。</p>
-      <div class="code-block"><span class="comment">// 在 Set／Edit Fields 新增一個文字欄位</span>
-<span class="key">欄位名</span>: <span class="str">ai_text</span>
-<span class="key">值</span>: 複製 <a href="../assets/m1-3-ai-output-text.txt" download>固定 AI 輸出文字</a> 的整行內容
-
-<span class="comment">// 接著新增 Code 節點，Mode 選 Run Once for Each Item</span>
+// 接著新增 Code 節點，Mode 選 Run Once for Each Item
 const parsed = JSON.parse($json.ai_text);
 return { json: { ...$json, ...parsed } };
 
-<span class="comment">// 解析後，下一個節點就可以直接讀取：</span>
-<span class="expr">{{ $json.廠商名稱 }}</span>   <span class="comment"><span aria-hidden="true">→</span> "台積電"</span>
-<span class="expr">{{ $json.合約金額 }}</span>   <span class="comment"><span aria-hidden="true">→</span> 50000</span>
-<span class="expr">{{ $json.簽約日期 }}</span>   <span class="comment"><span aria-hidden="true">→</span> "2026-03-15"</span></div>
-      <div class="screenshot">
-        <div class="screenshot-icon">🔄</div>
-        <div class="screenshot-cap">Code 節點以 JSON.parse($json.ai_text) 將文字轉成物件，執行後下一節點可讀取個別欄位值</div>
-      </div>
-      <div class="step-tip warning">
-        <span class="tip-icon">⚠️</span>
-        <span class="tip-text"><strong>AI 輸出不穩定時：</strong>如果 Code 的 JSON.parse 報錯，通常是 AI 在 JSON 外加了說明文字。先回到 Step 6 要求只回覆 JSON；仍有包裹文字時，才在 Code 中先截取大括號範圍，並保留原始 <span class="ic">ai_text</span> 供回查。</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Verify -->
-  <div class="verify-box">
-    <div class="verify-label">完成驗證 CHECKPOINT</div>
-    <div class="verify-title">你應該能做到這些才算完成</div>
-    <p class="verify-desc">在 n8n 中建立一個測試 Workflow，依序完成三段：Webhook 接收 <a href="../assets/m1-3-test-payload.json" download>固定 payload</a>，Set 讀取並組合三個欄位，再用 Code 讀取 <span class="ic">ai_text</span> 並以 <span class="ic">JSON.parse()</span> 解析 <a href="../assets/m1-3-ai-output-text.txt" download>固定 AI 輸出文字</a>。通關時應能在 Output 看到「台積電／50000／2026-03-15」，並能說明每個欄位的來源與型別。</p>
-    <div class="code-block" style="margin-top:16px;">// Webhook 測試資料（可從上方下載完整檔案）
+// 解析後，下一個節點就可以直接讀取：
+{{ $json.廠商名稱 }} → "台積電"
+{{ $json.合約金額 }} → 50000
+{{ $json.簽約日期 }} → "2026-03-15"</pre><figure data-kind="示意"><div class="screenshot">
+<div class="screenshot-icon">🔄</div>
+<div class="screenshot-cap">Code 節點以 JSON.parse($json.ai_text) 將文字轉成物件，執行後下一節點可讀取個別欄位值</div>
+</div></figure><p>⚠️
+<strong>AI 輸出不穩定時：</strong>如果 Code 的 JSON.parse 報錯，通常是 AI 在 JSON 外加了說明文字。先回到 Step 6 要求只回覆 JSON；仍有包裹文字時，才在 Code 中先截取大括號範圍，並保留原始 ai_text 供回查。
+</p></section><p data-kind="看到">完成驗證 CHECKPOINT</p><p data-kind="看到">你應該能做到這些才算完成</p><p data-kind="看到">在 n8n 中建立一個測試 Workflow，依序完成三段：Webhook 接收 <a href="../assets/m1-3-test-payload.json">固定 payload</a>，Set 讀取並組合三個欄位，再用 Code 讀取 ai_text 並以 JSON.parse() 解析 <a href="../assets/m1-3-ai-output-text.txt">固定 AI 輸出文字</a>。通關時應能在 Output 看到「台積電／50000／2026-03-15」，並能說明每個欄位的來源與型別。</p><pre data-kind="複製">// Webhook 測試資料（可從上方下載完整檔案）
 {
-  <span class="key">"客戶姓名"</span>: <span class="str">"王小明"</span>,
-  <span class="key">"訂單編號"</span>: <span class="str">"A20260315-001"</span>,
-  <span class="key">"總金額"</span>: <span class="val">3150</span>,
-  <span class="key">"contract_text"</span>: <span class="str">"廠商名稱：台積電；合約金額：50000；簽約日期：2026-03-15；合約類型：服務合約"</span>
-}</div>
-    <p class="verify-desc"><strong>建立與驗收順序：</strong>若畫布是空白，先新增 Webhook（POST，Path 可填 <code class="ic">json-training</code>），再用連線把 Set 接在 Webhook 後、把 Code 接在 Set 後。點「Listen for Test Event」→ 用固定 payload 送出一次 → 確認 Set Output 有三個欄位 → 在 Set 新增 <span class="ic">ai_text</span> 並貼上固定 AI 輸出文字 → 執行 Code → 確認解析後有四個欄位。</p>
-    <p class="verify-desc"><strong>Mac 送出測試資料：</strong>將 <a href="../assets/m1-3-test-payload.json" download>固定 payload</a> 下載到同一資料夾，在終端機先切到該資料夾，再執行 <code class="ic">curl -X POST -H "Content-Type: application/json" --data-binary @m1-3-test-payload.json http://localhost:5678/webhook-test/json-training</code>。</p>
-    <p class="verify-desc"><strong>Windows PowerShell 送出測試資料：</strong>將檔案下載到同一資料夾，在檔案總管的資料夾空白處按右鍵選「在終端機中開啟」，執行 <code class="ic">Invoke-RestMethod -Method Post -ContentType "application/json" -InFile .\m1-3-test-payload.json -Uri http://localhost:5678/webhook-test/json-training</code>。</p>
-    <p class="verify-desc"><strong>沒看到預期結果時：</strong>Webhook 沒資料就回到 Test URL 重新送出；Set 空白就回到 Expression 預覽；Code 報錯就檢查 <span class="ic">ai_text</span> 是否為完整單行 JSON，再回到 Step 6 修 Prompt。保留原始輸入，不要用空白值繼續往下接。</p>
-  </div>
+  "客戶姓名": "王小明",
+  "訂單編號": "A20260315-001",
+  "總金額": 3150,
+  "contract_text": "廠商名稱：台積電；合約金額：50000；簽約日期：2026-03-15；合約類型：服務合約"
+}</pre><p data-kind="看到"><strong>建立與驗收順序：</strong>若畫布是空白，先新增 Webhook（POST，Path 可填 <code>json-training</code>），再用連線把 Set 接在 Webhook 後、把 Code 接在 Set 後。點「Listen for Test Event」→ 用固定 payload 送出一次 → 確認 Set Output 有三個欄位 → 在 Set 新增 ai_text 並貼上固定 AI 輸出文字 → 執行 Code → 確認解析後有四個欄位。</p><p data-kind="看到"><strong>Mac 送出測試資料：</strong>將 <a href="../assets/m1-3-test-payload.json">固定 payload</a> 下載到同一資料夾，在終端機先切到該資料夾，再執行 <code>curl -X POST -H "Content-Type: application/json" --data-binary @m1-3-test-payload.json http://localhost:5678/webhook-test/json-training</code>。</p><p data-kind="看到"><strong>Windows PowerShell 送出測試資料：</strong>將檔案下載到同一資料夾，在檔案總管的資料夾空白處按右鍵選「在終端機中開啟」，執行 <code>Invoke-RestMethod -Method Post -ContentType "application/json" -InFile .\m1-3-test-payload.json -Uri http://localhost:5678/webhook-test/json-training</code>。</p><p data-kind="看到"><strong>沒看到預期結果時：</strong>Webhook 沒資料就回到 Test URL 重新送出；Set 空白就回到 Expression 預覽；Code 報錯就檢查 ai_text 是否為完整單行 JSON，再回到 Step 6 修 Prompt。保留原始輸入，不要用空白值繼續往下接。</p><figure data-kind="示意"><div class="trouble-head">
+<span class="trouble-title">常見問題</span>
+<div class="trouble-line"></div>
+</div></figure><figure data-kind="示意"><div class="trouble-item">
+<div class="trouble-problem">Expression 顯示 undefined 或空白</div>
+<div class="trouble-solution">通常是欄位名稱拼錯（包含大小寫），或路徑層級有誤。在 n8n Expression 編輯器的左側面板會列出前一節點的實際資料結構，可以直接點擊欄位名稱自動帶入，避免手打錯誤。</div>
+</div></figure><figure data-kind="示意"><div class="trouble-item">
+<div class="trouble-problem">Code 節點報錯：Invalid JSON</div>
+<div class="trouble-solution">AI 在 JSON 前後加了說明文字（如「以下是結果：」）。先確認 Set 的 <span class="ic">ai_text</span> 仍保留完整原文，再在 Prompt 中加上「只回覆 JSON，不要任何說明文字」。若問題持續，才在 Code 中先截取大括號範圍後再呼叫 <span class="ic">JSON.parse()</span>，並把原始文字留下供回查。</div>
+</div></figure><figure data-kind="示意"><div class="trouble-item">
+<div class="trouble-problem">AI 回傳的數字欄位變成字串</div>
+<div class="trouble-solution">在 Prompt 中明確標示哪些欄位是數字（number），例如 <span class="ic">"合約金額": 數字（不含貨幣符號）</span>。若 AI 仍回傳字串，在 Set 節點中用 <span class="ic">{{ parseInt($json.合約金額) }}</span> 強制轉換成數字型別。</div>
+</div></figure><p>💼 實戰案例
 
-  <!-- Troubleshoot -->
-  <div class="trouble-section">
-    <div class="trouble-head">
-      <span class="trouble-title">常見問題</span>
-      <div class="trouble-line"></div>
-    </div>
-    <div class="trouble-item">
-      <div class="trouble-problem">Expression 顯示 undefined 或空白</div>
-      <div class="trouble-solution">通常是欄位名稱拼錯（包含大小寫），或路徑層級有誤。在 n8n Expression 編輯器的左側面板會列出前一節點的實際資料結構，可以直接點擊欄位名稱自動帶入，避免手打錯誤。</div>
-    </div>
-    <div class="trouble-item">
-      <div class="trouble-problem">Code 節點報錯：Invalid JSON</div>
-      <div class="trouble-solution">AI 在 JSON 前後加了說明文字（如「以下是結果：」）。先確認 Set 的 <span class="ic">ai_text</span> 仍保留完整原文，再在 Prompt 中加上「只回覆 JSON，不要任何說明文字」。若問題持續，才在 Code 中先截取大括號範圍後再呼叫 <span class="ic">JSON.parse()</span>，並把原始文字留下供回查。</div>
-    </div>
-    <div class="trouble-item">
-      <div class="trouble-problem">AI 回傳的數字欄位變成字串</div>
-      <div class="trouble-solution">在 Prompt 中明確標示哪些欄位是數字（number），例如 <span class="ic">"合約金額": 數字（不含貨幣符號）</span>。若 AI 仍回傳字串，在 Set 節點中用 <span class="ic">{{ parseInt($json.合約金額) }}</span> 強制轉換成數字型別。</div>
-    </div>
-  </div>
+<strong>情境｜</strong>某電商倉管從 Shopee 訂單 webhook 讀出 items 陣列，送到 Google Sheet 每列一品項。
+<strong>做法｜</strong>先在 n8n 畫布右下 Execute Node 跑一次，把真實 JSON 複製出來用 jsonviewer.stack.hu 展開確認結構，再寫 {{ $json.order.items[0].sku }}。
+<strong>踩雷｜</strong>陣列長度 0 時訪問 items[0] 會噴 undefined 造成後面整條壞掉——一律用 optional chaining items?.[0]?.sku ?? '' 兜底。
 
-  <div style="max-width:var(--content-w);margin:48px auto 0;padding:28px 32px;background:rgba(90,122,90,.05);border:1px solid rgba(90,122,90,.3);border-left:4px solid var(--c-a3);border-radius:var(--radius);">
-    <div style="font-size:.73rem;color:var(--c-a3);letter-spacing:2px;font-weight:600;margin-bottom:14px;">💼 實戰案例</div>
-    <div style="font-size:.9rem;color:var(--c-text);line-height:1.95;">
-      <div style="margin-bottom:10px;"><strong>情境｜</strong>某電商倉管從 Shopee 訂單 webhook 讀出 items 陣列，送到 Google Sheet 每列一品項。</div>
-      <div style="margin-bottom:10px;"><strong>做法｜</strong>先在 n8n 畫布右下 Execute Node 跑一次，把真實 JSON 複製出來用 <span style="font-family:monospace;background:#edeae3;padding:1px 6px;border-radius:3px;">jsonviewer.stack.hu</span> 展開確認結構，再寫 <span style="font-family:monospace;background:#edeae3;padding:1px 6px;border-radius:3px;">{{ $json.order.items[0].sku }}</span>。</div>
-      <div><strong>踩雷｜</strong>陣列長度 0 時訪問 <span style="font-family:monospace;background:#edeae3;padding:1px 6px;border-radius:3px;">items[0]</span> 會噴 undefined 造成後面整條壞掉——一律用 optional chaining <span style="font-family:monospace;background:#edeae3;padding:1px 6px;border-radius:3px;">items?.[0]?.sku ?? ''</span> 兜底。</div>
-    </div>
-  </div>
 
-</div>
 
-<div class="step-nav">
-  <a href="m1-2-tunnel.html" class="nav-btn"><span aria-hidden="true">←</span> 上一節：Cloudflare Tunnel</a>
-  <a href="module2.html" class="nav-btn primary">前往 Module 2 <span aria-hidden="true">→</span></a>
-</div>
 
-<footer class="footer" data-platform-version="Docker Desktop / n8n 2.37.7" data-built-at="2026-09-03">
-  <span class="footer-logo">弄一下工作室</span>
-  <div class="footer-div"></div>
-  <span class="footer-note">淡江大學 · 生成式AI工作坊</span>
-</footer>
 
+
+
+</p></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m1-3-expression.html">← 上一節：n8n Expression 語法速查</a><a class="primary" href="../lessons/m1-3-prompt.html">下一節：讓 AI 穩定輸出 JSON 的 Prompt 範本集 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div></div>
 <script>
 const fill = document.getElementById('prog');
 window.addEventListener('scroll', () => {
@@ -412,7 +741,6 @@ window.addEventListener('scroll', () => {
   fill.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
 });
 </script>
-
 <script>
 // 閱讀進度持久化（localStorage）— 2026-04-16 UI refresh
 (function(){
@@ -426,5 +754,8 @@ window.addEventListener('scroll', () => {
   },{passive:true});
 })();
 </script>
+<script src="../assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "n8n", "storeKey": "n8n_progress_v1", "prefKey": "n8n_prefs_v1", "page": {"type": "lesson", "key": "lessons/m1-3-json.html", "rel": "../", "ch": 1, "les": 13, "label": "第一章 1-13：JSON 基礎與 Prompting 技巧"}},{map:window.__COURSE_MAP});</script>
+<script src="../assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>

@@ -1,126 +1,582 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1.1.2 啟動 n8n 並完成首次設定｜AI 資料工廠</title>
 <meta name="description" content="能用試跑包雙擊腳本啟動 n8n，在 localhost:5678 建立 Owner Account，並跑通一個 Webhook hello-world">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="1.1.2 啟動 n8n 並完成首次設定｜AI 資料工廠">
-<meta property="og:description" content="能用試跑包雙擊腳本啟動 n8n，在 localhost:5678 建立 Owner Account，並跑通一個 Webhook hello-world">
-<meta property="og:url" content="https://skypai0326.github.io/course-n8n/lessons/m1-1-launch.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1.1.2 啟動 n8n 並完成首次設定｜AI 資料工廠">
-<meta name="twitter:description" content="能用試跑包雙擊腳本啟動 n8n，在 localhost:5678 建立 Owner Account，並跑通一個 Webhook hello-world">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-n8n/lessons/m1-1-launch.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#b5703a;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--c-a5:#7a9ea3;--c-main:#5a7a5a;--radius:4px;--radius-sm:3px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius) 0;font-size:.85rem;text-decoration:none}
-.skip-link:focus{left:0}
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.72rem;color:#5a7a5a;border:1px solid rgba(90,122,90,.3);background:transparent;padding:3px 12px;border-radius:99px;font-weight:500;letter-spacing:.06em}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);opacity:.75;width:0%;transition:width .1s}
-.page-hero{max-width:var(--content-w);margin:0 auto;padding:64px 48px 48px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--c-muted);text-decoration:none;margin-bottom:28px}
-.back-link:hover{color:var(--c-text)}
-.hero-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em;max-width:22ch}
-.lesson-tagline{font-size:.95rem;color:var(--c-muted);line-height:1.9;margin-bottom:36px}
-.outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:2px solid #5a7a5a;margin-top:28px}
-.outcomes-label{font-size:.7rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-.outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
-.lesson-section{max-width:var(--content-w);margin:0 auto;padding:32px 48px}
-.section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
-.section-heading em{font-style:normal;color:var(--c-text)}
-.section-rule{border:0;border-top:1px solid var(--c-border-soft);margin:40px auto;max-width:var(--content-w)}
-.body-text{font-size:.92rem;color:var(--c-text);line-height:1.9;margin-bottom:16px}
-.intro-band{padding:4px 0 4px 24px;margin:0 0 32px;border-left:1px solid var(--c-text)}
-.intro-label{font-size:.7rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:10px}
-.intro-text{font-size:.92rem;color:var(--c-muted);line-height:1.9}
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0;background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout.info,.callout.tip,.callout.key{background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout-icon{flex-shrink:0;font-size:1.1rem}
-.callout-body{font-size:.9rem;line-height:1.85}
-.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
-.concept-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
-.concept-num{font-family:'Shippori Mincho',serif;font-size:.72rem;color:var(--c-faint);letter-spacing:.1em;margin-bottom:6px}
-.concept-title{font-size:.9rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
-.concept-desc{font-size:.85rem;color:var(--c-muted);line-height:1.75}
-.steps-wrap{margin:20px 0}
-.step-block{display:flex;gap:24px;margin-bottom:36px;position:relative}
-.step-block:not(:last-child)::after{content:'';position:absolute;left:19px;top:44px;width:2px;height:calc(100% - 12px);background:var(--c-border-soft)}
-.step-circle{width:40px;height:40px;border-radius:50%;background:rgba(90,122,90,.08);border:2px solid #5a7a5a;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:#5a7a5a;flex-shrink:0}
-.step-content{flex:1;padding-top:6px}
-.step-heading{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:8px;line-height:1.3}
-.step-body{font-size:.9rem;color:var(--c-text);line-height:1.9;margin-bottom:12px}
-.expect-box{background:var(--c-surface);border-left:2px solid var(--c-border);border-radius:var(--radius);padding:12px 16px;margin:12px 0}
-.expect-label{font-size:.72rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:6px}
-.expect-text{font-size:.85rem;color:var(--c-muted);line-height:1.75}
-.code-block{background:#2c2b28;color:#e8e4dc;font-family:'Courier New',monospace;font-size:.85rem;padding:18px 20px;border-radius:var(--radius);margin:14px 0;overflow-x:auto;line-height:1.65}
-.inline-code{font-family:'Courier New',monospace;font-size:.82em;background:rgba(90,122,90,.1);padding:1px 6px;border-radius:var(--radius-sm)}
-.cm{color:#6b9b8a}
-.ky{color:#9bb4d4}
-.st{color:#b8d4a0}
-.vr{color:#d4c08a}
-.mac-warning{background:rgba(181,112,58,.06);border:1px solid rgba(181,112,58,.3);border-left:3px solid var(--c-a1);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
-.mac-warning-label{font-size:.72rem;color:var(--c-a1);letter-spacing:.1em;font-weight:500;margin-bottom:8px}
-.mac-warning-body{font-size:.85rem;color:var(--c-text);line-height:1.8}
-.mac-warning-body ol{margin:8px 0 0 20px;line-height:2}
-.scenario-grid{display:grid;grid-template-columns:160px 1fr;gap:1px;background:var(--c-border-soft);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:16px 0}
-.scenario-row{display:contents}
-.scenario-task{background:var(--c-surface);padding:14px 16px;font-size:.82rem;font-weight:500;color:var(--c-text)}
-.scenario-pick{background:var(--c-card);padding:14px 16px;font-size:.85rem;color:var(--c-muted);line-height:1.75}
-.verify-box{background:rgba(90,122,90,.05);border:1px solid rgba(90,122,90,.25);border-left:3px solid #5a7a5a;border-radius:var(--radius);padding:22px 26px;margin:16px 0}
-.verify-label{font-size:.7rem;color:#5a7a5a;letter-spacing:.15em;font-weight:500;margin-bottom:10px}
-.verify-text{font-size:.9rem;color:var(--c-text);line-height:1.85}
-.verify-text ul{margin:10px 0 0 20px;line-height:2}
-.troubleshoot{margin:16px 0}
-.ts-label{font-size:.72rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:14px}
-.ts-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:16px 20px;margin-bottom:10px}
-.ts-q{font-size:.88rem;font-weight:700;color:var(--c-text);margin-bottom:6px}
-.ts-a{font-size:.85rem;color:var(--c-muted);line-height:1.75}
-.quiz-item{margin-bottom:24px}
-.quiz-q{font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:14px;line-height:1.7}
-.quiz-opts{display:flex;flex-direction:column;gap:8px}
-.quiz-opt{font-size:.9rem;color:var(--c-muted);padding:10px 16px;border:1px solid var(--c-border);border-radius:var(--radius);line-height:1.65}
-.quiz-opt.correct{border-color:rgba(90,122,90,.4);background:rgba(90,122,90,.06);color:var(--c-text)}
-.quiz-ans{margin-top:10px}
-.quiz-ans summary{font-size:.82rem;color:#5a7a5a;cursor:pointer;padding:6px 0}
-.quiz-ans-body{font-size:.88rem;color:var(--c-muted);padding:10px 0 0;line-height:1.8}
-.dl-box{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:20px 0}
-.dl-label{font-size:.72rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:12px}
-.dl-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:12px}
-.dl-desc{font-size:.85rem;color:var(--c-muted);line-height:1.75;margin-bottom:16px}
-.dl-links{display:flex;flex-wrap:wrap;gap:8px}
-.dl-link{font-size:.82rem;color:#5a7a5a;border:1px solid rgba(90,122,90,.3);padding:6px 14px;border-radius:var(--radius);text-decoration:none}
-.dl-link:hover{background:rgba(90,122,90,.07);border-color:#5a7a5a}
-.nav-footer{max-width:var(--content-w);margin:0 auto;padding:32px 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-main);text-decoration:none;padding:10px 20px;border:1px solid rgba(90,122,90,.3);border-radius:var(--radius);transition:background .2s,border-color .2s}
-.nav-btn:hover{background:rgba(90,122,90,.07);border-color:var(--c-main)}
-.nav-btn.primary{background:var(--c-main);color:#fff;border-color:var(--c-main)}
-.nav-btn.primary:hover{filter:brightness(.92)}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-.footer-meta{font-size:.7rem;color:var(--c-faint);margin-left:auto;letter-spacing:.05em}
-@media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
-@media(max-width:600px){.topbar,.page-hero,.lesson-section,.nav-footer,.footer{padding-left:24px;padding-right:24px}.lesson-title{max-width:100%}.concept-grid{grid-template-columns:1fr}.scenario-grid{grid-template-columns:1fr}.dl-links{flex-direction:column}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
+
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
+
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
+
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#b5703a;--c-a2:#c9963a;--c-a3:#5a7a5a;--c-a4:#6b7fa3;--c-a5:#7a9ea3;--c-main:#5a7a5a;--radius:4px;--radius-sm:3px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:2px solid #5a7a5a;margin-top:28px}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-size:.7rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:var(--c-text)}
+figure[data-kind="示意"] .code-block,figure[data-kind="互動"] .code-block{background:#2c2b28;color:#e8e4dc;font-family:'Courier New',monospace;font-size:.85rem;padding:18px 20px;border-radius:var(--radius);margin:14px 0;overflow-x:auto;line-height:1.65}
+figure[data-kind="示意"] .inline-code,figure[data-kind="互動"] .inline-code{font-family:'Courier New',monospace;font-size:.82em;background:rgba(90,122,90,.1);padding:1px 6px;border-radius:var(--radius-sm)}
+figure[data-kind="示意"] ol,figure[data-kind="互動"] ol{margin:8px 0 0 20px;line-height:2}
+figure[data-kind="示意"] ul,figure[data-kind="互動"] ul{margin:10px 0 0 20px;line-height:2}
+figure[data-kind="示意"] .quiz-item,figure[data-kind="互動"] .quiz-item{margin-bottom:24px}
+figure[data-kind="示意"] .quiz-q,figure[data-kind="互動"] .quiz-q{font-size:.92rem;font-weight:700;color:var(--c-text);margin-bottom:14px;line-height:1.7}
+figure[data-kind="示意"] .quiz-opts,figure[data-kind="互動"] .quiz-opts{display:flex;flex-direction:column;gap:8px}
+figure[data-kind="示意"] .quiz-opt,figure[data-kind="互動"] .quiz-opt{font-size:.9rem;color:var(--c-muted);padding:10px 16px;border:1px solid var(--c-border);border-radius:var(--radius);line-height:1.65}
+figure[data-kind="示意"] .quiz-opt.correct,figure[data-kind="互動"] .quiz-opt.correct{border-color:rgba(90,122,90,.4);background:rgba(90,122,90,.06);color:var(--c-text)}
+figure[data-kind="示意"] .quiz-ans,figure[data-kind="互動"] .quiz-ans{margin-top:10px}
+figure[data-kind="示意"] .quiz-ans summary,figure[data-kind="互動"] .quiz-ans summary{font-size:.82rem;color:#5a7a5a;cursor:pointer;padding:6px 0}
+figure[data-kind="示意"] .quiz-ans-body,figure[data-kind="互動"] .quiz-ans-body{font-size:.88rem;color:var(--c-muted);padding:10px 0 0;line-height:1.8}
+figure[data-kind="示意"] .dl-box,figure[data-kind="互動"] .dl-box{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:20px 0}
+figure[data-kind="示意"] .dl-label,figure[data-kind="互動"] .dl-label{font-size:.72rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:12px}
+figure[data-kind="示意"] .dl-title,figure[data-kind="互動"] .dl-title{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin-bottom:12px}
+figure[data-kind="示意"] .dl-desc,figure[data-kind="互動"] .dl-desc{font-size:.85rem;color:var(--c-muted);line-height:1.75;margin-bottom:16px}
+figure[data-kind="示意"] .dl-links,figure[data-kind="互動"] .dl-links{display:flex;flex-wrap:wrap;gap:8px}
+figure[data-kind="示意"] .dl-link,figure[data-kind="互動"] .dl-link{font-size:.82rem;color:#5a7a5a;border:1px solid rgba(90,122,90,.3);padding:6px 14px;border-radius:var(--radius);text-decoration:none}
+figure[data-kind="示意"] .dl-link:hover,figure[data-kind="互動"] .dl-link:hover{background:rgba(90,122,90,.07);border-color:#5a7a5a}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+@media(max-width:600px){figure[data-kind="示意"] .dl-links,figure[data-kind="互動"] .dl-links{flex-direction:column}}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('n8n_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -145,219 +601,67 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </div>
 <script>
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
 <a href="#main" class="skip-link">跳至主要內容</a>
-
-<header class="topbar">
-  <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <span class="topbar-sub">AI 資料工廠</span>
-  <div class="spacer"></div>
-  <span class="topbar-tag">1.1.2 操作示範</span>
-</header>
-<div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
-
-<main id="main">
-
-<div class="page-hero">
-  <a href="module1.html" class="back-link"><span aria-hidden="true">←</span> 返回 1.1 環境建置 Hub</a>
-  <div class="hero-eyebrow">(1.1.2)</div>
-  <h1 class="lesson-title">啟動 n8n 並完成首次設定</h1>
-  <p class="lesson-tagline">阿凱裝完 Docker Desktop，鯨魚圖示亮了，但 n8n 在哪？這單元 15 分鐘，目標是讓 n8n 從「沒啟動」變成「localhost:5678 主介面開起來 + Webhook 節點亮綠燈」，全程不需要打任何 docker 指令。</p>
-  <div class="outcomes">
-    <div class="outcomes-label">學習成果</div>
-    <div class="outcome-item">能雙擊試跑包腳本啟動 n8n，並在瀏覽器開啟 localhost:5678</div>
-    <div class="outcome-item">能完成 Owner Account 首次設定，進入 n8n 主介面</div>
-    <div class="outcome-item">能新增 Webhook 節點、跑通 hello-world 測試請求，確認節點亮綠燈</div>
-  </div>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第一章 · 1-5</span></header>
+<main data-正文="" id="main"><p data-kind="眉標">(1.1.2)</p><h1>啟動 n8n 並完成首次設定</h1><p data-kind="導言">阿凱裝完 Docker Desktop，鯨魚圖示亮了，但 n8n 在哪？這單元 15 分鐘，目標是讓 n8n 從「沒啟動」變成「localhost:5678 主介面開起來 + Webhook 節點亮綠燈」，全程不需要打任何 docker 指令。</p><figure data-kind="示意"><div class="outcomes">
+<div class="outcomes-label">學習成果</div>
+<div class="outcome-item">能雙擊試跑包腳本啟動 n8n，並在瀏覽器開啟 localhost:5678</div>
+<div class="outcome-item">能完成 Owner Account 首次設定，進入 n8n 主介面</div>
+<div class="outcome-item">能新增 Webhook 節點、跑通 hello-world 測試請求，確認節點亮綠燈</div>
+</div></figure><figure data-kind="示意"><div class="dl-box">
+<div class="dl-label">試跑包 · 一鍵下載</div>
+<div class="dl-title">n8n-starter-kit.zip</div>
+<div class="dl-desc">課程預先準備的「整套可跑設定 + 一鍵腳本」，包含 Docker Compose、.env 範本、Mac／Windows 的 start、stop、update、tunnel-quick 腳本，以及 shared/ 子資料夾。本單元所有操作都建立在這份試跑包上。</div>
+<div style="margin:16px 0 14px;">
+<a class="dl-link" download="" href="../assets/n8n-starter-kit.zip?v=1.1.0" style="display:inline-flex;align-items:center;gap:8px;font-size:.95rem;font-weight:500;background:#5a7a5a;color:#fff;border-color:#5a7a5a;padding:11px 22px;">
+<span aria-hidden="true">⬇</span>
+<span>下載 n8n-starter-kit.zip</span>
+</a>
 </div>
-
-<!-- 試跑包下載 -->
-<section class="lesson-section">
-  <div class="dl-box">
-    <div class="dl-label">試跑包 · 一鍵下載</div>
-    <div class="dl-title">n8n-starter-kit.zip</div>
-    <div class="dl-desc">課程預先準備的「整套可跑設定 + 一鍵腳本」，包含 Docker Compose、.env 範本、Mac／Windows 的 start、stop、update、tunnel-quick 腳本，以及 shared/ 子資料夾。本單元所有操作都建立在這份試跑包上。</div>
-    <div style="margin:16px 0 14px;">
-      <a href="../assets/n8n-starter-kit.zip?v=1.1.0" class="dl-link" download style="display:inline-flex;align-items:center;gap:8px;font-size:.95rem;font-weight:500;background:#5a7a5a;color:#fff;border-color:#5a7a5a;padding:11px 22px;">
-        <span aria-hidden="true">⬇</span>
-        <span>下載 n8n-starter-kit.zip</span>
-      </a>
-    </div>
-    <details style="margin-top:14px;font-size:.83rem;line-height:1.75;color:var(--c-muted);">
-      <summary style="color:#5a7a5a;cursor:pointer;font-size:.85rem;padding:4px 0;">⚠️ 解壓後若 .command 雙擊報錯（macOS），點開看修法</summary>
-      <div style="padding:12px 14px;margin-top:8px;background:rgba(245,243,238,.6);border-left:3px solid var(--c-a3);border-radius:0 4px 4px 0;">
-        <p style="margin-bottom:8px;"><strong style="color:var(--c-text);">原因</strong>：macOS 從瀏覽器下載 .zip 解壓後，Gatekeeper 會把 .command 標記為 quarantine，加上某些解壓工具會剝奪執行權限，導致雙擊報錯「無法打開」或「找不到應用」。</p>
-        <p style="margin-bottom:8px;"><strong style="color:var(--c-text);">解法 1（推薦，圖形介面）</strong>：開「系統設定 → 隱私權與安全性」→ 捲到底「安全性」區塊 → 看到被擋的 <span class="inline-code">start.command</span> → 按「<strong>強制打開</strong>」→ 輸入密碼確認。</p>
-        <p style="margin-bottom:8px;"><strong style="color:var(--c-text);">解法 2（命令列備援）</strong>：右鍵點 <span class="inline-code">n8n-starter-kit</span> 資料夾 → 「服務 → 在資料夾位置開新終端機」（要先在 系統設定 → 鍵盤 → 鍵盤快速鍵 → 服務 → 啟用），執行以下兩行：</p>
-        <div class="code-block" style="margin:8px 0;">chmod +x start.command stop.command update.command tunnel-quick.command
-xattr -d com.apple.quarantine start.command stop.command update.command tunnel-quick.command 2>/dev/null || true</div>
-        <p><strong style="color:var(--c-text);">Windows 不需要這步</strong>：.bat 檔雙擊即可，但若被 SmartScreen 擋，按「更多資訊 → 仍要執行」即可。</p>
-      </div>
-    </details>
-    <details style="margin-top:8px;font-size:.83rem;color:var(--c-muted);">
-      <summary style="color:var(--c-muted);cursor:pointer;font-size:.82rem;padding:4px 0;">📂 個別檔案連結（zip 損壞時備援）</summary>
-      <div class="dl-links" style="margin-top:10px;">
-        <a href="../assets/n8n-starter-kit/README.md" class="dl-link">README.md</a>
-        <a href="../assets/n8n-starter-kit/n8n-compose.yml" class="dl-link">n8n-compose.yml</a>
-        <a href="../assets/n8n-starter-kit/.env.example" class="dl-link">.env.example</a>
-        <a href="../assets/n8n-starter-kit/start.command" class="dl-link">start.command（Mac）</a>
-        <a href="../assets/n8n-starter-kit/start.bat" class="dl-link">start.bat（Win）</a>
-        <a href="../assets/n8n-starter-kit/stop.command" class="dl-link">stop.command</a>
-        <a href="../assets/n8n-starter-kit/stop.bat" class="dl-link">stop.bat</a>
-        <a href="../assets/n8n-starter-kit/update.command" class="dl-link">update.command</a>
-        <a href="../assets/n8n-starter-kit/update.bat" class="dl-link">update.bat</a>
-      </div>
-      <div style="margin-top:8px;font-size:.78rem;color:var(--c-faint);">逐個下載後請手動建立 <span class="inline-code">n8n-starter-kit/</span> 資料夾、放入 9 個檔案、再建一個空的 <span class="inline-code">shared/</span> 子資料夾（M3 讀寫檔案基線會用到）。</div>
-    </details>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- Section 01：破題 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(01)</div>
-  <h2 class="section-heading">為什麼要用<em>試跑包</em></h2>
-  <div class="intro-band">
-    <div class="intro-label">情境</div>
-    <div class="intro-text">阿凱裝完 Docker Desktop，看到鯨魚圖示在右上角發著綠光，但畫面打開只看到一個空空的 Containers 列表。「然後呢？n8n 在哪？」他問雯姊。雯姊把試跑包資料夾傳給他：「下載解壓，雙擊 <span class="inline-code">start.command</span>，剩下交給它。」</div>
-  </div>
-  <p class="body-text">Docker 本身只是容器引擎，不會自動跑 n8n。你需要告訴它「要跑哪個 image、用什麼設定、資料存哪裡」——這份描述就是 Docker Compose 的 yaml 檔。試跑包把這些全打包好，讓你不用手打指令也能啟動完整的 n8n 環境。</p>
-  <p class="body-text">雙擊腳本背後的每一步，本單元都會說明；遇到問題時，你可以依線索自行排查並修復。</p>
-</section>
-
-<hr class="section-rule">
-
-<!-- Section 02：關鍵概念 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(02)</div>
-  <h2 class="section-heading">啟動前需要知道的<em>五個概念</em></h2>
-  <div class="concept-grid">
-    <div class="concept-card">
-      <div class="concept-num">(A)</div>
-      <div class="concept-title">Docker Compose</div>
-      <div class="concept-desc">用一份 yaml 檔描述「要跑哪幾個容器、它們怎麼連、用什麼設定」的工具。本課程的 <span class="inline-code">n8n-compose.yml</span> 就是這份描述。</div>
-    </div>
-    <div class="concept-card">
-      <div class="concept-num">(B)</div>
-      <div class="concept-title">試跑包（Starter Kit）</div>
-      <div class="concept-desc">課程預先準備的「整套可跑設定 + 一鍵腳本」，把 yaml、環境變數範本、雙擊腳本都包好，降低第一次啟動的門檻。</div>
-    </div>
-    <div class="concept-card">
-      <div class="concept-num">(C)</div>
-      <div class="concept-title">.env 檔</div>
-      <div class="concept-desc">環境變數設定檔，存密碼、時區、URL 等敏感或會變動的值。Compose 啟動時自動讀取，讓設定與程式碼分離。</div>
-    </div>
-    <div class="concept-card">
-      <div class="concept-num">(D)</div>
-      <div class="concept-title">Volume（資料卷）</div>
-      <div class="concept-desc">Docker 用來持久化資料的機制。你的 n8n flows 與 credentials 存在 volume 裡，停容器再啟不會消失。</div>
-    </div>
-    <div class="concept-card">
-      <div class="concept-num">(E)</div>
-      <div class="concept-title">Owner Account</div>
-      <div class="concept-desc">n8n 第一次開啟會引導建立的管理者帳號，只存在你本機，不需要真的去收驗證信。</div>
-    </div>
-    <div class="concept-card">
-      <div class="concept-num">(F)</div>
-      <div class="concept-title">Webhook hello-world</div>
-      <div class="concept-desc">最小驗證流程：一個 Webhook 節點等候請求，用瀏覽器打 Test URL 觸發，確認節點能接收外部 HTTP 請求。</div>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- Section 03：操作步驟 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(03)</div>
-  <h2 class="section-heading">六步驟完成<em>啟動與驗證</em></h2>
-  <div class="steps-wrap">
-
-    <!-- 步驟 1 -->
-    <div class="step-block">
-      <div class="step-circle">1</div>
-      <div class="step-content">
-        <div class="step-heading">下載試跑包，解壓到方便管理的位置</div>
-        <p class="step-body">從上方下載連結取得試跑包，解壓後放到你容易找到的位置。主機路徑只用來在 Finder／檔案總管找到檔案：</p>
-        <div class="code-block"><span class="cm"># macOS（Finder）</span>
+<details style="margin-top:14px;font-size:.83rem;line-height:1.75;color:var(--c-muted);">
+<summary style="color:#5a7a5a;cursor:pointer;font-size:.85rem;padding:4px 0;">⚠️ 解壓後若 .command 雙擊報錯（macOS），點開看修法</summary>
+<div style="padding:12px 14px;margin-top:8px;background:rgba(245,243,238,.6);border-left:3px solid var(--c-a3);border-radius:0 4px 4px 0;">
+<p style="margin-bottom:8px;"><strong style="color:var(--c-text);">原因</strong>：macOS 從瀏覽器下載 .zip 解壓後，Gatekeeper 會把 .command 標記為 quarantine，加上某些解壓工具會剝奪執行權限，導致雙擊報錯「無法打開」或「找不到應用」。</p>
+<p style="margin-bottom:8px;"><strong style="color:var(--c-text);">解法 1（推薦，圖形介面）</strong>：開「系統設定 → 隱私權與安全性」→ 捲到底「安全性」區塊 → 看到被擋的 <span class="inline-code">start.command</span> → 按「<strong>強制打開</strong>」→ 輸入密碼確認。</p>
+<p style="margin-bottom:8px;"><strong style="color:var(--c-text);">解法 2（命令列備援）</strong>：右鍵點 <span class="inline-code">n8n-starter-kit</span> 資料夾 → 「服務 → 在資料夾位置開新終端機」（要先在 系統設定 → 鍵盤 → 鍵盤快速鍵 → 服務 → 啟用），執行以下兩行：</p>
+<div class="code-block" style="margin:8px 0;">chmod +x start.command stop.command update.command tunnel-quick.command
+xattr -d com.apple.quarantine start.command stop.command update.command tunnel-quick.command 2&gt;/dev/null || true</div>
+<p><strong style="color:var(--c-text);">Windows 不需要這步</strong>：.bat 檔雙擊即可，但若被 SmartScreen 擋，按「更多資訊 → 仍要執行」即可。</p>
+</div>
+</details>
+<details style="margin-top:8px;font-size:.83rem;color:var(--c-muted);">
+<summary style="color:var(--c-muted);cursor:pointer;font-size:.82rem;padding:4px 0;">📂 個別檔案連結（zip 損壞時備援）</summary>
+<div class="dl-links" style="margin-top:10px;">
+<a class="dl-link" href="../assets/n8n-starter-kit/README.md">README.md</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/n8n-compose.yml">n8n-compose.yml</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/.env.example">.env.example</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/start.command">start.command（Mac）</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/start.bat">start.bat（Win）</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/stop.command">stop.command</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/stop.bat">stop.bat</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/update.command">update.command</a>
+<a class="dl-link" href="../assets/n8n-starter-kit/update.bat">update.bat</a>
+</div>
+<div style="margin-top:8px;font-size:.78rem;color:var(--c-faint);">逐個下載後請手動建立 <span class="inline-code">n8n-starter-kit/</span> 資料夾、放入 9 個檔案、再建一個空的 <span class="inline-code">shared/</span> 子資料夾（M3 讀寫檔案基線會用到）。</div>
+</details>
+</div></figure><p data-kind="眉標">(01)</p><h2>為什麼要用<em>試跑包</em></h2><p data-kind="導言">情境</p><p data-kind="導言">阿凱裝完 Docker Desktop，看到鯨魚圖示在右上角發著綠光，但畫面打開只看到一個空空的 Containers 列表。「然後呢？n8n 在哪？」他問雯姊。雯姊把試跑包資料夾傳給他：「下載解壓，雙擊 start.command，剩下交給它。」</p><p>Docker 本身只是容器引擎，不會自動跑 n8n。你需要告訴它「要跑哪個 image、用什麼設定、資料存哪裡」——這份描述就是 Docker Compose 的 yaml 檔。試跑包把這些全打包好，讓你不用手打指令也能啟動完整的 n8n 環境。</p><p>雙擊腳本背後的每一步，本單元都會說明；遇到問題時，你可以依線索自行排查並修復。</p><p data-kind="眉標">(02)</p><h2>啟動前需要知道的<em>五個概念</em></h2><h3>(A) Docker Compose</h3><p>用一份 yaml 檔描述「要跑哪幾個容器、它們怎麼連、用什麼設定」的工具。本課程的 n8n-compose.yml 就是這份描述。</p><h3>(B) 試跑包（Starter Kit）</h3><p>課程預先準備的「整套可跑設定 + 一鍵腳本」，把 yaml、環境變數範本、雙擊腳本都包好，降低第一次啟動的門檻。</p><h3>(C) .env 檔</h3><p>環境變數設定檔，存密碼、時區、URL 等敏感或會變動的值。Compose 啟動時自動讀取，讓設定與程式碼分離。</p><h3>(D) Volume（資料卷）</h3><p>Docker 用來持久化資料的機制。你的 n8n flows 與 credentials 存在 volume 裡，停容器再啟不會消失。</p><h3>(E) Owner Account</h3><p>n8n 第一次開啟會引導建立的管理者帳號，只存在你本機，不需要真的去收驗證信。</p><h3>(F) Webhook hello-world</h3><p>最小驗證流程：一個 Webhook 節點等候請求，用瀏覽器打 Test URL 觸發，確認節點能接收外部 HTTP 請求。</p><p data-kind="眉標">(03)</p><h2>六步驟完成<em>啟動與驗證</em></h2><section data-kind="步驟" data-label="1"><h3>下載試跑包，解壓到方便管理的位置</h3><p>從上方下載連結取得試跑包，解壓後放到你容易找到的位置。主機路徑只用來在 Finder／檔案總管找到檔案：</p><pre data-kind="複製"># macOS（Finder）
 ~/Downloads/n8n-starter-kit/
 
-<span class="cm"># Windows（檔案總管）</span>
-%USERPROFILE%\Downloads\n8n-starter-kit\</div>
-        <div class="expect-box">
-          <div class="expect-label">預期看到</div>
-        <div class="expect-text">資料夾內含 n8n-compose.yml、.env.example、README.md，以及 start / stop / update / tunnel-quick 各平台腳本（.command 是 Mac，.bat 是 Windows）。</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout info" style="margin:0 0 24px">
-      <div class="callout-icon" aria-hidden="true">i</div>
-      <div class="callout-body"><strong>先記住兩種路徑：</strong>主機資料夾是給 Finder／檔案總管建立與放檔案用；Docker 內的 n8n 節點看不到 <span class="inline-code">/Users/...</span> 或 <span class="inline-code">C:\Users\...</span>。本課程的 Read/Write File 與 Code node 路徑都填 <span class="inline-code">/files/shared/...</span>，因為 Compose 已把 starter kit 的 <span class="inline-code">shared/</span> 掛進這個位置；即時監控節點是延伸，需另依版本驗證。</div>
-    </div>
-
-    <!-- 步驟 2 -->
-    <div class="step-block">
-      <div class="step-circle">2</div>
-      <div class="step-content">
-        <div class="step-heading">第一次雙擊 start——會自動建 .env，讓你修改密碼</div>
-        <p class="step-body"><strong>Mac</strong>：在 Finder 進入 <span class="inline-code">n8n-starter-kit</span> 資料夾，雙擊 <span class="inline-code">start.command</span></p>
-        <p class="step-body"><strong>Windows</strong>：在檔案總管進入 <span class="inline-code">n8n-starter-kit</span> 資料夾，雙擊 <span class="inline-code">start.bat</span></p>
-
-        <div class="mac-warning">
-          <div class="mac-warning-label">Mac 常見卡點：無法打開，因為來自未識別的開發者</div>
-          <div class="mac-warning-body">
+# Windows（檔案總管）
+%USERPROFILE%\Downloads\n8n-starter-kit\</pre><p data-kind="看到">預期看到</p><p data-kind="看到">資料夾內含 n8n-compose.yml、.env.example、README.md，以及 start / stop / update / tunnel-quick 各平台腳本（.command 是 Mac，.bat 是 Windows）。</p></section><section data-kind="重點"><section data-kind="重點"><p>i</p></section><section data-kind="重點"><p><strong>先記住兩種路徑：</strong>主機資料夾是給 Finder／檔案總管建立與放檔案用；Docker 內的 n8n 節點看不到 /Users/... 或 C:\Users\...。本課程的 Read/Write File 與 Code node 路徑都填 /files/shared/...，因為 Compose 已把 starter kit 的 shared/ 掛進這個位置；即時監控節點是延伸，需另依版本驗證。</p></section></section><section data-kind="步驟" data-label="2"><h3>第一次雙擊 start——會自動建 .env，讓你修改密碼</h3><p><strong>Mac</strong>：在 Finder 進入 n8n-starter-kit 資料夾，雙擊 start.command<strong>Windows</strong>：在檔案總管進入 n8n-starter-kit 資料夾，雙擊 start.bat</p><section data-kind="重點"><section data-kind="重點"><p>Mac 常見卡點：無法打開，因為來自未識別的開發者</p></section><section data-kind="重點"><p>
             這是 macOS Gatekeeper 的正常安全機制，不是錯誤。處理步驟：
-            <ol>
-              <li>開「系統設定 <span aria-hidden="true">→</span> 隱私權與安全性」</li>
-              <li>捲到「安全性」區塊，看到「<span class="inline-code">start.command</span> 已被阻擋使用」</li>
-              <li>按「強制打開」<span aria-hidden="true">→</span> 輸入密碼確認</li>
-              <li>之後同一檔案不會再被擋</li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="expect-box">
-          <div class="expect-label">預期看到</div>
-          <div class="expect-text">第一次跑會自動把 <span class="inline-code">.env.example</span> 複製為 <span class="inline-code">.env</span>，並打開文字編輯器讓你編輯，同時跳出提示「請修改 POSTGRES_PASSWORD 為強密碼後存檔」。</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 步驟 3 -->
-    <div class="step-block">
-      <div class="step-circle">3</div>
-      <div class="step-content">
-        <div class="step-heading">改 .env 裡的 POSTGRES_PASSWORD，存檔關掉編輯器</div>
-        <p class="step-body"><span class="inline-code">.env</span> 完整內容如下，只需要改 <span class="inline-code">POSTGRES_PASSWORD</span> 那行。<span class="inline-code">N8N_WEBHOOK_URL</span> 是目前版本的變數名稱，不要改回舊的 <span class="inline-code">WEBHOOK_URL</span>：</p>
-        <div class="code-block"><span class="vr">GENERIC_TIMEZONE</span>=Asia/Taipei
-<span class="vr">POSTGRES_USER</span>=n8n
-<span class="vr">POSTGRES_PASSWORD</span>=<span class="st">please_change_me_to_a_strong_password</span>   <span class="cm">&lt;--- 改這行</span>
-<span class="vr">POSTGRES_DB</span>=n8n
-<span class="vr">N8N_WEBHOOK_URL</span>=http://localhost:5678/
-<span class="vr">N8N_HOST</span>=localhost
-<span class="vr">N8N_PROTOCOL</span>=http</div>
-        <p class="step-body">改成你自己的強密碼，例如：</p>
-        <div class="code-block"><span class="vr">POSTGRES_PASSWORD</span>=<span class="st">NongYiXia_n8n_2026!</span></div>
-        <div class="callout info">
-          <div class="callout-icon" aria-hidden="true">i</div>
-          <div class="callout-body">這密碼只用在你本機 PostgreSQL，不需要記住給別人，但不要用 <span class="inline-code">password</span> 之類的弱密碼。建議 16 字元以上，混合英數符號。存檔後關掉編輯器。</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 步驟 4 -->
-    <div class="step-block">
-      <div class="step-circle">4</div>
-      <div class="step-content">
-        <div class="step-heading">再次雙擊 start——等 Docker 拉取 image 並啟動容器</div>
-        <p class="step-body">回到 <span class="inline-code">n8n-starter-kit</span> 資料夾，再次雙擊 <span class="inline-code">start.command</span>（Mac）或 <span class="inline-code">start.bat</span>（Windows）。</p>
-        <div class="expect-box">
-          <div class="expect-label">預期看到（終端機日誌）</div>
-          <div class="expect-text">
-            <div class="code-block" style="margin:8px 0 0">正在啟動 n8n（首次需下載 image，可能花 1-5 分鐘）...
+            </p><ol>
+<li>開「系統設定 → 隱私權與安全性」</li>
+<li>捲到「安全性」區塊，看到「start.command 已被阻擋使用」</li>
+<li>按「強制打開」→ 輸入密碼確認</li>
+<li>之後同一檔案不會再被擋</li>
+</ol></section></section><p data-kind="看到">預期看到</p><p data-kind="看到">第一次跑會自動把 .env.example 複製為 .env，並打開文字編輯器讓你編輯，同時跳出提示「請修改 POSTGRES_PASSWORD 為強密碼後存檔」。</p></section><section data-kind="步驟" data-label="3"><h3>改 .env 裡的 POSTGRES_PASSWORD，存檔關掉編輯器</h3><p>.env 完整內容如下，只需要改 POSTGRES_PASSWORD 那行。N8N_WEBHOOK_URL 是目前版本的變數名稱，不要改回舊的 WEBHOOK_URL：</p><pre data-kind="複製">GENERIC_TIMEZONE=Asia/Taipei
+POSTGRES_USER=n8n
+POSTGRES_PASSWORD=please_change_me_to_a_strong_password &lt;--- 改這行
+POSTGRES_DB=n8n
+N8N_WEBHOOK_URL=http://localhost:5678/
+N8N_HOST=localhost
+N8N_PROTOCOL=http</pre><p>改成你自己的強密碼，例如：</p><pre data-kind="複製">POSTGRES_PASSWORD=NongYiXia_n8n_2026!</pre><section data-kind="重點"><section data-kind="重點"><p>i</p></section><section data-kind="重點"><p>這密碼只用在你本機 PostgreSQL，不需要記住給別人，但不要用 password 之類的弱密碼。建議 16 字元以上，混合英數符號。存檔後關掉編輯器。</p></section></section></section><section data-kind="步驟" data-label="4"><h3>再次雙擊 start——等 Docker 拉取 image 並啟動容器</h3><p>回到 n8n-starter-kit 資料夾，再次雙擊 start.command（Mac）或 start.bat（Windows）。</p><p data-kind="看到">預期看到（終端機日誌）</p><pre data-kind="複製">正在啟動 n8n（首次需下載 image，可能花 1-5 分鐘）...
 [+] Pulling 12/12
  ✔ postgres 16 image 下載完成
  ✔ n8nio/n8n:2.37.7 image 下載完成
@@ -365,265 +669,84 @@ xattr -d com.apple.quarantine start.command stop.command update.command tunnel-q
  ✔ Network n8n-starter-kit_default  Created
  ✔ Container n8n-starter-kit-postgres-1  Started
  ✔ Container n8n-starter-kit-n8n-1       Started
-等候 n8n 服務就緒...</div>
-            約 30 秒到 1 分鐘後（首次較久），瀏覽器會自動開到 http://localhost:5678。如果沒有自動開，手動在瀏覽器輸入 <span class="inline-code">http://localhost:5678</span>。
-          </div>
-        </div>
-      </div>
-    </div>
+等候 n8n 服務就緒...</pre><p data-kind="看到">
+            約 30 秒到 1 分鐘後（首次較久），瀏覽器會自動開到 http://localhost:5678。如果沒有自動開，手動在瀏覽器輸入 http://localhost:5678。
+          
+</p></section><section data-kind="步驟" data-label="5"><h3>建立 Owner Account，進入 n8n 主介面</h3><p>n8n 第一次開啟會引導你建立帳號：</p><table><tbody><tr><th>Email</th><td>可以填假信箱（例如 me@local.local），不會真的寄信驗證</td></tr><tr><th>First / Last Name</th><td>隨意填</td></tr><tr><th>Password</th><td>自訂（至少 8 字元，含大小寫與數字）</td></tr></tbody></table><p>按 Next → 跳過後續行銷問卷（按 Skip）→ 進入 n8n 主介面。</p><p data-kind="看到">預期看到</p><p data-kind="看到">左側選單有 Workflows / Credentials / Executions / Templates；中央區塊空白或有「Create your first workflow」按鈕。</p></section><section data-kind="步驟" data-label="6"><h3>跑 Webhook hello-world 驗證——確認 n8n 能接收外部請求</h3><p>按「Create Workflow」進入空白編輯器，然後依序建立一個<strong>獨立的空白練習</strong>。這個練習使用 hello；Lite Pack 已匯入的 #01 使用 lite-hello，兩個 Path 請勿混用。</p><ol>
+<li>點 canvas 中央的「+」加節點</li>
+<li>搜尋 <strong>Webhook</strong>，選 <strong>Webhook</strong> trigger 節點</li>
+<li>節點設定面板：HTTP Method 選 <strong>GET</strong>，Path 填 hello，其他保留預設</li>
+<li>按畫布下方橘色 <strong>Execute workflow</strong>，讓 Webhook 進入執行／等待狀態；部分版本會顯示 <strong>Listening for test event</strong></li>
+<li>複製 Test URL（形如 http://localhost:5678/webhook-test/hello）</li>
+<li>開新分頁貼上 URL 按 Enter</li>
+</ol><section data-kind="重點"><section data-kind="重點"><p>*</p></section><section data-kind="重點"><p><strong>Webhook 驗證成功的兩個信號：</strong><br/>① 剛才開的新分頁顯示 Workflow was started<br/>② 回到 n8n 編輯器，Webhook 節點變<strong>綠色</strong>，下方 Output 顯示收到的請求資料（headers、query、body）</p></section></section><p data-kind="看到">恭喜</p><p data-kind="看到">n8n 從零跑到「能接收外部請求」，全程只花了 15 分鐘，且沒打過任何 docker 指令。</p></section><p data-kind="看到">✅ 完成檢查 · 跑完本節你應該看到</p><ol>
+<li><strong>Docker Desktop</strong>：左下角顯示 postgres 與 n8n 兩個容器都是綠色 Running 狀態。</li>
+<li><strong>瀏覽器 http://localhost:5678</strong>：能登入到 n8n 主介面，左側看到 Workflows / Credentials / Executions / Templates 四個項目。</li>
+<li><strong>Webhook hello-world workflow</strong>：Webhook 節點亮綠色（執行成功）；下方 Output 面板顯示收到的請求，至少包含 headers、query、params 三個欄位。</li>
+<li><strong>本機資料夾</strong>：n8n-starter-kit/shared/ 已建立，可手動丟測試檔案進去（後續 Module 3 讀寫檔案基線會用到）。</li>
+<li><strong>外部驗證</strong>：在新瀏覽器分頁打開 Test URL，頁面顯示 Workflow was started。</li>
+</ol><p data-kind="看到">任何一項對不上 → 跳到 <a href="m1-1-troubleshoot.html">1.1.3 排錯手冊</a> 對照排查。
 
-    <!-- 步驟 5 -->
-    <div class="step-block">
-      <div class="step-circle">5</div>
-      <div class="step-content">
-        <div class="step-heading">建立 Owner Account，進入 n8n 主介面</div>
-        <p class="step-body">n8n 第一次開啟會引導你建立帳號：</p>
-        <div class="scenario-grid">
-          <div class="scenario-row">
-            <div class="scenario-task">Email</div>
-            <div class="scenario-pick">可以填假信箱（例如 <span class="inline-code">me@local.local</span>），不會真的寄信驗證</div>
-          </div>
-          <div class="scenario-row">
-            <div class="scenario-task">First / Last Name</div>
-            <div class="scenario-pick">隨意填</div>
-          </div>
-          <div class="scenario-row">
-            <div class="scenario-task">Password</div>
-            <div class="scenario-pick">自訂（至少 8 字元，含大小寫與數字）</div>
-          </div>
-        </div>
-        <p class="step-body">按 Next <span aria-hidden="true">→</span> 跳過後續行銷問卷（按 Skip）<span aria-hidden="true">→</span> 進入 n8n 主介面。</p>
-        <div class="expect-box">
-          <div class="expect-label">預期看到</div>
-          <div class="expect-text">左側選單有 Workflows / Credentials / Executions / Templates；中央區塊空白或有「Create your first workflow」按鈕。</div>
-        </div>
-      </div>
-    </div>
 
-    <!-- 步驟 6 -->
-    <div class="step-block">
-      <div class="step-circle">6</div>
-      <div class="step-content">
-        <div class="step-heading">跑 Webhook hello-world 驗證——確認 n8n 能接收外部請求</div>
-        <p class="step-body">按「Create Workflow」進入空白編輯器，然後依序建立一個<strong>獨立的空白練習</strong>。這個練習使用 <span class="inline-code">hello</span>；Lite Pack 已匯入的 #01 使用 <span class="inline-code">lite-hello</span>，兩個 Path 請勿混用。</p>
-        <ol style="margin:0 0 12px 20px;font-size:.9rem;line-height:2;color:var(--c-text)">
-          <li>點 canvas 中央的「+」加節點</li>
-          <li>搜尋 <strong>Webhook</strong>，選 <strong>Webhook</strong> trigger 節點</li>
-          <li>節點設定面板：HTTP Method 選 <strong>GET</strong>，Path 填 <span class="inline-code">hello</span>，其他保留預設</li>
-          <li>按畫布下方橘色 <strong>Execute workflow</strong>，讓 Webhook 進入執行／等待狀態；部分版本會顯示 <strong>Listening for test event</strong></li>
-          <li>複製 Test URL（形如 <span class="inline-code">http://localhost:5678/webhook-test/hello</span>）</li>
-          <li>開新分頁貼上 URL 按 Enter</li>
-        </ol>
 
-        <div class="callout key">
-          <div class="callout-icon" aria-hidden="true">*</div>
-          <div class="callout-body"><strong>Webhook 驗證成功的兩個信號：</strong><br>① 剛才開的新分頁顯示 <span class="inline-code">Workflow was started</span><br>② 回到 n8n 編輯器，Webhook 節點變<strong>綠色</strong>，下方 Output 顯示收到的請求資料（headers、query、body）</div>
-        </div>
 
-        <div class="expect-box">
-          <div class="expect-label">恭喜</div>
-          <div class="expect-text">n8n 從零跑到「能接收外部請求」，全程只花了 15 分鐘，且沒打過任何 docker 指令。</div>
-        </div>
-      </div>
-    </div>
 
-  </div><!-- /.steps-wrap -->
 
-  <!-- 完成檢查 -->
-  <div class="expect-box" style="margin-top:32px;border-left:4px solid var(--c-a3);">
-    <div class="expect-label" style="color:var(--c-a3);">✅ 完成檢查 · 跑完本節你應該看到</div>
-    <div class="expect-text">
-      <ol style="margin:6px 0 0 20px;line-height:1.95;">
-        <li><strong>Docker Desktop</strong>：左下角顯示 <span class="inline-code">postgres</span> 與 <span class="inline-code">n8n</span> 兩個容器都是綠色 Running 狀態。</li>
-        <li><strong>瀏覽器 <span class="inline-code">http://localhost:5678</span></strong>：能登入到 n8n 主介面，左側看到 Workflows / Credentials / Executions / Templates 四個項目。</li>
-        <li><strong>Webhook hello-world workflow</strong>：Webhook 節點亮綠色（執行成功）；下方 Output 面板顯示收到的請求，至少包含 <span class="inline-code">headers</span>、<span class="inline-code">query</span>、<span class="inline-code">params</span> 三個欄位。</li>
-        <li><strong>本機資料夾</strong>：<span class="inline-code">n8n-starter-kit/shared/</span> 已建立，可手動丟測試檔案進去（後續 Module 3 讀寫檔案基線會用到）。</li>
-        <li><strong>外部驗證</strong>：在新瀏覽器分頁打開 Test URL，頁面顯示 <span class="inline-code">Workflow was started</span>。</li>
-      </ol>
-      <div style="margin-top:10px;font-size:.82rem;color:var(--c-muted);">任何一項對不上 → 跳到 <a href="m1-1-troubleshoot.html">1.1.3 排錯手冊</a> 對照排查。</div>
-    </div>
-  </div>
-</section>
+</p><p data-kind="眉標">(04)</p><h2>進階：手動指令速查</h2><p>雙擊腳本背後的指令是 docker compose。如果你想直接在終端機操作，先切到放有 n8n-compose.yml 的 n8n-starter-kit/ 資料夾，再執行：</p><table><tbody><tr><th>macOS 終端機</th><td>cd ~/Downloads/n8n-starter-kit（若你解壓到其他位置，改成自己的路徑）</td></tr><tr><th>Windows PowerShell</th><td>Set-Location "$env:USERPROFILE\Downloads\n8n-starter-kit"（或在檔案總管該資料夾網址列輸入 powershell）</td></tr></tbody></table><pre data-kind="複製"># 啟動所有服務（背景跑）
+docker compose up -d
 
-<hr class="section-rule">
+# 停止所有服務（資料保留）
+docker compose down
 
-<!-- Section 04：進階指令速查 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(04)</div>
-  <h2 class="section-heading">進階：手動指令速查</h2>
-  <p class="body-text">雙擊腳本背後的指令是 <span class="inline-code">docker compose</span>。如果你想直接在終端機操作，先切到放有 <span class="inline-code">n8n-compose.yml</span> 的 <span class="inline-code">n8n-starter-kit/</span> 資料夾，再執行：</p>
-  <div class="scenario-grid">
-    <div class="scenario-row">
-      <div class="scenario-task">macOS 終端機</div>
-      <div class="scenario-pick"><span class="inline-code">cd ~/Downloads/n8n-starter-kit</span>（若你解壓到其他位置，改成自己的路徑）</div>
-    </div>
-    <div class="scenario-row">
-      <div class="scenario-task">Windows PowerShell</div>
-      <div class="scenario-pick"><span class="inline-code">Set-Location "$env:USERPROFILE\Downloads\n8n-starter-kit"</span>（或在檔案總管該資料夾網址列輸入 <span class="inline-code">powershell</span>）</div>
-    </div>
-  </div>
-  <div class="code-block"><span class="cm"># 啟動所有服務（背景跑）</span>
-<span class="ky">docker compose</span> up -d
+# 停止 + 刪 volumes（資料全清，謹慎使用）
+docker compose down -v
 
-<span class="cm"># 停止所有服務（資料保留）</span>
-<span class="ky">docker compose</span> down
+# 拉最新 image
+docker compose pull
 
-<span class="cm"># 停止 + 刪 volumes（資料全清，謹慎使用）</span>
-<span class="ky">docker compose</span> down -v
+# 看 n8n 即時日誌（Ctrl+C 退出）
+docker compose logs n8n -f
 
-<span class="cm"># 拉最新 image</span>
-<span class="ky">docker compose</span> pull
-
-<span class="cm"># 看 n8n 即時日誌（Ctrl+C 退出）</span>
-<span class="ky">docker compose</span> logs n8n -f
-
-<span class="cm"># 看跑中的容器狀態</span>
-<span class="ky">docker compose</span> ps</div>
-
-  <div class="scenario-grid">
-    <div class="scenario-row">
-      <div class="scenario-task">Mac：開終端機</div>
-      <div class="scenario-pick">在 Finder 對 <span class="inline-code">n8n-starter-kit</span> 資料夾按右鍵 <span aria-hidden="true">→</span> 服務 <span aria-hidden="true">→</span> 「新終端機（位於資料夾位置）」</div>
-    </div>
-    <div class="scenario-row">
-      <div class="scenario-task">Windows：開 cmd</div>
-      <div class="scenario-pick">在檔案總管網址列輸入 <span class="inline-code">cmd</span> 按 Enter，會直接以該資料夾為位置開 cmd</div>
-    </div>
-  </div>
-
-  <div class="callout tip">
-    <div class="callout-icon" aria-hidden="true">!</div>
-    <div class="callout-body">本課程的 <span class="inline-code">stop.command</span> / <span class="inline-code">stop.bat</span> 都是用 <span class="inline-code">down</span>（不加 <span class="inline-code">-v</span>），只要用這兩個檔停就不會丟資料。想清掉重來才用 <span class="inline-code">down -v</span>。</div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- Section 05：動手練習 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(05)</div>
-  <h2 class="section-heading">動手練習：完成六步驟</h2>
-  <p class="body-text">跟著步驟 1–6 走完，最終要看到 n8n Webhook 節點亮綠燈 + 收到測試請求。</p>
-  <div class="verify-box">
-    <div class="verify-label">完成檢核</div>
-    <div class="verify-text">
+# 看跑中的容器狀態
+docker compose ps</pre><table><tbody><tr><th>Mac：開終端機</th><td>在 Finder 對 n8n-starter-kit 資料夾按右鍵 → 服務 → 「新終端機（位於資料夾位置）」</td></tr><tr><th>Windows：開 cmd</th><td>在檔案總管網址列輸入 cmd 按 Enter，會直接以該資料夾為位置開 cmd</td></tr></tbody></table><section data-kind="重點"><section data-kind="重點"><p>!</p></section><section data-kind="重點"><p>本課程的 stop.command / stop.bat 都是用 down（不加 -v），只要用這兩個檔停就不會丟資料。想清掉重來才用 down -v。</p></section></section><p data-kind="眉標">(05)</p><h2>動手練習：完成六步驟</h2><p>跟著步驟 1–6 走完，最終要看到 n8n Webhook 節點亮綠燈 + 收到測試請求。</p><p data-kind="看到">完成檢核</p><p data-kind="看到">
       確認以下四件事都成立：
-      <ul>
-        <li>左上角看到「My workflow」（你建的流程）</li>
-        <li>Webhook 節點是綠色，不是紅色或灰色</li>
-        <li>Output 面板看得到 <span class="inline-code">headers</span>、<span class="inline-code">query</span>、<span class="inline-code">body</span> 的資料結構</li>
-        <li>左側 Executions 選單能看到剛才的執行紀錄</li>
-      </ul>
+      </p><ul>
+<li>左上角看到「My workflow」（你建的流程）</li>
+<li>Webhook 節點是綠色，不是紅色或灰色</li>
+<li>Output 面板看得到 headers、query、body 的資料結構</li>
+<li>左側 Executions 選單能看到剛才的執行紀錄</li>
+</ul><p data-kind="看到">
       四個全過，1.1.2 完成，可以進 1.2 Cloudflare Tunnel。
-    </div>
-  </div>
+    
 
-  <p class="body-text" style="margin-top:20px"><strong>預期成果截圖包含</strong>：一個綠色的 Webhook 節點 + Output 面板顯示 JSON 格式的 headers / query / body。</p>
-</section>
-
-<hr class="section-rule">
-
-<!-- Section 06：常見錯誤 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(06)</div>
-  <h2 class="section-heading">常見錯誤<em>三條</em></h2>
-  <div class="troubleshoot">
-    <div class="ts-label">遇到問題時先對照這裡</div>
-    <div class="ts-item">
-      <div class="ts-q">瀏覽器開 localhost:5678 顯示「<span class="inline-code">Your n8n server is configured to use a secure cookie...</span>」</div>
-      <div class="ts-a"><strong>原因</strong>：你下載的試跑包是 2026-04-30 之前的舊版。<br><strong>解法</strong>：捲到本頁最上方綠色按鈕「⬇ 下載 n8n-starter-kit.zip」<strong>重新下載最新版</strong>，覆蓋 Starter Kit 資料夾（macOS：<span class="inline-code">~/Downloads/n8n-starter-kit/</span>；Windows：<span class="inline-code">%USERPROFILE%\Downloads\n8n-starter-kit\</span>），再雙擊 <span class="inline-code">start.command</span> 或 <span class="inline-code">start.bat</span>。新版本已預設關閉 secure cookie。<br><strong>瀏覽器選擇</strong>：用 Chrome / Firefox / Edge 開 localhost:5678（Safari 對本機 cookie 限制較嚴格）。</div>
-    </div>
-    <div class="ts-item">
-      <div class="ts-q">start 腳本跑出 <span class="inline-code">no configuration file provided: not found</span></div>
-      <div class="ts-a"><strong>原因</strong>：你下載的試跑包是 2026-04-30 之前的舊版。<br><strong>解法</strong>：捲到本頁最上方綠色按鈕「⬇ 下載 n8n-starter-kit.zip」<strong>重新下載最新版</strong>，覆蓋 Starter Kit 資料夾（macOS：<span class="inline-code">~/Downloads/n8n-starter-kit/</span>；Windows：<span class="inline-code">%USERPROFILE%\Downloads\n8n-starter-kit\</span>），再雙擊 <span class="inline-code">start.command</span> 或 <span class="inline-code">start.bat</span>。新版本的腳本已自動指定 compose 檔。</div>
-    </div>
-    <div class="ts-item">
-      <div class="ts-q">start 腳本跑出 <span class="inline-code">port is already allocated</span> 或 <span class="inline-code">Bind for 0.0.0.0:5678 failed</span></div>
-      <div class="ts-a"><strong>原因</strong>：你之前已經啟動過 n8n（也許解壓到不同資料夾啟動了多次），舊 container 還佔著 5678 port。<br><strong>解法</strong>：回到目前實際使用的 Starter Kit 資料夾，先雙擊 <span class="inline-code">stop.command</span> 或 <span class="inline-code">stop.bat</span>，再雙擊 <span class="inline-code">start.command</span> 或 <span class="inline-code">start.bat</span>。若仍衝突，依本頁步驟 0 的「環境歸零」流程清理後重試。</div>
-    </div>
-    <div class="ts-item">
-      <div class="ts-q">start 腳本跑出 <span class="inline-code">password authentication failed for user "n8n"</span></div>
-      <div class="ts-a"><strong>原因</strong>：你之前啟動過 n8n，postgres 用舊密碼建了資料庫；後來改了 <span class="inline-code">.env</span> 密碼，新密碼跟舊資料庫對不上。<br><strong>解法</strong>：直接<strong>再雙擊一次 <span class="inline-code">start.command</span></strong>，腳本會自動偵測這個錯誤，跳出對話框問你「要重置嗎？」按「<strong>重置並重啟</strong>」即可（會清掉舊資料庫，但你還沒建 Owner Account 沒有資料損失）。</div>
-    </div>
-    <div class="ts-item">
-      <div class="ts-q">雙擊 start.command 跳出「無法打開，因為來自未識別的開發者」</div>
-      <div class="ts-a"><strong>原因</strong>：macOS Gatekeeper 第一次擋未簽署的 .command 檔，正常行為。<br><strong>解法</strong>：開「系統設定 <span aria-hidden="true">→</span> 隱私權與安全性 <span aria-hidden="true">→</span> 安全性」捲到底，看到被擋的 <span class="inline-code">start.command</span>，按「強制打開」<span aria-hidden="true">→</span> 輸入密碼。之後同一檔案不會再被擋。詳見 1.1.3 troubleshoot 案 6。</div>
-    </div>
-    <div class="ts-item">
-      <div class="ts-q">start 腳本跑完，瀏覽器打開 localhost:5678 顯示「無法連線」或 ERR_CONNECTION_REFUSED</div>
-      <div class="ts-a"><strong>原因</strong>：n8n 容器還在啟動中（首次拉 image 較慢），或 5678 埠被其他程式佔用。<br><strong>解法</strong>：等 30–60 秒重試。仍不行去 1.1.3 troubleshoot 案 5（容器在跑但連不上）或案 2（埠被佔用）。</div>
-    </div>
-    <div class="ts-item">
-      <div class="ts-q">Owner Account 建好之後，下次重啟 Docker Desktop 發現 flows 不見了</div>
-      <div class="ts-a"><strong>原因</strong>：之前用 <span class="inline-code">docker compose down -v</span> 而非 <span class="inline-code">docker compose down</span>，<span class="inline-code">-v</span> 會刪 volume 連帶刪資料。<br><strong>解法</strong>：本課程的 <span class="inline-code">stop.command</span> / <span class="inline-code">stop.bat</span> 都是用 <span class="inline-code">down</span>（不加 <span class="inline-code">-v</span>），只要用這兩個檔停就不會丟資料。想清掉重來才用 <span class="inline-code">down -v</span>。詳見 1.1.3 troubleshoot 案 8。</div>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- Section 07：商業情境 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(07)</div>
-  <h2 class="section-heading">阿凱的任務</h2>
-  <p class="body-text">阿凱（27 歲，弄一下行銷工作室行銷專員）要把 n8n 從零跑起來，建立第一個能接外部請求的 Webhook 節點，作為後續 1.2 Cloudflare Tunnel 對外公開的基礎。本單元他學會的四件事：用試跑包一鍵啟動、看懂 .env 為什麼要改密碼、知道 Docker volumes 怎麼保存資料、跑通最小驗證流程。</p>
-  <div class="callout info">
-    <div class="callout-icon" aria-hidden="true">i</div>
-    <div class="callout-body">阿凱跑完這個流程之後，他的 n8n 只跑在 <span class="inline-code">localhost:5678</span>，外部服務（例如 Make、Google）還打不進來。1.2 的 Cloudflare Tunnel 才是把這個本機節點「開洞」對外的步驟。</div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- Section 08：檢核題 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(08)</div>
-  <h2 class="section-heading">檢核題</h2>
-
-  <div class="quiz-item">
-    <div class="quiz-q">Q1：n8n 的 flows 與 credentials 實際存在哪裡？</div>
-    <div class="quiz-opts">
-      <div class="quiz-opt">A. <span class="inline-code">~/n8n-starter-kit/</span> 資料夾的某個檔案</div>
-      <div class="quiz-opt">B. <span class="inline-code">.env</span> 檔</div>
-      <div class="quiz-opt correct">C. Docker volume <span class="inline-code">n8n_data</span>（不在你看得到的硬碟資料夾）</div>
-      <div class="quiz-opt">D. PostgreSQL 容器的記憶體</div>
-    </div>
-    <details class="quiz-ans">
-      <summary>看答案</summary>
-      <div class="quiz-ans-body">答案是 C。n8n 把資料寫進 Docker volume，volume 是 Docker 管理的持久化儲存空間，不是你日常可以在 Finder 或檔案總管看到的資料夾。這也是為什麼 <span class="inline-code">down</span>（不加 <span class="inline-code">-v</span>）停容器後資料不會消失，但 <span class="inline-code">down -v</span> 會把 volume 一起刪掉。</div>
-    </details>
-  </div>
-
-  <div class="quiz-item">
-    <div class="quiz-q">Q2：阿凱想把 n8n 升級到最新版本，但又怕升級後 flows 不見。他應該怎麼做？</div>
-    <div class="quiz-opts">
-      <div class="quiz-opt">A. 先手動備份 <span class="inline-code">~/n8n-starter-kit/</span> 整個資料夾，再跑 <span class="inline-code">down -v</span> 後重拉</div>
-      <div class="quiz-opt correct">B. 雙擊 <span class="inline-code">update.command</span>（Mac）或 <span class="inline-code">update.bat</span>（Windows），升級不會碰 volumes</div>
-      <div class="quiz-opt">C. 直接在 Docker Desktop GUI 點「Update image」按鈕</div>
-      <div class="quiz-opt">D. 刪掉整個 <span class="inline-code">n8n-starter-kit</span> 資料夾重新下載試跑包</div>
-    </div>
-    <details class="quiz-ans">
-      <summary>看答案</summary>
-      <div class="quiz-ans-body">答案是 B。<span class="inline-code">update.command</span> / <span class="inline-code">update.bat</span> 背後跑的是 <span class="inline-code">docker compose pull && docker compose up -d</span>，只更新 image，不動 volumes，所以 flows 和 credentials 不受影響。切忌用 <span class="inline-code">down -v</span>——那會刪掉所有資料。</div>
-    </details>
-  </div>
-
-</section>
-
-<div class="nav-footer">
-  <a href="m1-1-install.html" class="nav-btn nav-prev" aria-label="上一單元" data-nav-role="prev"><span aria-hidden="true">←</span> 上一節：Docker Desktop 安裝</a>
-  <a href="m1-1-troubleshoot.html" class="nav-btn primary nav-next" aria-label="下一單元" data-nav-role="next">下一節：常見錯誤排查手冊 <span aria-hidden="true">→</span></a>
+</p><p><strong>預期成果截圖包含</strong>：一個綠色的 Webhook 節點 + Output 面板顯示 JSON 格式的 headers / query / body。</p><p data-kind="眉標">(06)</p><h2>常見錯誤<em>三條</em></h2><p>遇到問題時先對照這裡</p><details><summary>瀏覽器開 localhost:5678 顯示「Your n8n server is configured to use a secure cookie...」</summary><p><strong>原因</strong>：你下載的試跑包是 2026-04-30 之前的舊版。<br/><strong>解法</strong>：捲到本頁最上方綠色按鈕「⬇ 下載 n8n-starter-kit.zip」<strong>重新下載最新版</strong>，覆蓋 Starter Kit 資料夾（macOS：~/Downloads/n8n-starter-kit/；Windows：%USERPROFILE%\Downloads\n8n-starter-kit\），再雙擊 start.command 或 start.bat。新版本已預設關閉 secure cookie。<br/><strong>瀏覽器選擇</strong>：用 Chrome / Firefox / Edge 開 localhost:5678（Safari 對本機 cookie 限制較嚴格）。</p></details><details><summary>start 腳本跑出 no configuration file provided: not found</summary><p><strong>原因</strong>：你下載的試跑包是 2026-04-30 之前的舊版。<br/><strong>解法</strong>：捲到本頁最上方綠色按鈕「⬇ 下載 n8n-starter-kit.zip」<strong>重新下載最新版</strong>，覆蓋 Starter Kit 資料夾（macOS：~/Downloads/n8n-starter-kit/；Windows：%USERPROFILE%\Downloads\n8n-starter-kit\），再雙擊 start.command 或 start.bat。新版本的腳本已自動指定 compose 檔。</p></details><details><summary>start 腳本跑出 port is already allocated 或 Bind for 0.0.0.0:5678 failed</summary><p><strong>原因</strong>：你之前已經啟動過 n8n（也許解壓到不同資料夾啟動了多次），舊 container 還佔著 5678 port。<br/><strong>解法</strong>：回到目前實際使用的 Starter Kit 資料夾，先雙擊 stop.command 或 stop.bat，再雙擊 start.command 或 start.bat。若仍衝突，依本頁步驟 0 的「環境歸零」流程清理後重試。</p></details><details><summary>start 腳本跑出 password authentication failed for user "n8n"</summary><p><strong>原因</strong>：你之前啟動過 n8n，postgres 用舊密碼建了資料庫；後來改了 .env 密碼，新密碼跟舊資料庫對不上。<br/><strong>解法</strong>：直接<strong>再雙擊一次 start.command</strong>，腳本會自動偵測這個錯誤，跳出對話框問你「要重置嗎？」按「<strong>重置並重啟</strong>」即可（會清掉舊資料庫，但你還沒建 Owner Account 沒有資料損失）。</p></details><details><summary>雙擊 start.command 跳出「無法打開，因為來自未識別的開發者」</summary><p><strong>原因</strong>：macOS Gatekeeper 第一次擋未簽署的 .command 檔，正常行為。<br/><strong>解法</strong>：開「系統設定 → 隱私權與安全性 → 安全性」捲到底，看到被擋的 start.command，按「強制打開」→ 輸入密碼。之後同一檔案不會再被擋。詳見 1.1.3 troubleshoot 案 6。</p></details><details><summary>start 腳本跑完，瀏覽器打開 localhost:5678 顯示「無法連線」或 ERR_CONNECTION_REFUSED</summary><p><strong>原因</strong>：n8n 容器還在啟動中（首次拉 image 較慢），或 5678 埠被其他程式佔用。<br/><strong>解法</strong>：等 30–60 秒重試。仍不行去 1.1.3 troubleshoot 案 5（容器在跑但連不上）或案 2（埠被佔用）。</p></details><details><summary>Owner Account 建好之後，下次重啟 Docker Desktop 發現 flows 不見了</summary><p><strong>原因</strong>：之前用 docker compose down -v 而非 docker compose down，-v 會刪 volume 連帶刪資料。<br/><strong>解法</strong>：本課程的 stop.command / stop.bat 都是用 down（不加 -v），只要用這兩個檔停就不會丟資料。想清掉重來才用 down -v。詳見 1.1.3 troubleshoot 案 8。</p></details><p data-kind="眉標">(07)</p><h2>阿凱的任務</h2><p>阿凱（27 歲，弄一下行銷工作室行銷專員）要把 n8n 從零跑起來，建立第一個能接外部請求的 Webhook 節點，作為後續 1.2 Cloudflare Tunnel 對外公開的基礎。本單元他學會的四件事：用試跑包一鍵啟動、看懂 .env 為什麼要改密碼、知道 Docker volumes 怎麼保存資料、跑通最小驗證流程。</p><section data-kind="重點"><section data-kind="重點"><p>i</p></section><section data-kind="重點"><p>阿凱跑完這個流程之後，他的 n8n 只跑在 localhost:5678，外部服務（例如 Make、Google）還打不進來。1.2 的 Cloudflare Tunnel 才是把這個本機節點「開洞」對外的步驟。</p></section></section><p data-kind="眉標">(08)</p><h2>檢核題</h2><figure data-kind="示意"><div class="quiz-item">
+<div class="quiz-q">Q1：n8n 的 flows 與 credentials 實際存在哪裡？</div>
+<div class="quiz-opts">
+<div class="quiz-opt">A. <span class="inline-code">~/n8n-starter-kit/</span> 資料夾的某個檔案</div>
+<div class="quiz-opt">B. <span class="inline-code">.env</span> 檔</div>
+<div class="quiz-opt correct">C. Docker volume <span class="inline-code">n8n_data</span>（不在你看得到的硬碟資料夾）</div>
+<div class="quiz-opt">D. PostgreSQL 容器的記憶體</div>
 </div>
-
-</main>
-
-<footer class="footer">
-  <span class="footer-logo">弄一下工作室</span>
-  <div class="footer-div"></div>
-  <span class="footer-note">2026 春季</span>
-  <span class="footer-meta" data-platform-version="Docker Desktop / n8n 2.37.7 (Docker image n8nio/n8n:2.37.7)" data-built-at="2026-09-03">本頁以 Docker Desktop / n8n 2.37.7 製作，2026-09-03（鎖定 patch 版本以確保課程可重現；Windows 需另行實機試跑）</span>
-</footer>
-
+<details class="quiz-ans">
+<summary>看答案</summary>
+<div class="quiz-ans-body">答案是 C。n8n 把資料寫進 Docker volume，volume 是 Docker 管理的持久化儲存空間，不是你日常可以在 Finder 或檔案總管看到的資料夾。這也是為什麼 <span class="inline-code">down</span>（不加 <span class="inline-code">-v</span>）停容器後資料不會消失，但 <span class="inline-code">down -v</span> 會把 volume 一起刪掉。</div>
+</details>
+</div></figure><figure data-kind="示意"><div class="quiz-item">
+<div class="quiz-q">Q2：阿凱想把 n8n 升級到最新版本，但又怕升級後 flows 不見。他應該怎麼做？</div>
+<div class="quiz-opts">
+<div class="quiz-opt">A. 先手動備份 <span class="inline-code">~/n8n-starter-kit/</span> 整個資料夾，再跑 <span class="inline-code">down -v</span> 後重拉</div>
+<div class="quiz-opt correct">B. 雙擊 <span class="inline-code">update.command</span>（Mac）或 <span class="inline-code">update.bat</span>（Windows），升級不會碰 volumes</div>
+<div class="quiz-opt">C. 直接在 Docker Desktop GUI 點「Update image」按鈕</div>
+<div class="quiz-opt">D. 刪掉整個 <span class="inline-code">n8n-starter-kit</span> 資料夾重新下載試跑包</div>
+</div>
+<details class="quiz-ans">
+<summary>看答案</summary>
+<div class="quiz-ans-body">答案是 B。<span class="inline-code">update.command</span> / <span class="inline-code">update.bat</span> 背後跑的是 <span class="inline-code">docker compose pull &amp;&amp; docker compose up -d</span>，只更新 image，不動 volumes，所以 flows 和 credentials 不受影響。切忌用 <span class="inline-code">down -v</span>——那會刪掉所有資料。</div>
+</details>
+</div></figure></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="../lessons/m1-1-install.html">← 上一節：Docker Desktop 安裝（Mac / Windows 雙平台）</a><a class="primary" href="../lessons/m1-1-nodes.html">下一節：n8n 節點操作速查 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>
 <script>
 const fill=document.getElementById('prog');
 const strip=document.querySelector('.progress-strip');
@@ -641,5 +764,8 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;const pct
   },{passive:true});
 })();
 </script>
+<script src="../assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "n8n", "storeKey": "n8n_progress_v1", "prefKey": "n8n_prefs_v1", "page": {"type": "lesson", "key": "lessons/m1-1-launch.html", "rel": "../", "ch": 1, "les": 5, "label": "第一章 1-5：啟動 n8n 並完成首次設定"}},{map:window.__COURSE_MAP});</script>
+<script src="../assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>
