@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -549,7 +551,6 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#b5703a; --c-a2:#c9963a; --c-a3:#5a7a5a; --c-a4:#6b7fa3;--radius:4px;--content-w:780px}
 figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
 figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
-figure[data-kind="示意"] .banner-label,figure[data-kind="互動"] .banner-label{font-size:.68rem;color:var(--c-a3);letter-spacing:1.5px;font-weight:500;margin-bottom:12px}
 figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-a3);font-weight:500}
 figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-a4)}
 figure[data-kind="示意"] .completion-box,figure[data-kind="互動"] .completion-box{background:rgba(90,122,90,.07);border:1px solid rgba(90,122,90,.25);border-radius:var(--radius);padding:28px 32px;margin:40px 0;text-align:center}
@@ -597,18 +598,17 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 
 
 
-</p><figure data-kind="示意"><div class="banner-label">最終成果 · 基準流程 + 延伸入口</div></figure><p>①<strong>基準入口：</strong>在 n8n 用 Manual Trigger + Edit Fields（Set）填入一筆需求；已完成 4.1／4.2 者，也可用 Google Form → Make → Webhook 送入同樣欄位
+</p><p data-kind="眉標">最終成果 · 基準流程 + 延伸入口</p><p>①<strong>基準入口：</strong>在 n8n 用 Manual Trigger + Edit Fields（Set）填入一筆需求；已完成 4.1／4.2 者，也可用 Google Form → Make → Webhook 送入同樣欄位
 </p><section data-kind="步驟" data-label="2"><h3>n8n 呼叫 Gemini API，依需求生成結構化行動計劃（JSON 格式）</h3></section><section data-kind="步驟" data-label="3"><h3>解析 AI 回傳，整理成可閱讀的 Markdown 任務清單</h3></section><section data-kind="步驟" data-label="4"><h3>Write File 儲存到本機 <code>shared/AI計劃/</code>，保留一份可檢查的成果</h3></section><p>⑤<strong>延伸：</strong>若已接上 Webhook，可把結果回傳 Make，再由 Gmail 發送通知；未接外部服務不影響基準成果
 
 
 
 
-STEP BY STEP · 操作步驟
-</p><section data-kind="步驟" data-label="1"><h3>準備輸入資料：先跑基準，再選外部入口</h3><p>先在主機的 <code>n8n-starter-kit/shared/</code> 建立 <code>AI計劃/</code> 輸出資料夾。為了讓每位學員都能先完成核心流程，新增 <strong>Manual Trigger</strong> 後接 <strong>Edit Fields（Set）</strong>，建立 <code>body.project_name</code>、<code>body.objective</code>、<code>body.deliverables</code>、<code>body.owner</code> 四個欄位。已完成 4.1／4.2 的學員，才把這個入口替換成 Google Forms → Make → n8n Webhook；欄位名稱保持相同，後續節點不用改。</p><pre data-kind="複製">// Edit Fields（Set）可先填入這筆測試資料
+</p><p data-kind="眉標">STEP BY STEP · 操作步驟</p><section data-kind="步驟" data-label="1"><h3>準備輸入資料：先跑基準，再選外部入口</h3><p>先在主機的 <code>n8n-starter-kit/shared/</code> 建立 <code>AI計劃/</code> 輸出資料夾。為了讓每位學員都能先完成核心流程，新增 <strong>Manual Trigger</strong> 後接 <strong>Edit Fields（Set）</strong>，建立 <code>body.project_name</code>、<code>body.objective</code>、<code>body.deliverables</code>、<code>body.owner</code> 四個欄位。已完成 4.1／4.2 的學員，才把這個入口替換成 Google Forms → Make → n8n Webhook；欄位名稱保持相同，後續節點不用改。</p><pre data-kind="複製">// Edit Fields（Set）可先填入這筆測試資料
 body.project_name: 2026 校慶科技展
 body.objective: 吸引 500 人參與並展示 AI 應用
 body.deliverables: 活動企劃書、分工表、時程表
-body.owner: 活動組</pre><p><strong>判斷方式：</strong>只看到 Manual Trigger 就走基準入口；若你已經有 4.1／4.2 的 Webhook 與 Make，才使用外部入口。兩條路徑最後都要交給同一個 HTTP Request 節點。</p><p><strong>Checkpoint 1：</strong>Edit Fields Output 看得到四個 <code>body.</code> 欄位，且專案名稱、目標與交付物都來自同一筆測試資料。沒有這四欄時，先不要建立 AI 節點。</p></section><section data-kind="步驟" data-label="2"><h3>設計能穩定輸出 JSON 的 Prompt</h3><p>Prompt Engineering 是本步驟的核心。要讓 Gemini 穩定回傳可解析的 JSON，必須在 Prompt 中明確指定格式、禁止 markdown，並提供欄位範例。</p><p>Prompt 範本</p><pre data-kind="複製">你是管過 5+ 個跨部門專案的 PM，熟悉週報同步與里程碑拆解。請針對以下專案需求，生成一個詳細的行動計劃，並以純 JSON 格式回傳（不要包含 markdown 標記或額外說明文字）。
+body.owner: 活動組</pre><p><strong>判斷方式：</strong>只看到 Manual Trigger 就走基準入口；若你已經有 4.1／4.2 的 Webhook 與 Make，才使用外部入口。兩條路徑最後都要交給同一個 HTTP Request 節點。</p><p><strong>Checkpoint 1：</strong>Edit Fields Output 看得到四個 <code>body.</code> 欄位，且專案名稱、目標與交付物都來自同一筆測試資料。沒有這四欄時，先不要建立 AI 節點。</p></section><section data-kind="步驟" data-label="2"><h3>設計能穩定輸出 JSON 的 Prompt</h3><p>Prompt Engineering 是本步驟的核心。要讓 Gemini 穩定回傳可解析的 JSON，必須在 Prompt 中明確指定格式、禁止 markdown，並提供欄位範例。</p><p data-kind="眉標">Prompt 範本</p><pre data-kind="複製">你是管過 5+ 個跨部門專案的 PM，熟悉週報同步與里程碑拆解。請針對以下專案需求，生成一個詳細的行動計劃，並以純 JSON 格式回傳（不要包含 markdown 標記或額外說明文字）。
 
 專案名稱：[專案名稱]
 目標：[目標]
@@ -667,10 +667,10 @@ Respond With: JSON
   "request_id": "{{ $json.request_id ?? 'm4-3-local' }}",
   "project":   "{{ $json.project }}",
   "fileName":  "{{ $json.fileName }}"
-}</pre><p><strong>提示：</strong>外部串接完成後，可以用手機填表測試；尚未完成外部串接時，請以本機 Markdown 成果與 Executions 記錄作為驗收依據。</p></section><p data-kind="看到">完成驗證 · VERIFY</p><p data-kind="看到">完成輸入後：<strong>（1）</strong>starter kit 主機的 <code>shared/AI計劃/</code> 資料夾出現 Markdown 文件，<strong>（2）</strong>打開文件確認至少有專案名稱、目標與任務清單（每筆包含任務、負責人、日期與產出）。若已接上 Make／Gmail，再確認<strong>（3）</strong>收到檔名與狀態通知；尚未接外部服務時，記錄為延伸待驗證，不影響本節本機核心成果。n8n 節點的輸出路徑是 <code>/files/shared/AI計劃/</code>。</p><figure data-kind="示意"><div class="completion-box">
+}</pre><p><strong>提示：</strong>外部串接完成後，可以用手機填表測試；尚未完成外部串接時，請以本機 Markdown 成果與 Executions 記錄作為驗收依據。</p></section><section data-kind="看到"><p><strong>完成驗證 · VERIFY</strong></p><p data-kind="看到">完成輸入後：<strong>（1）</strong>starter kit 主機的 <code>shared/AI計劃/</code> 資料夾出現 Markdown 文件，<strong>（2）</strong>打開文件確認至少有專案名稱、目標與任務清單（每筆包含任務、負責人、日期與產出）。若已接上 Make／Gmail，再確認<strong>（3）</strong>收到檔名與狀態通知；尚未接外部服務時，記錄為延伸待驗證，不影響本節本機核心成果。n8n 節點的輸出路徑是 <code>/files/shared/AI計劃/</code>。</p></section><figure data-kind="示意"><div class="completion-box">
 <div class="comp-title">完成本節基準流程</div>
 <div class="comp-text">你已整合了 Module 1 的環境建置、Module 2 的數據引用與邏輯判斷、Module 3 的批次文件處理，以及 Module 4 的雲地協作與 AI 生成——完成一套屬於自己的<strong>可重跑 AI 工作流程</strong>。<br/>後續可依資料政策與外部服務設定，決定哪些步驟可自動化、哪些必須人工檢查。</div>
-</div></figure><p>常見問題 · TROUBLESHOOT</p><details><summary>Gemini 回傳的 JSON 格式不穩定，有時包含 markdown 有時不包含？</summary><p>在 Code 節點加入標準化清除邏輯：<code>const clean = raw.replace(/```[\w]*\n?|\n?```/g, '').trim()</code>，無論有沒有 markdown 包裝都能安全解析。同時把 JSON.parse 包在 try-catch 中，失敗時記錄原始 raw 方便 debug。</p></details><details><summary>AI 生成的任務清單只有 2-3 項，感覺不夠詳細？</summary><p>在 Prompt 中加入數量要求，如「請生成至少 6 個具體任務」。另外在「目標」欄位填入更多細節，AI 會根據輸入的豐富程度調整輸出深度。</p></details><details><summary>整個流程跑到一半停了，不知道哪個節點出錯？</summary><p>在 n8n 的「Executions」頁籤查看最近的執行記錄，點擊失敗的執行可以看到每個節點的輸入/輸出，找到第一個紅色錯誤節點逐一排查。</p></details><p>✅ 完成檢查 · 跑完本節你應該看到</p><details><summary><strong>固定資料模式（SIMULATED）</strong>：Manual Trigger + Edit Fields（Set）<em>或</em> Webhook（擇一入口）、Edit Fields（固定 candidates）、Code（清 markdown 包裝 + JSON.parse）、Convert to File 與 Write File to Disk 全部亮綠；HTTP Request 不列入本模式驗收。</summary><li><strong>API 模式（MAKE／API）</strong>：若已建立 Header Auth 並取得 API 回應，HTTP Request、Code、Convert to File 與 Write File to Disk 全部亮綠；API key 或額度不足時改走固定資料模式並標記 SIMULATED。</li><li><strong>Gemini 回應</strong>：Output 面板可看到 JSON 文字，解析後至少包含 project、objective、tasks[]；每筆任務含 task、owner、start、end 與 deliverable。</li><li><strong>本機資料夾</strong>：shared/AI計劃/ 出現以日期與專案命名的 Markdown 檔，內容可以在文字編輯器中閱讀。</li><li><strong>外部服務（選做）</strong>：若走 Webhook 入口，Make 收到 n8n 回傳的 status、request_id、project 與 fileName，Gmail 發出完成通知；若走 Manual Trigger，這一項標記為「未接外部服務」，不影響本節驗收。Google Docs／LINE 仍是後續延伸。</li><li><strong>Executions 頁</strong>：本次執行為綠色 Success，沒有 429 / timeout / parse error。</li></details><p>任一項對不上 → 對照上方「常見問題」；429 請放慢 Loop + Wait；JSON.parse 失敗請看 Code 節點的清理邏輯。
+</div></figure><p data-kind="眉標">常見問題 · TROUBLESHOOT</p><details><summary>Gemini 回傳的 JSON 格式不穩定，有時包含 markdown 有時不包含？</summary><p>在 Code 節點加入標準化清除邏輯：<code>const clean = raw.replace(/```[\w]*\n?|\n?```/g, '').trim()</code>，無論有沒有 markdown 包裝都能安全解析。同時把 JSON.parse 包在 try-catch 中，失敗時記錄原始 raw 方便 debug。</p></details><details><summary>AI 生成的任務清單只有 2-3 項，感覺不夠詳細？</summary><p>在 Prompt 中加入數量要求，如「請生成至少 6 個具體任務」。另外在「目標」欄位填入更多細節，AI 會根據輸入的豐富程度調整輸出深度。</p></details><details><summary>整個流程跑到一半停了，不知道哪個節點出錯？</summary><p>在 n8n 的「Executions」頁籤查看最近的執行記錄，點擊失敗的執行可以看到每個節點的輸入/輸出，找到第一個紅色錯誤節點逐一排查。</p></details><p data-kind="眉標">✅ 完成檢查 · 跑完本節你應該看到</p><details><summary><strong>固定資料模式（SIMULATED）</strong>：Manual Trigger + Edit Fields（Set）<em>或</em> Webhook（擇一入口）、Edit Fields（固定 candidates）、Code（清 markdown 包裝 + JSON.parse）、Convert to File 與 Write File to Disk 全部亮綠；HTTP Request 不列入本模式驗收。</summary><li><strong>API 模式（MAKE／API）</strong>：若已建立 Header Auth 並取得 API 回應，HTTP Request、Code、Convert to File 與 Write File to Disk 全部亮綠；API key 或額度不足時改走固定資料模式並標記 SIMULATED。</li><li><strong>Gemini 回應</strong>：Output 面板可看到 JSON 文字，解析後至少包含 project、objective、tasks[]；每筆任務含 task、owner、start、end 與 deliverable。</li><li><strong>本機資料夾</strong>：shared/AI計劃/ 出現以日期與專案命名的 Markdown 檔，內容可以在文字編輯器中閱讀。</li><li><strong>外部服務（選做）</strong>：若走 Webhook 入口，Make 收到 n8n 回傳的 status、request_id、project 與 fileName，Gmail 發出完成通知；若走 Manual Trigger，這一項標記為「未接外部服務」，不影響本節驗收。Google Docs／LINE 仍是後續延伸。</li><li><strong>Executions 頁</strong>：本次執行為綠色 Success，沒有 429 / timeout / parse error。</li></details><p>任一項對不上 → 對照上方「常見問題」；429 請放慢 Loop + Wait；JSON.parse 失敗請看 Code 節點的清理邏輯。
 
 
 💼 實戰案例

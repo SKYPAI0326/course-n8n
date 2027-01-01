@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -566,8 +568,15 @@ figure[data-kind="示意"] .big-quote span,figure[data-kind="互動"] .big-quote
 figure[data-kind="示意"] .analogy-box,figure[data-kind="互動"] .analogy-box{padding:28px 32px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);margin:28px 0}
 figure[data-kind="示意"] .analogy-label,figure[data-kind="互動"] .analogy-label{font-size:.68rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:12px}
 figure[data-kind="示意"] .analogy-text,figure[data-kind="互動"] .analogy-text{font-size:.92rem;color:var(--c-text);line-height:1.9}
+figure[data-kind="示意"] .flow-wrap,figure[data-kind="互動"] .flow-wrap{margin:32px 0;padding:32px 28px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius)}
 figure[data-kind="示意"] .flow-title,figure[data-kind="互動"] .flow-title{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:24px}
+figure[data-kind="示意"] .flow-steps,figure[data-kind="互動"] .flow-steps{display:flex;align-items:flex-start;overflow-x:auto}
+figure[data-kind="示意"] .flow-step,figure[data-kind="互動"] .flow-step{display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px;text-align:center}
+figure[data-kind="示意"] .flow-node,figure[data-kind="互動"] .flow-node{width:48px;height:48px;border-radius:50%;background:var(--c-surface);border:1.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:12px}
+figure[data-kind="示意"] .flow-step.active .flow-node,figure[data-kind="互動"] .flow-step.active .flow-node{background:rgba(90,122,90,.1);border-color:var(--c-a3)}
 figure[data-kind="示意"] .flow-connector,figure[data-kind="互動"] .flow-connector{flex:0 0 24px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--c-border);font-size:.85rem}
+figure[data-kind="示意"] .flow-label,figure[data-kind="互動"] .flow-label{font-size:.75rem;font-weight:700;color:var(--c-text);margin-bottom:4px;line-height:1.3}
+figure[data-kind="示意"] .flow-sub,figure[data-kind="互動"] .flow-sub{font-size:.68rem;color:var(--c-muted);line-height:1.4;padding:0 4px}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
 figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
 @media(max-width:600px){figure[data-kind="示意"] .concept-grid,figure[data-kind="互動"] .concept-grid{grid-template-columns:1fr}}</style>
@@ -598,7 +607,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第一章 · 1-2</span></header>
-<main data-正文="" id="main"><p data-kind="導言">AI 資料工廠
+<main data-正文="" id="main"><p data-kind="眉標">AI 資料工廠
 </p><p data-kind="導言">MODULE 01
 
 </p><h1>環境建置與雲地橋接</h1><p data-kind="導言">用 Docker Desktop 在本機跑 n8n 作為執行引擎，用 Cloudflare Tunnel 讓 Make 等雲端服務能傳送任務到你的電腦。再補上 JSON 基礎，打通整套雲地協作流程的第一哩路。</p><figure data-kind="示意"><div class="outcomes">
@@ -663,7 +672,34 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="concept-title">Prompting 模板庫 <span aria-hidden="true">→</span></div>
 <div class="concept-desc">讓 AI 穩定輸出 JSON 的 Prompt 範本，適用合約、發票、報告等常見文件類型。</div>
 </a>
-</div></figure><figure data-kind="示意"><div class="flow-title">MODULE 01 · 學習流程</div></figure><section data-kind="步驟" data-label="1"><h3>🚀 n8n 安裝</h3><p>把本機執行納入可控流程</p></section><figure data-kind="示意"><div class="flow-connector"><span aria-hidden="true">→</span></div></figure><section data-kind="步驟" data-label="2"><h3>🔑 Cloudflare 設定</h3><p>讓 Make 找到你的 n8n</p></section><figure data-kind="示意"><div class="flow-connector"><span aria-hidden="true">→</span></div></figure><section data-kind="步驟" data-label="3"><h3>📋 JSON 掌握</h3><p>數據流語言基礎</p></section><figure data-kind="示意"><div class="flow-connector"><span aria-hidden="true">→</span></div></figure><section data-kind="步驟" data-label="4"><h3>🏭 工廠就位</h3><p>準備好大規模處理</p></section><figure data-kind="示意"><div class="big-quote">Make 接收世界的訊號，n8n 在你的電腦裡<span>把事情做完。</span></div></figure><h2>卡關 Checklist <em>·先從這裡查起</em></h2><p>❌ n8n 啟動後空白畫面
+</div></figure><figure data-kind="示意"><div class="flow-wrap">
+<div class="flow-title">MODULE 01 · 學習流程</div>
+<div class="flow-steps">
+<div class="flow-step active">
+<div aria-hidden="true" class="flow-node">🚀</div>
+<div class="flow-label">n8n 安裝</div>
+<div class="flow-sub">把本機執行納入可控流程</div>
+</div>
+<div class="flow-connector"><span aria-hidden="true">→</span></div>
+<div class="flow-step active">
+<div aria-hidden="true" class="flow-node">🔑</div>
+<div class="flow-label">Cloudflare 設定</div>
+<div class="flow-sub">讓 Make 找到你的 n8n</div>
+</div>
+<div class="flow-connector"><span aria-hidden="true">→</span></div>
+<div class="flow-step active">
+<div aria-hidden="true" class="flow-node">📋</div>
+<div class="flow-label">JSON 掌握</div>
+<div class="flow-sub">數據流語言基礎</div>
+</div>
+<div class="flow-connector"><span aria-hidden="true">→</span></div>
+<div class="flow-step">
+<div aria-hidden="true" class="flow-node">🏭</div>
+<div class="flow-label">工廠就位</div>
+<div class="flow-sub">準備好大規模處理</div>
+</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="big-quote">Make 接收世界的訊號，n8n 在你的電腦裡<span>把事情做完。</span></div></figure><h2>卡關 Checklist <em>·先從這裡查起</em></h2><p>❌ n8n 啟動後空白畫面
 → 關掉重開、等 60 秒；仍失敗檢查 5678 port 是否被其他程式佔用（Mac 終端機 lsof -i :5678）。
 
 

@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -641,16 +643,14 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:#8a4a0
 <div class="outcome-item">印出章末對照表 + 動手前 6 條快速檢查貼螢幕邊，每次改前掃 30 秒</div>
 </div></figure><section data-kind="重點"><p>🖨
 <strong>本章設計為列印 cheat sheet</strong>，按 ⌘P（Mac）或 Ctrl+P（Windows）列印，A4 直向即可貼螢幕邊。章末對照表 + 6 條快速檢查會自動避免跨頁斷行。
-</p></section><p data-kind="眉標">(01)</p><h2>為什麼有紅線</h2><p data-kind="導言">核心觀念</p><p data-kind="導言">紅線 ≠ 禁忌。紅線 = 「LLM 在這做容易錯」+「正確路徑你自己（或在 n8n UI 上）做才安全」。每條紅線都有替代動線。</p><p>10 條紅線是踩到就出事的強制邊界，不是「建議」。每條都有真實的失效情境：credential 外洩沒得救、production workflow 被未驗證版本接管、destructive 操作刪錯資料。但更重要的是，每條都告訴你「正確要做什麼」。</p><p data-kind="眉標">(02)</p><h2>10 條紅線</h2><section data-kind="重點"><p>紅線 01</p><p>不要把 credential 一起貼給 LLM</p><p>危險動作
-</p><p>把含 <code>apiKey</code> / <code>accessToken</code> / <code>password</code> 的 workflow JSON 直接貼進 LLM 對話。</p><figure data-kind="示意"><div class="why-box">
+</p></section><p data-kind="眉標">(01)</p><h2>為什麼有紅線</h2><p data-kind="眉標">核心觀念</p><p data-kind="導言">紅線 ≠ 禁忌。紅線 = 「LLM 在這做容易錯」+「正確路徑你自己（或在 n8n UI 上）做才安全」。每條紅線都有替代動線。</p><p>10 條紅線是踩到就出事的強制邊界，不是「建議」。每條都有真實的失效情境：credential 外洩沒得救、production workflow 被未驗證版本接管、destructive 操作刪錯資料。但更重要的是，每條都告訴你「正確要做什麼」。</p><p data-kind="眉標">(02)</p><h2>10 條紅線</h2><section data-kind="重點"><p>紅線 01</p><p>不要把 credential 一起貼給 LLM</p><p><strong>危險動作</strong></p><p>把含 <code>apiKey</code> / <code>accessToken</code> / <code>password</code> 的 workflow JSON 直接貼進 LLM 對話。</p><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>貼上去 = 失去控制權。LLM 服務的對話歷史可能被訓練、被洩漏、或在團隊 plan 被同事看到。</p>
-</div></figure><p>安全替代路徑</p><ol>
+</div></figure><p><strong>安全替代路徑</strong></p><ol>
 <li>n8n UI 開啟 workflow → 右上角 <code>⋮</code> → Download → 跳出視窗選「<strong>Without credentials</strong>」（不是 Default）</li>
 <li>下載的 .json 檔，用 VS Code 或記事本打開，<strong>Cmd+F 搜尋這 4 個字串都要找不到</strong>：<code>apiKey</code>、<code>accessToken</code>、<code>password</code>、<code>token</code></li>
 <li>如果還是找到 → 該欄位手動改成 <code>"REDACTED"</code> 再貼 LLM</li>
-</ol><p data-kind="看到">驗收：搜尋 4 個字串都 0 個結果</p></section><section data-kind="重點"><p>紅線 02</p><p>不要讓 LLM 直接產出完整 workflow JSON</p><p>危險動作
-</p><p>對 LLM 說「給我完整 workflow JSON 我直接匯入」。</p><figure data-kind="示意"><div class="why-box">
+</ol><p><strong>驗收：搜尋 4 個字串都 0 個結果</strong></p></section><section data-kind="重點"><p>紅線 02</p><p>不要讓 LLM 直接產出完整 workflow JSON</p><p><strong>危險動作</strong></p><p>對 LLM 說「給我完整 workflow JSON 我直接匯入」。</p><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>LLM 從記憶生成的 JSON 有 90% 機率出現 typeVersion 過時 / 節點 ID 衝突 / connection 引用錯位 — 匯入直接失敗或更糟（成功但靜默跑錯）。下列 5 項更是 LLM 不能碰的：webhook URL、trigger 類型、schedule 排程、recipient list、delete/update/drop 操作。</p>
 </div></figure><figure data-kind="示意"><div class="safe-box">
@@ -663,16 +663,14 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:#8a4a0
 <li><strong>改 recipient list</strong>：Gmail 節點 To 欄位 → 自己貼 email，不讓 LLM 從上下文猜</li>
 <li><strong>改 delete/update 操作</strong>：先 disable 該節點跑通其他流程，最後人工開啟並走紅線 8 dry-run</li>
 </ol>
-</div></figure></section><section data-kind="重點"><p>紅線 03</p><p>不要叫 LLM 改 typeVersion</p><p>危險動作
-</p><p>要求 LLM 把節點 typeVersion 從 2 改成 3 來「修升級錯誤」。</p><figure data-kind="示意"><div class="why-box">
+</div></figure></section><section data-kind="重點"><p>紅線 03</p><p>不要叫 LLM 改 typeVersion</p><p><strong>危險動作</strong></p><p>要求 LLM 把節點 typeVersion 從 2 改成 3 來「修升級錯誤」。</p><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>typeVersion 對應到 n8n 裝的版本，LLM 不知道你裝哪版。猜錯就 crash。</p>
-</div></figure><p>安全替代路徑</p><ol>
+</div></figure><p><strong>安全替代路徑</strong></p><ol>
 <li>n8n UI 開啟舊 workflow → 頂部黃色橫條「This workflow contains nodes that need to be updated」→ 點「<strong>Update</strong>」按鈕</li>
 <li>UI 自動升級到當前裝的版本（比 LLM 準）</li>
 <li>升級後仍跑不過：把「升級前 vs 升級後 parameter」兩段 JSON 貼 LLM，問「哪個欄位格式變了」</li>
-</ol><p data-kind="看到">驗收：黃色橫條消失，節點不再變灰</p></section><section data-kind="重點"><p>紅線 04</p><p>節點 deprecation — 不要直接問 LLM，走 4 步動線</p><p>危險動作
-</p><p>n8n UI 上某節點變灰跳「This node is deprecated」，直接問 LLM「我要換成什麼節點」。</p><figure data-kind="示意"><div class="why-box">
+</ol><p><strong>驗收：黃色橫條消失，節點不再變灰</strong></p></section><section data-kind="重點"><p>紅線 04</p><p>節點 deprecation — 不要直接問 LLM，走 4 步動線</p><p><strong>危險動作</strong></p><p>n8n UI 上某節點變灰跳「This node is deprecated」，直接問 LLM「我要換成什麼節點」。</p><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>LLM 訓練資料 cutoff 可能比你裝的 n8n 版本舊。LLM 說「換成 X 節點」可能那節點也被 deprecated。</p>
 </div></figure><p>安全替代路徑（5–10 分鐘可走完，4 步順序固定，LLM 是最後 fallback）</p><section data-kind="步驟" data-label="1"><h3>確認真的是 deprecated（30 秒）</h3><p>在 n8n UI 點該節點 → 點齒輪 ⚙ → 看 typeVersion 欄位數字 + 看節點顏色是否比旁邊節點深灰。typeVersion 是 1 而其他類似節點是 2/3，加上顏色變灰 → 99% 確認是 deprecated。</p></section><p>↓ 若確認</p><section data-kind="步驟" data-label="2"><h3>在 n8n UI 內找替代（2 分鐘）</h3><p>n8n UI 左側 / 右上角 <strong>+ Add Node</strong> 搜尋 box → 輸入舊節點名稱 → 看搜尋結果是否有同名節點後面標 <code>(new)</code> 或 <code>v2</code>/<code>v3</code> → 直接從搜尋結果拖一個出來。</p></section><p>↓ 若第 2 步沒有 (new)/v2 結果</p><section data-kind="步驟" data-label="3"><h3>看官方 docs banner（3 分鐘）</h3><p>到 <code>docs.n8n.io/integrations/builtin/&lt;category&gt;/n8n-nodes-base.&lt;nodename&gt;/</code>，頁面頂端若有黃/紅 banner 寫「This node is deprecated. Use [新節點名] instead.」→ 把新節點名抄回 n8n UI 第 2 步搜尋。</p></section><p>↓ 若第 1–3 步都沒結果才用</p><section data-kind="步驟" data-label="4"><h3>LLM 候選清單 fallback（5 分鐘）</h3><p>把第 1–3 步的事實貼 LLM，<strong>只要候選節點名 + 每個適合什麼場景一句話，不要 JSON / 不要改 workflow</strong>。拿到清單後回 n8n UI + Add Node 搜尋每個候選，看哪個拖出來不變灰能正常設定 → 用那個。</p></section><p data-kind="看到">驗收：找到的替代節點在 n8n UI 拖出來不變灰、能正常設定</p></section><figure data-kind="示意"><div class="redline-card safe">
@@ -694,16 +692,14 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:#8a4a0
 </ol>
 <div class="verify-tag">驗收：workflow 列表同時有原版 + -edit 版；只有跑通 10 筆後才合併</div>
 </div>
-</div></figure><section data-kind="重點"><p>紅線 06</p><p>保留節點 ID 與 connection 完整性</p><p>危險動作
-</p><p>用文字編輯器打開 workflow.json 直接改、或覆蓋整份 JSON 讓 LLM 重寫 connections 區段。</p><figure data-kind="示意"><div class="why-box">
+</div></figure><section data-kind="重點"><p>紅線 06</p><p>保留節點 ID 與 connection 完整性</p><p><strong>危險動作</strong></p><p>用文字編輯器打開 workflow.json 直接改、或覆蓋整份 JSON 讓 LLM 重寫 connections 區段。</p><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>節點 ID 對不上 → 匯入後節點變灰 / connections 引用錯 → 連線斷。連 1 個逗號錯整份炸。</p>
-</div></figure><p>安全替代路徑</p><ol>
+</div></figure><p><strong>安全替代路徑</strong></p><ol>
 <li><strong>不要</strong>：用文字編輯器直接改結構</li>
 <li><strong>要</strong>：在 n8n UI 上做所有「結構變動」（新增 / 刪除節點 / 重接連線）</li>
 <li><strong>重接連線具體動作</strong>：在 n8n UI 上，把上一個節點右側的小圓點 → 按住滑鼠拖到下一個節點左側的小圓點 → 放開 → 出現一條線就接好了</li>
-</ol><p data-kind="看到">驗收：n8n UI 上所有節點之間都有實線（不是虛線、不是斷線）</p></section><section data-kind="重點"><p>紅線 07</p><p>改完先在隔離環境驗，不在 production 直接測</p><p>危險動作
-</p><p>在 production workflow 上直接改 + 跑 → 用真客戶資料當白老鼠。</p><figure data-kind="示意"><div class="why-box">
+</ol><p data-kind="看到">驗收：n8n UI 上所有節點之間都有實線（不是虛線、不是斷線）</p></section><section data-kind="重點"><p>紅線 07</p><p>改完先在隔離環境驗，不在 production 直接測</p><p><strong>危險動作</strong></p><p>在 production workflow 上直接改 + 跑 → 用真客戶資料當白老鼠。</p><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>n8n 匯入流程若處於 Published 狀態，瞬間就接真實流量。</p>
 </div></figure><p>安全替代路徑（self-host 與 n8n Cloud 動線相同）</p><ol>
@@ -712,8 +708,7 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:#8a4a0
 <li>點開 -edit 版，右上角確認 workflow <strong>未發布</strong>（Published = false；舊版介面為灰色 OFF）</li>
 <li>套 LLM 改的內容到 -edit 版</li>
 <li>跑 1 筆 → 跑 10 筆 → 通過後 → 將 <code>&lt;原名&gt;-v2</code> 按 Publish；原版改名 <code>&lt;原名&gt;-v1-archived</code> 並保持未發布</li>
-</ol><p><strong>Cloud 用戶注意</strong>：Cloud 也有 Duplicate，n8n UI 操作一致。找不到時用「Export without credentials → New workflow → Import」三步替代。</p><p data-kind="看到">驗收：workflow 列表同時看到原版 + -edit 版；Published 狀態切得乾淨</p></section><section data-kind="重點"><p>紅線 08</p><p>destructive 操作必先 dry-run</p><p>危險動作清單
-</p><ul>
+</ol><p><strong>Cloud 用戶注意</strong>：Cloud 也有 Duplicate，n8n UI 操作一致。找不到時用「Export without credentials → New workflow → Import」三步替代。</p><p data-kind="看到">驗收：workflow 列表同時看到原版 + -edit 版；Published 狀態切得乾淨</p></section><section data-kind="重點"><p>紅線 08</p><p>destructive 操作必先 dry-run</p><p><strong>危險動作清單</strong></p><ul>
 <li>Gmail / Outlook / Telegram / Slack 節點：發訊到真實收件人</li>
 <li>Notion / HubSpot / Salesforce 節點：delete / update record</li>
 <li>Google Drive / Dropbox / S3 節點：delete file / overwrite file</li>
@@ -739,20 +734,19 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:#8a4a0
 <li><strong>Notion delete</strong>：先換成 Notion read（讀同一個 page，不刪）</li>
 <li><strong>Drive delete</strong>：先換成 Drive list（列出資料夾內容，不刪）</li>
 <li><strong>SQL DELETE</strong>：先換成 SELECT 同樣 WHERE 條件（看會 select 出哪幾筆）</li>
-</ul><p data-kind="看到">驗收：dry-run 階段你的私人信箱收到 1–3 封測試信，無任何真實收件人收到信；備份/限範圍/spot check 至少做了 1 件</p></section><section data-kind="重點"><p>紅線 09</p><p>不要把 credentials / .env / webhook secret 貼給 LLM</p><p>危險動作
-</p><ul>
+</ul><p data-kind="看到">驗收：dry-run 階段你的私人信箱收到 1–3 封測試信，無任何真實收件人收到信；備份/限範圍/spot check 至少做了 1 件</p></section><section data-kind="重點"><p>紅線 09</p><p>不要把 credentials / .env / webhook secret 貼給 LLM</p><p><strong>危險動作</strong></p><ul>
 <li>貼 credentials JSON（含 <code>apiKey</code> / OAuth refresh token / service account JSON）</li>
 <li>貼 <code>.env</code> 內容（postgres 密碼 / <code>N8N_BASIC_AUTH_PASSWORD</code> / Telegram bot token / Gemini API key）</li>
 <li>貼含 secret query param 的 webhook URL（例 <code>https://…/webhook/abc?token=xxx</code>）</li>
 </ul><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>LLM 對話會被廠商記錄。「不要假設你貼給 LLM 的東西不會出現在訓練語料 / log analyst 螢幕上」是合理 default。一次 paste，這個 secret 必須當作已 leaked、立刻 rotate — 不要心存僥倖。</p>
-</div></figure><p>安全替代路徑</p><ol>
+</div></figure><p><strong>安全替代路徑</strong></p><ol>
 <li><strong>想讓 LLM 看 workflow 形狀</strong>：用 placeholder 替換實值 — <code>"apiKey": "__GEMINI_API_KEY__"</code>、<code>"botToken": "&lt;YOUR_TG_TOKEN&gt;"</code>、<code>"password": "&lt;YOUR_PG_PASSWORD&gt;"</code></li>
 <li><strong>需要 LLM 解 .env 結構</strong>：給 KEY 列表（不貼實值），例：「我有 <code>N8N_BASIC_AUTH_PASSWORD</code> / <code>GEMINI_API_KEY</code> / <code>TG_BOT_TOKEN</code>，請說每個 KEY 應該長什麼樣」</li>
 <li><strong>webhook URL 也要去 secret</strong>：截掉 <code>?token=xxx</code> 段，只留 <code>https://&lt;host&gt;/webhook/&lt;id&gt;</code></li>
 <li><strong>不小心 paste 了</strong>：立刻去對應服務 rotate — 見下方 4 種 SOP</li>
-</ol><p>4 種 Service Rotate SOP</p><figure data-kind="示意"><div class="rotate-grid">
+</ol><p><strong>4 種 Service Rotate SOP</strong></p><figure data-kind="示意"><div class="rotate-grid">
 <div class="rotate-card">
 <div class="rotate-card-title">Google AI (Gemini)</div>
 <ol>
@@ -789,8 +783,7 @@ figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:#8a4a0
 <li>通知所有使用者</li>
 </ol>
 </div>
-</div></figure><p data-kind="看到">驗收：貼進 LLM 的內容 Cmd+F 搜尋 apiKey / token / password / secret / AIzaSy / sk- → 0 個結果，或只搜到 placeholder 字串（<code>__X__</code> / <code>&lt;YOUR_X&gt;</code>）</p><p data-kind="看到">與課程 lite-pack 的關係：上面 placeholder 範例是「貼到 LLM 對話前的脫敏手法」，不是 lite-pack 內部運作機制。lite-pack v1.3 起 Gemini key 改走 <code>$env.GEMINI_API_KEY</code> 路徑（key 寫在 starter-kit/.env，workflow JSON 完全不含 key），從 n8n UI 匯出不會洩漏；但本紅線「貼進 LLM 對話」仍有效。</p></section><section data-kind="重點"><p>紅線 10</p><p>不要匯入或執行來路不明的 workflow JSON</p><p>危險動作
-</p><p>從 Reddit / GitHub gist / Discord 撿到的 workflow JSON 直接匯入並執行。尤其含下列 5 個高風險節點 type 時：</p><p>
+</div></figure><p data-kind="看到">驗收：貼進 LLM 的內容 Cmd+F 搜尋 apiKey / token / password / secret / AIzaSy / sk- → 0 個結果，或只搜到 placeholder 字串（<code>__X__</code> / <code>&lt;YOUR_X&gt;</code>）</p><p data-kind="看到">與課程 lite-pack 的關係：上面 placeholder 範例是「貼到 LLM 對話前的脫敏手法」，不是 lite-pack 內部運作機制。lite-pack v1.3 起 Gemini key 改走 <code>$env.GEMINI_API_KEY</code> 路徑（key 寫在 starter-kit/.env，workflow JSON 完全不含 key），從 n8n UI 匯出不會洩漏；但本紅線「貼進 LLM 對話」仍有效。</p></section><section data-kind="重點"><p>紅線 10</p><p>不要匯入或執行來路不明的 workflow JSON</p><p><strong>危險動作</strong></p><p>從 Reddit / GitHub gist / Discord 撿到的 workflow JSON 直接匯入並執行。尤其含下列 5 個高風險節點 type 時：</p><p>
 n8n-nodes-base.httpRequest
 n8n-nodes-base.code
 n8n-nodes-base.executeCommand
@@ -799,7 +792,7 @@ n8n-nodes-base.emailSend
 </p><figure data-kind="示意"><div class="why-box">
 <div class="why-box-label">為什麼</div>
 <p>n8n workflow 是你 n8n 帳號權限的延伸 — 匯入後你的 credentials 自動是它的 credentials。陌生 workflow JSON 從技術上等同陌生人寄你一個 .exe 叫你雙擊。可能的後果：打外部 server exfiltrate 你的資料、刪你的本地檔案、用你的名義發 email / Telegram。</p>
-</div></figure><p>安全替代路徑</p><ol>
+</div></figure><p><strong>安全替代路徑</strong></p><ol>
 <li><strong>來源限制</strong>：只匯入「課程提供」/「自己親手寫」/「你親自審完每個節點」的 workflow</li>
 <li><strong>匯入前</strong>：用 VS Code 打開 JSON，搜尋上方 5 個高風險節點 type，若有 → 逐一看它做什麼（HTTP 打哪 / Code 寫什麼 / 讀寫哪個檔）</li>
 <li><strong>第一次跑</strong>：保持 workflow 未發布 + Trigger 換成 Manual Trigger，不讓它一匯入就自動跑</li>
@@ -913,7 +906,7 @@ Cloud 也有，在 workflow 列表 / 開啟畫面右上角 <code>⋮</code>。�
 錯誤 4
 「dry-run 我把 To 改成自己信箱跑了，結果沒收到信」
 (a) Gmail credential 是否還有效？看節點 credential 欄位是否亮綠 (b) 自己的信箱是否在垃圾郵件 (c) 是否真的執行了那個 Gmail 節點（看 n8n UI execution 紀錄）
-</td></tr></tbody></table><p data-kind="眉標">(06)</p><h2>本頁小結</h2><p>10 條紅線的核心精神一句話：<strong>LLM 是草稿機，你是驗收人</strong>。credential 的安全責任、production 環境的保護、destructive 操作的 dry-run，都是你的責任，不能外包給 LLM。</p><p>印出本頁的「動手前 6 條快速檢查」和「業務改動需求對照表」貼螢幕邊，每次改 workflow 前掃 30 秒。下一頁是完整 walkthrough：把 #02 改成處理發票，實際走完 6 步流程。</p><p data-kind="眉標">(07)</p><h2>系列導覽</h2><p data-kind="導言">課後補充 LLM Copilot 系列</p><p data-kind="導言">本系列共 8 頁，從「為什麼要學這套流程」到「完整 walkthrough + 錯誤分流 SOP」，逐步帶你建立用 LLM 安全改 workflow 的能力。本頁是第 5/9，聚焦核心安全規範。</p><p>前一頁：步驟 4–6 詳解（匯入測試、錯誤回報、收斂）含 prompt 模板 4–5。<br/>下一頁：Walkthrough — 把 #02 改成處理發票（最完整的實機示範，6,000 字 + 截圖）。</p></main>
+</td></tr></tbody></table><p data-kind="眉標">(06)</p><h2>本頁小結</h2><p>10 條紅線的核心精神一句話：<strong>LLM 是草稿機，你是驗收人</strong>。credential 的安全責任、production 環境的保護、destructive 操作的 dry-run，都是你的責任，不能外包給 LLM。</p><p>印出本頁的「動手前 6 條快速檢查」和「業務改動需求對照表」貼螢幕邊，每次改 workflow 前掃 30 秒。下一頁是完整 walkthrough：把 #02 改成處理發票，實際走完 6 步流程。</p><p data-kind="眉標">(07)</p><h2>系列導覽</h2><p data-kind="眉標">課後補充 LLM Copilot 系列</p><p data-kind="導言">本系列共 8 頁，從「為什麼要學這套流程」到「完整 walkthrough + 錯誤分流 SOP」，逐步帶你建立用 LLM 安全改 workflow 的能力。本頁是第 5/9，聚焦核心安全規範。</p><p>前一頁：步驟 4–6 詳解（匯入測試、錯誤回報、收斂）含 prompt 模板 4–5。<br/>下一頁：Walkthrough — 把 #02 改成處理發票（最完整的實機示範，6,000 字 + 截圖）。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/post-llm-3-steps-decompose.html">← 上一節：6 步真詳解 — 拆需求 → 讀 JSON → 限定範圍 → 匯入測試 → 錯誤回報 → 收斂</a><a class="primary" href="../lessons/post-llm-6-walkthrough.html">下一節：Walkthrough — 把 #02 改成處理發票 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

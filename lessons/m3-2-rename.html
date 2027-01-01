@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -549,7 +551,6 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f5f3ee;--c-surface:#edeae3;--c-card:#ffffff;--c-border:#d8d4cb;--c-border-soft:#e8e4da;--c-text:#2c2b28;--c-muted:#7a766d;--c-faint:#bcb8ae;--c-a1:#b5703a; --c-a2:#c9963a; --c-a3:#5a7a5a; --c-a4:#6b7fa3;--radius:4px;--content-w:780px}
 figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
 figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
-figure[data-kind="示意"] .context-label,figure[data-kind="互動"] .context-label{font-size:.68rem;color:var(--c-a3);letter-spacing:1.5px;font-weight:500;margin-bottom:8px}
 figure[data-kind="示意"] .context-text,figure[data-kind="互動"] .context-text{font-size:.9rem;color:var(--c-text);line-height:1.8}
 figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-a3);font-weight:500}
 figure[data-kind="示意"] .flow-mini,figure[data-kind="互動"] .flow-mini{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
@@ -586,7 +587,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第三章 · 3-7</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">FILE MANAGEMENT · 3.2</p><h1>PDF 批次改名：AI 辨識內容自動命名</h1><p data-kind="導言">結合 Gemini API，讓 AI 讀取 PDF 內容、提取廠商名稱與金額，依規則產生新檔名並輸出副本；原檔先保留，方便人工抽查與回復。</p><p data-kind="範例">實際效果 · BEFORE / AFTER</p><p data-kind="範例">
+<main data-正文="" id="main"><p data-kind="眉標">FILE MANAGEMENT · 3.2</p><h1>PDF 批次改名：AI 辨識內容自動命名</h1><p data-kind="導言">結合 Gemini API，讓 AI 讀取 PDF 內容、提取廠商名稱與金額，依規則產生新檔名並輸出副本；原檔先保留，方便人工抽查與回復。</p><p data-kind="眉標">實際效果 · BEFORE / AFTER</p><p data-kind="範例">
 scan_20260315_001.pdf
 →
 2026_合約_廠商A_50萬.pdf
@@ -594,15 +595,12 @@ scan_20260315_001.pdf
 document_final_v3.pdf
 →
 2026_採購單_供應商B_3.2萬.pdf
-</p><p>STEP BY STEP · 操作步驟
-
-📁
+</p><p data-kind="眉標">STEP BY STEP · 操作步驟</p><p>📁
 <strong>先準備可跟做的檔案：</strong>請先下載<a href="../assets/n8n-sample-pack.zip">課程範例檔案包</a>，從 n8n-sample-pack/batch-inbox/batch-good-01.pdf 取一份 PDF，放入主機的 n8n-starter-kit/shared/待處理PDF/；n8n 節點使用容器路徑 /files/shared/待處理PDF/*.pdf。macOS 與 Windows 只差主機資料夾的顯示方式，節點設定相同。
 
 
 
-</p><figure data-kind="示意"><div class="context-label">起點與完成物 · START / DELIVERABLE</div></figure><figure data-kind="示意"><div class="context-text">先完成 3.1 的 Manual Trigger → Read PDF → If 基線，並在 <code>shared/待處理PDF/</code> 放入一份可讀取的 PDF。本節留下「原檔保留、完成資料夾出現新檔名副本」的執行記錄；AI API 呼叫屬於需要個人帳號與額度的延伸，沒有 API key 時可先用下一段的固定 AI 回覆測試 Code 與檔案輸出。</div></figure><p>本節流程概覽
-</p><figure data-kind="示意"><div class="flow-mini">
+</p><p data-kind="眉標">起點與完成物 · START / DELIVERABLE</p><figure data-kind="示意"><div class="context-text">先完成 3.1 的 Manual Trigger → Read PDF → If 基線，並在 <code>shared/待處理PDF/</code> 放入一份可讀取的 PDF。本節留下「原檔保留、完成資料夾出現新檔名副本」的執行記錄；AI API 呼叫屬於需要個人帳號與額度的延伸，沒有 API key 時可先用下一段的固定 AI 回覆測試 Code 與檔案輸出。</div></figure><p data-kind="眉標">本節流程概覽</p><figure data-kind="示意"><div class="flow-mini">
 <div class="flow-node-mini active">Manual Trigger</div>
 <span class="flow-arr"><span aria-hidden="true">→</span></span>
 <div class="flow-node-mini active">Read File(s) From Disk</div>
@@ -662,7 +660,7 @@ Input Binary Field:  data</pre><p><strong>提示：</strong>先在主機的 star
 Operation:          Read File(s) From Disk
 File(s) Selector:    /files/shared/待處理PDF/*.pdf
 Output Binary Field: data
-→ Loop Over Items → 步驟 2–4</pre><p><strong>提示：</strong>目前主線使用「Read File(s) From Disk + Loop」處理資料夾內既有 PDF；若日後要改成自動監控，請先在目標 n8n 版本確認 Local File Trigger 的輸出欄位，再替換觸發器，後面的讀檔、AI 與安全副本規則不變。</p></section><p data-kind="看到">完成驗證 · VERIFY</p><p data-kind="看到">放入一個 PDF 後，執行流程。主機的 <strong>shared/完成/</strong> 應出現如 <strong>20260315_合約_台積電_500萬.pdf</strong> 的新檔名副本，而原始檔仍在 <strong>shared/待處理PDF/</strong>。若 Gemini 辨識的資訊欄位回傳「未知」，代表 PDF 內容不清晰，可調整 Prompt 加上「若無法辨識請回傳 unknown」。</p><p>常見問題 · TROUBLESHOOT</p><details><summary>Gemini API 回傳 400 錯誤，或說 inlineData 格式不正確？</summary><p>確認 HTTP Request 節點的 Body 類型是「JSON」而非「Form Data」。另外檢查 <code>$binary.data.data</code> 是否有值（在 Read/Write Files from Disk 的 Output 面板確認有 binary 欄位）。若出現 401／403，回到 Header Auth credential 檢查 key 是否有效。</p></details><details><summary>Code 節點 JSON.parse 失敗，報錯 SyntaxError？</summary><p>Gemini 有時會在 JSON 外包 markdown 標記（```json ... ```）。本頁 Step 3 已先清除圍欄並用 try/catch 解析；若仍失敗，先查看 HTTP Request 的原始回應，再修 Prompt 或欄位驗證，不要直接把錯誤字串寫入檔名。</p></details><p>💼 實戰案例
+→ Loop Over Items → 步驟 2–4</pre><p><strong>提示：</strong>目前主線使用「Read File(s) From Disk + Loop」處理資料夾內既有 PDF；若日後要改成自動監控，請先在目標 n8n 版本確認 Local File Trigger 的輸出欄位，再替換觸發器，後面的讀檔、AI 與安全副本規則不變。</p></section><section data-kind="看到"><p><strong>完成驗證 · VERIFY</strong></p><p data-kind="看到">放入一個 PDF 後，執行流程。主機的 <strong>shared/完成/</strong> 應出現如 <strong>20260315_合約_台積電_500萬.pdf</strong> 的新檔名副本，而原始檔仍在 <strong>shared/待處理PDF/</strong>。若 Gemini 辨識的資訊欄位回傳「未知」，代表 PDF 內容不清晰，可調整 Prompt 加上「若無法辨識請回傳 unknown」。</p></section><p data-kind="眉標">常見問題 · TROUBLESHOOT</p><details><summary>Gemini API 回傳 400 錯誤，或說 inlineData 格式不正確？</summary><p>確認 HTTP Request 節點的 Body 類型是「JSON」而非「Form Data」。另外檢查 <code>$binary.data.data</code> 是否有值（在 Read/Write Files from Disk 的 Output 面板確認有 binary 欄位）。若出現 401／403，回到 Header Auth credential 檢查 key 是否有效。</p></details><details><summary>Code 節點 JSON.parse 失敗，報錯 SyntaxError？</summary><p>Gemini 有時會在 JSON 外包 markdown 標記（```json ... ```）。本頁 Step 3 已先清除圍欄並用 try/catch 解析；若仍失敗，先查看 HTTP Request 的原始回應，再修 Prompt 或欄位驗證，不要直接把錯誤字串寫入檔名。</p></details><p>💼 實戰案例
 
 <strong>情境｜</strong>某律師事務所每月 2,000 份 PDF 卷宗，檔名從『20250408_合約.pdf』改成『2025-04-08_客戶代號_合約.pdf』。
 <strong>做法｜</strong>讀檔名正則拆 → 查客戶資料表取代號 → 組合新名 → Write File to Disk 輸出副本。每月省 8 小時手工時間。

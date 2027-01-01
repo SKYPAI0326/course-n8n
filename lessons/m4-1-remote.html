@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -552,14 +554,16 @@ figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC'
 figure[data-kind="示意"] .context-box,figure[data-kind="互動"] .context-box{max-width:var(--content-w);margin:0 auto;padding:0 48px 32px}
 figure[data-kind="示意"] .context-label,figure[data-kind="互動"] .context-label{font-size:.68rem;color:var(--c-a3);letter-spacing:1.5px;font-weight:500;margin-bottom:8px}
 figure[data-kind="示意"] .context-text,figure[data-kind="互動"] .context-text{font-size:.9rem;color:var(--c-text);line-height:1.8}
+figure[data-kind="示意"] .flow-inner,figure[data-kind="互動"] .flow-inner{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px}
 figure[data-kind="示意"] .flow-label,figure[data-kind="互動"] .flow-label{font-size:.68rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:14px}
+figure[data-kind="示意"] .flow-row,figure[data-kind="互動"] .flow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 figure[data-kind="示意"] .flow-node,figure[data-kind="互動"] .flow-node{padding:6px 14px;border-radius:var(--radius);font-size:.8rem;font-weight:500}
 figure[data-kind="示意"] .fn-forms,figure[data-kind="互動"] .fn-forms{background:rgba(52,168,83,.1);border:1px solid rgba(52,168,83,.3);color:#2d7a3a}
 figure[data-kind="示意"] .fn-make,figure[data-kind="互動"] .fn-make{background:rgba(90,122,90,.1);border:1px solid rgba(90,122,90,.3);color:var(--c-a3)}
 figure[data-kind="示意"] .fn-cf,figure[data-kind="互動"] .fn-cf{background:rgba(249,150,2,.1);border:1px solid rgba(249,150,2,.3);color:#8a6010}
 figure[data-kind="示意"] .fn-n8n,figure[data-kind="互動"] .fn-n8n{background:rgba(235,100,30,.1);border:1px solid rgba(235,100,30,.3);color:#8a3a10}
+figure[data-kind="示意"] .flow-arr,figure[data-kind="互動"] .flow-arr{color:var(--c-muted);font-size:.85rem}
 figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-a3);font-weight:500}
-figure[data-kind="示意"] .start-label,figure[data-kind="互動"] .start-label{font-size:.68rem;color:var(--c-a4);letter-spacing:1.5px;font-weight:600;margin-bottom:10px}
 figure[data-kind="示意"] .path-card,figure[data-kind="互動"] .path-card{border:1px solid var(--c-border-soft);background:var(--c-surface);border-radius:var(--radius);padding:16px 18px}
 figure[data-kind="示意"] .path-card h3,figure[data-kind="互動"] .path-card h3{font-family:'Shippori Mincho',serif;font-size:1rem;margin-bottom:7px;color:var(--c-text)}
 figure[data-kind="示意"] .path-card p,figure[data-kind="互動"] .path-card p{font-size:.82rem;line-height:1.75;color:var(--c-muted)}
@@ -595,19 +599,28 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第四章 · 4-4</span></header>
-<main data-正文="" id="main"><p data-kind="眉標">REMOTE CONTROL · 4.1</p><h1>Google Forms 遠端遙控 n8n</h1><p data-kind="導言">填表單 = 下指令。用手機提交 Google Forms，Make 接力轉送，本機 n8n 立刻啟動對應的文件處理任務。</p><figure data-kind="示意"><div class="start-label">先看懂本節的兩條路徑 · START HERE</div></figure><p>這一節要理解「外部表單如何把資料送進本機 n8n」。請先用固定資料完成本機測試，確定 Webhook 能收到資料、Switch 能分流，再依需要接上雲端服務。固定資料可從<a href="../assets/m4-1-form-request.json">這裡下載</a>；完成後應留下 Webhook 收件畫面、分流結果與一次測試紀錄。若資料來自 Make，先閱讀 <a href="https://skypai0326.github.io/course-make-ai-workflow/assets/BRIDGE-1-make-n8n-contract-v1.md">BRIDGE-1 資料契約</a>，確認 <code>task_type=document_request</code> 與 <code>data</code> 結構，再設定 Webhook 欄位路徑。</p><figure data-kind="示意"><div class="path-card">
+<main data-正文="" id="main"><p data-kind="眉標">REMOTE CONTROL · 4.1</p><h1>Google Forms 遠端遙控 n8n</h1><p data-kind="導言">填表單 = 下指令。用手機提交 Google Forms，Make 接力轉送，本機 n8n 立刻啟動對應的文件處理任務。</p><p data-kind="眉標">先看懂本節的兩條路徑 · START HERE</p><p>這一節要理解「外部表單如何把資料送進本機 n8n」。請先用固定資料完成本機測試，確定 Webhook 能收到資料、Switch 能分流，再依需要接上雲端服務。固定資料可從<a href="../assets/m4-1-form-request.json">這裡下載</a>；完成後應留下 Webhook 收件畫面、分流結果與一次測試紀錄。若資料來自 Make，先閱讀 <a href="https://skypai0326.github.io/course-make-ai-workflow/assets/BRIDGE-1-make-n8n-contract-v1.md">BRIDGE-1 資料契約</a>，確認 <code>task_type=document_request</code> 與 <code>data</code> 結構，再設定 Webhook 欄位路徑。</p><figure data-kind="示意"><div class="path-card">
 <h3>主路徑｜本機固定資料</h3>
 <p><strong>需要：</strong>已啟動的 n8n、瀏覽器與終端機（macOS Terminal 或 Windows PowerShell）。<br/><strong>會完成：</strong>Webhook → Switch 的可重複測試。全程不需 Google Forms、Make 或 Tunnel。</p>
 </div></figure><figure data-kind="示意"><div class="path-card">
 <h3>延伸路徑｜遠端表單</h3>
 <p><strong>需要：</strong>Google 帳號、Make 帳號、Apps Script 授權、持續運作的 n8n，以及 Module 1 的 Quick Tunnel。外部平台額度與介面依帳號狀態而定。<br/><strong>會完成：</strong>Google Forms → Make → Tunnel → n8n。</p>
-</div></figure><figure data-kind="示意"><div class="checkpoint"><strong>本節順序：</strong>兩條路徑都先做 Step 1；主路徑接著做 Step 4 → Step 6，延伸路徑則做 Step 2 → Step 3 → Step 4 → Step 5 → Step 6。跳過的步驟請保留為「延伸」標記，回到主路徑完成核心驗證。</div></figure><figure data-kind="示意"><div class="flow-label">延伸路徑的資料流向 · EXTENSION FLOW</div></figure><figure data-kind="示意"><div aria-hidden="true" class="flow-node fn-forms">Google Forms</div></figure><p>→
-</p><figure data-kind="示意"><div aria-hidden="true" class="flow-node fn-make">Make.com Webhook</div></figure><p>→
-</p><figure data-kind="示意"><div aria-hidden="true" class="flow-node fn-make">Make HTTP Request</div></figure><p>→
-</p><figure data-kind="示意"><div aria-hidden="true" class="flow-node fn-cf">Cloudflare Tunnel</div></figure><p>→
-</p><figure data-kind="示意"><div aria-hidden="true" class="flow-node fn-n8n">n8n Webhook</div></figure><p>→
-</p><figure data-kind="示意"><div aria-hidden="true" class="flow-node fn-n8n">If / Switch 判斷</div></figure><p>STEP BY STEP · 操作步驟
-</p><section data-kind="步驟" data-label="1"><h3>選擇路徑，準備一筆可追蹤的申請資料</h3><p>先下載固定測試資料，確認三個欄位的意義：<strong>applicant</strong> 是申請人、<strong>document_type</strong> 決定分流、<strong>due_date</strong> 用來記錄期限。主路徑直接保留這份 JSON；要做遠端延伸時，再開啟 Google Forms，建立「申請人」簡短答案、「文件類型」選擇題（報告／企劃／合約）與「截止日期」日期欄位，並全部設為必填。</p><pre data-kind="複製">// m4-1-form-request.json：主路徑的固定資料
+</div></figure><figure data-kind="示意"><div class="checkpoint"><strong>本節順序：</strong>兩條路徑都先做 Step 1；主路徑接著做 Step 4 → Step 6，延伸路徑則做 Step 2 → Step 3 → Step 4 → Step 5 → Step 6。跳過的步驟請保留為「延伸」標記，回到主路徑完成核心驗證。</div></figure><figure data-kind="示意"><div class="flow-inner">
+<div class="flow-label">延伸路徑的資料流向 · EXTENSION FLOW</div>
+<div class="flow-row">
+<div aria-hidden="true" class="flow-node fn-forms">Google Forms</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div aria-hidden="true" class="flow-node fn-make">Make.com Webhook</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div aria-hidden="true" class="flow-node fn-make">Make HTTP Request</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div aria-hidden="true" class="flow-node fn-cf">Cloudflare Tunnel</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div aria-hidden="true" class="flow-node fn-n8n">n8n Webhook</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div aria-hidden="true" class="flow-node fn-n8n">If / Switch 判斷</div>
+</div>
+</div></figure><p data-kind="眉標">STEP BY STEP · 操作步驟</p><section data-kind="步驟" data-label="1"><h3>選擇路徑，準備一筆可追蹤的申請資料</h3><p>先下載固定測試資料，確認三個欄位的意義：<strong>applicant</strong> 是申請人、<strong>document_type</strong> 決定分流、<strong>due_date</strong> 用來記錄期限。主路徑直接保留這份 JSON；要做遠端延伸時，再開啟 Google Forms，建立「申請人」簡短答案、「文件類型」選擇題（報告／企劃／合約）與「截止日期」日期欄位，並全部設為必填。</p><pre data-kind="複製">// m4-1-form-request.json：主路徑的固定資料
 {
   "applicant": "王小明",
   "document_type": "報告",
@@ -683,7 +696,7 @@ Value:   {{ $json.bridge_data.document_type }}
 Case 1:  報告   → 連接報告產生流程
 Case 2:  企劃   → 連接企劃產生流程
 Case 3:  合約   → 連接合約產生流程
-Default: 未支援類型 → 契約錯誤出口</pre><p><strong>提示：</strong>提交表單後，先點 n8n Webhook 節點的「Test URL」，讓節點進入接收狀態。Make 送出資料後，n8n 會顯示收到的完整 JSON，確認結構正確再繼續。</p><p><strong>Checkpoint 2：</strong>本機固定資料通過時，Normalize Output 的 <code>contract_status</code> 應為 <code>accepted</code>，<code>bridge_data</code> 有三個欄位與 <code>request_id</code>；IF True 後，<code>報告</code> 應只走報告分支。把 <code>document_type</code> 改成「合約」再送一次，應改走合約分支。</p><p><strong>Checkpoint 3：</strong>把 Make BRIDGE-1 封裝送入時，Webhook Output 應看到 <code>body.task_type</code> 與 <code>body.data</code>；Normalize 後才檢查 <code>bridge_data</code>。故意刪除 <code>data.due_date</code> 時，<code>contract_status</code> 應為 <code>rejected</code>，IF False 走契約錯誤出口，不能進入 Switch 或建立空文件。</p></section><p data-kind="看到">完成驗證 · VERIFY</p><p data-kind="看到"><strong>主路徑完成：</strong>固定 JSON 送入 Test URL 後，Normalize Output 顯示 <code>contract_status=accepted</code> 與 <code>bridge_data</code> 三個欄位，IF True 後 Switch 依文件類型進入正確分支，並保留兩次執行記錄。<br/><strong>延伸路徑完成：</strong>再用手機填寫 Google Forms，Make 執行記錄顯示 Success，n8n Webhook 收到 BRIDGE-1 的 <code>task_type</code> 與 <code>data</code>，Normalize 後進入對應分支；缺值測試要顯示 <code>contract_status=rejected</code> 並停在契約錯誤出口。三項畫面或執行記錄可作為 <code>m4-1-remote-test-v1</code> 完成證據。</p><p>常見問題 · TROUBLESHOOT</p><details><summary>Make 收到 Google Forms 資料但 HTTP 轉送失敗（n8n 沒收到）？</summary><p>確認 Cloudflare Tunnel 仍在運行。若 Tunnel URL 失效，重新啟動 cloudflared 並更新 Make HTTP Request 的目標 URL。另外確認 n8n Workflow 已按 Publish 並顯示 Published；若仍無資料，先用本機固定路徑重跑 Step 4，確認 Webhook 本身可收件。</p></details><details><summary>n8n 收到資料但欄位路徑不對（取不到 applicant）？</summary><p>本機固定資料可能直接在 Webhook 根層；Make BRIDGE-1 則會包在 <code>$json.body</code> 下，文件申請人的完整路徑是 <code>{{ $json.body.data.applicant }}</code>。依本頁 Code 的 Normalize 結果，後續節點統一讀 <code>{{ $json.bridge_data.applicant }}</code>；先在 Webhook Output 判斷封裝，再檢查 <code>contract_status</code>。</p></details><details><summary>缺少 due_date 或文件類型不在三個 Case？</summary><p>回到 Normalize Code，確認欄位名稱與 BRIDGE-1 任務型別一致。缺少必填欄位或遇到未支援類型時，應看到 <code>contract_status=rejected</code> 並走 IF False 的契約錯誤出口；此時不建立文件，修正輸入後從 Webhook 重新送出。</p></details><details><summary>Apps Script 執行時顯示「未經授權」錯誤？</summary><p>第一次執行時 Google 會要求授權。在 Apps Script 點「Run」→ 在彈出視窗同意授權。之後設定好觸發條件，就不需要再手動執行。</p></details><p>💼 實戰案例
+Default: 未支援類型 → 契約錯誤出口</pre><p><strong>提示：</strong>提交表單後，先點 n8n Webhook 節點的「Test URL」，讓節點進入接收狀態。Make 送出資料後，n8n 會顯示收到的完整 JSON，確認結構正確再繼續。</p><p><strong>Checkpoint 2：</strong>本機固定資料通過時，Normalize Output 的 <code>contract_status</code> 應為 <code>accepted</code>，<code>bridge_data</code> 有三個欄位與 <code>request_id</code>；IF True 後，<code>報告</code> 應只走報告分支。把 <code>document_type</code> 改成「合約」再送一次，應改走合約分支。</p><p><strong>Checkpoint 3：</strong>把 Make BRIDGE-1 封裝送入時，Webhook Output 應看到 <code>body.task_type</code> 與 <code>body.data</code>；Normalize 後才檢查 <code>bridge_data</code>。故意刪除 <code>data.due_date</code> 時，<code>contract_status</code> 應為 <code>rejected</code>，IF False 走契約錯誤出口，不能進入 Switch 或建立空文件。</p></section><section data-kind="看到"><p><strong>完成驗證 · VERIFY</strong></p><p data-kind="看到"><strong>主路徑完成：</strong>固定 JSON 送入 Test URL 後，Normalize Output 顯示 <code>contract_status=accepted</code> 與 <code>bridge_data</code> 三個欄位，IF True 後 Switch 依文件類型進入正確分支，並保留兩次執行記錄。<br/><strong>延伸路徑完成：</strong>再用手機填寫 Google Forms，Make 執行記錄顯示 Success，n8n Webhook 收到 BRIDGE-1 的 <code>task_type</code> 與 <code>data</code>，Normalize 後進入對應分支；缺值測試要顯示 <code>contract_status=rejected</code> 並停在契約錯誤出口。三項畫面或執行記錄可作為 <code>m4-1-remote-test-v1</code> 完成證據。</p></section><p data-kind="眉標">常見問題 · TROUBLESHOOT</p><details><summary>Make 收到 Google Forms 資料但 HTTP 轉送失敗（n8n 沒收到）？</summary><p>確認 Cloudflare Tunnel 仍在運行。若 Tunnel URL 失效，重新啟動 cloudflared 並更新 Make HTTP Request 的目標 URL。另外確認 n8n Workflow 已按 Publish 並顯示 Published；若仍無資料，先用本機固定路徑重跑 Step 4，確認 Webhook 本身可收件。</p></details><details><summary>n8n 收到資料但欄位路徑不對（取不到 applicant）？</summary><p>本機固定資料可能直接在 Webhook 根層；Make BRIDGE-1 則會包在 <code>$json.body</code> 下，文件申請人的完整路徑是 <code>{{ $json.body.data.applicant }}</code>。依本頁 Code 的 Normalize 結果，後續節點統一讀 <code>{{ $json.bridge_data.applicant }}</code>；先在 Webhook Output 判斷封裝，再檢查 <code>contract_status</code>。</p></details><details><summary>缺少 due_date 或文件類型不在三個 Case？</summary><p>回到 Normalize Code，確認欄位名稱與 BRIDGE-1 任務型別一致。缺少必填欄位或遇到未支援類型時，應看到 <code>contract_status=rejected</code> 並走 IF False 的契約錯誤出口；此時不建立文件，修正輸入後從 Webhook 重新送出。</p></details><details><summary>Apps Script 執行時顯示「未經授權」錯誤？</summary><p>第一次執行時 Google 會要求授權。在 Apps Script 點「Run」→ 在彈出視窗同意授權。之後設定好觸發條件，就不需要再手動執行。</p></details><p>💼 實戰案例
 
 <strong>情境｜</strong>某工作室老闆出國仍能透過 LINE 指令觸發本機 n8n 處理客戶訂單。
 <strong>做法｜</strong>LINE Bot → Webhook → Cloudflare Tunnel → 自架 n8n → 處理完 LINE 回覆。能否在不付費的方案內完成，取決於 LINE、Cloudflare、n8n 與外部 API 的當前條款與用量；課前需逐項確認。

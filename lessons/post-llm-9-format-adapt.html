@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -648,7 +650,7 @@ figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Cou
 <div class="outcome-item">看到任一格式（docx / xlsx / png / csv / txt / md），30 分鐘內把 #03 改成處理該格式，業務規則層 0 動</div>
 <div class="outcome-item">看到 LLM 回應 30 秒內辨認「純前 3 層改造」還是「擴張到業務規則層」，後者直接拒絕</div>
 <div class="outcome-item">列印本章 dispatch 對照表貼螢幕邊，每次跨格式改寫前掃 30 秒</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>結業後你拿到的不會是 PDF</h2><p data-kind="導言">學員課後問卷最常出現的版本</p><p data-kind="導言">「我有 50 個 Word 報價單要照 #03 那種方式改名 + 分類」<br/>「主管丟了 200 列的 Excel 客戶清單，要我用 AI 幫每筆寫個 follow-up 摘要」<br/>「同事傳了一資料夾 LINE 截圖（.png）要我整理成檔案名」<br/>「業務每天匯出 .csv 我要做摘要寄給主管」</p><p>學員打開 #02 / #03 看——整個 workflow 從 <code>fileSelector *.pdf</code> 到 Extract 節點 <code>operation: pdf</code> 全在處理 PDF。心理卡住的地方通常是三個：</p><li>
+</div></figure><p data-kind="眉標">(01)</p><h2>結業後你拿到的不會是 PDF</h2><p data-kind="眉標">學員課後問卷最常出現的版本</p><p data-kind="導言">「我有 50 個 Word 報價單要照 #03 那種方式改名 + 分類」<br/>「主管丟了 200 列的 Excel 客戶清單，要我用 AI 幫每筆寫個 follow-up 摘要」<br/>「同事傳了一資料夾 LINE 截圖（.png）要我整理成檔案名」<br/>「業務每天匯出 .csv 我要做摘要寄給主管」</p><p>學員打開 #02 / #03 看——整個 workflow 從 <code>fileSelector *.pdf</code> 到 Extract 節點 <code>operation: pdf</code> 全在處理 PDF。心理卡住的地方通常是三個：</p><li>
 1
 <section data-kind="步驟" data-label="1"><h3>「我要把這份改成 .docx，第一步動哪？」</h3><p><br/>不知道「改格式」要動哪幾個節點，感覺要大改。</p></section>
 </li><li>
@@ -712,8 +714,7 @@ figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Cou
 <section data-kind="步驟" data-label="6"><h3>業務規則層保持原狀</h3><p>——Code 節點裡 prompt 目標字串、改名規則、Write 節點 fileName 表達式全部不動。</p></section>
 </li><section data-kind="重點"><p>△
 <strong>跟第 6 章的差別：</strong>第 6 章 walkthrough 是「同格式（PDF）但業務目標換」，動的是業務規則層。本章是「業務目標一樣但格式換」，動的是前 3 層。兩章合起來涵蓋學員 90% 的課後改寫場景。
-</p></section><p data-kind="眉標">(03)</p><h2>格式 A：.docx — 先做單檔實測，再選中介格式策略</h2><section data-kind="重點"><p>docx 支援需先做單檔實測
-
+</p></section><p data-kind="眉標">(03)</p><h2>格式 A：.docx — 先做單檔實測，再選中介格式策略</h2><section data-kind="重點"><p><strong>docx 支援需先做單檔實測</strong></p><p>
       本頁引用的是 n8n 1.x 的舊實測：當時 Extract from File <strong>沒有 docx 專屬 operation</strong>，直接用 <code>text</code> 可能抽到 zip/XML 結構而非內文。n8n 2.37.7 尚未在本課完成 docx 實機重驗，請先用 1 份測試檔確認 operation 與 Output；若實測仍無 docx operation 或內容不可讀，再走中介格式策略。<br/>
       若實測仍無 docx operation，再採<strong>中介格式策略</strong>（先轉 PDF 或匯出 .md）。
     
@@ -835,7 +836,7 @@ figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Cou
 <div class="variant-note">辨認訊號：動到 Code 節點業務規則層。用下方拒絕模板。</div>
 </div>
 </div>
-</div></figure><figure data-kind="示意"><div class="code-block-label">拒絕擴張的模板（直接貼回 LLM）</div></figure><figure data-kind="示意"><div class="code-wrap">
+</div></figure><p data-kind="眉標">拒絕擴張的模板（直接貼回 LLM）</p><figure data-kind="示意"><div class="code-wrap">
 <pre class="code-block">比較你最早的版本（單純改 fileSelector + operation）和現在這個建議：
 - 必要的（保留）：fileSelector + operation 兩條
 - 新增的擴張（移除）：prompt 字串改寫、空白 row 過濾
@@ -883,7 +884,7 @@ figure[data-kind="示意"] code,figure[data-kind="互動"] code{font-family:'Cou
 <div class="route-title">混合 png/jpg：兩個 Read node</div>
 <div class="route-body">加第二個 Read 節點走 <code>*.jpg</code>，再用 Merge node 合流。Workflow 多 2 個節點但能處理混合。</div>
 </div>
-</div></figure><p>❌ <strong>不要做的事：</strong>直接用 <code>*.{png,jpg}</code> 不測試就交付學員；用 <code>*</code> 然後 Code 節點過濾副檔名（multimodal 對 .pdf / .txt 等非圖片會直接撞 API 錯誤）。</p><h3>步驟 2：lpCall helper patch（before / after 完整對照，2 行改動）</h3><p>打開 #03 的 Code 節點，找到 lpCall 函式定義（line 30-60 區）。下方 before/after <strong>只示範改動的兩行段落</strong>（<code>// ...省略...</code> 處保持原 jsCode 不動）——學員照位置對齊改即可，不是把整段 paste 取代。</p><figure data-kind="示意"><div class="code-block-label">BEFORE（保留 PDF / 文字模式）</div></figure><pre data-kind="複製">async function lpCall({ prompt, gen = {}, _att = 0 }) {
+</div></figure><p>❌ <strong>不要做的事：</strong>直接用 <code>*.{png,jpg}</code> 不測試就交付學員；用 <code>*</code> 然後 Code 節點過濾副檔名（multimodal 對 .pdf / .txt 等非圖片會直接撞 API 錯誤）。</p><h3>步驟 2：lpCall helper patch（before / after 完整對照，2 行改動）</h3><p>打開 #03 的 Code 節點，找到 lpCall 函式定義（line 30-60 區）。下方 before/after <strong>只示範改動的兩行段落</strong>（<code>// ...省略...</code> 處保持原 jsCode 不動）——學員照位置對齊改即可，不是把整段 paste 取代。</p><p data-kind="眉標">BEFORE（保留 PDF / 文字模式）</p><pre data-kind="複製">async function lpCall({ prompt, gen = {}, _att = 0 }) {
   if (!prompt || typeof prompt !== 'string') return { ok: false, text: '', error: 'empty prompt' };
   try {
     const r = await this.helpers.httpRequest({
@@ -1024,7 +1025,7 @@ const lpResult = await lpCall.call(this, {
 <strong>注意：這踩到業務規則層</strong>（input 從字串變 row 物件 array，要 loop 每 row 跑 lpCall）。第一次跨 .csv 強制走 D-1。
       </div>
 </div>
-</div></figure><h3>binary 解 utf8 — 最小 patch（Code 節點 Extract/Decode 滲入段）</h3><figure data-kind="示意"><div class="code-block-label">原本（PDF 路線）</div></figure><pre data-kind="複製">const pdfText = item.json.text || '';</pre><figure data-kind="示意"><div class="code-block-label">替換成（純文字路線 D-1）</div></figure><figure data-kind="示意"><div class="code-wrap">
+</div></figure><h3>binary 解 utf8 — 最小 patch（Code 節點 Extract/Decode 滲入段）</h3><p data-kind="眉標">原本（PDF 路線）</p><pre data-kind="複製">const pdfText = item.json.text || '';</pre><p data-kind="眉標">替換成（純文字路線 D-1）</p><figure data-kind="示意"><div class="code-wrap">
 <pre class="code-block">const rawBinary = item.binary?.data?.data;
 const pdfText = rawBinary
   ? Buffer.from(rawBinary, 'base64').toString('utf8')
@@ -1033,8 +1034,7 @@ const pdfText = rawBinary
 // 雖然語意上現在裝的是 .txt / .md / .csv 內容，
 // 但「同一套業務規則處理不同入口格式」就是要讓變數名穩定</pre>
 
-</div></figure><section data-kind="重點"><p>brace expansion 同等風險
-混合 .txt / .md / .csv 三副檔名一起跑：不要用 <code>*.{txt,md,csv}</code> brace expansion（與 .png/.jpg 同風險）。改用 3 個 Read node 各走一個副檔名 + Merge 合流，或第一次先統一成單一副檔名跑通再擴充。
+</div></figure><section data-kind="重點"><p><strong>brace expansion 同等風險</strong></p><p>混合 .txt / .md / .csv 三副檔名一起跑：不要用 <code>*.{txt,md,csv}</code> brace expansion（與 .png/.jpg 同風險）。改用 3 個 Read node 各走一個副檔名 + Merge 合流，或第一次先統一成單一副檔名跑通再擴充。
 </p></section><h3>LLM 最常做的擴張——辨認 + 拒絕</h3><figure data-kind="示意"><div class="variants-grid">
 <div class="variant-card">
 <div class="variant-header">
@@ -1115,7 +1115,7 @@ const pdfText = rawBinary
 <li><strong>Extract from File 是 disable 狀態</strong><figure data-kind="示意"><div class="check-detail">不是刪除，連線 Read → Code 直連</div></figure></li>
 <li><strong>Code 節點 jsCode 只動了 <code>pdfText</code> 那一行的取值方式</strong><figure data-kind="示意"><div class="check-detail">從 <code>item.json.text</code> 改成 binary 解 utf8——業務規則層（prompt 構造、lpCall、檔名清理、results.push）下方完全沒動</div></figure></li>
 <li><strong>跑 1 個 .txt → AI 改名輸出合理</strong><figure data-kind="示意"><div class="check-detail">例：<code>20260508_會議紀錄_週會筆記</code></div></figure></li>
-</ul><p data-kind="眉標">(07)</p><h2>LLM 回應辨認查找表 — 看到這些就拒絕</h2><p data-kind="導言">使用方式</p><p data-kind="導言">拿到 LLM 回應後先掃這張表 30 秒，辨認自己拿到的是哪型，再決定接受還是拒絕。</p><table>
+</ul><p data-kind="眉標">(07)</p><h2>LLM 回應辨認查找表 — 看到這些就拒絕</h2><p data-kind="眉標">使用方式</p><p data-kind="導言">拿到 LLM 回應後先掃這張表 30 秒，辨認自己拿到的是哪型，再決定接受還是拒絕。</p><table>
 <thead>
 <tr>
 <th>模板</th>
@@ -1165,7 +1165,7 @@ const pdfText = rawBinary
       · 「加 try/catch / retry / fallback」（lpCall 內建已有）<br/>
       · 「自動偵測檔案類型」（學員沒要混合相容）
     
-</p></section><p data-kind="眉標">(08)</p><h2>5 格式 dispatch 對照表 — 建議列印貼螢幕邊</h2><p data-kind="導言">列印建議</p><p data-kind="導言">把這張表 + 第 (07) 節「LLM 回應辨認訊號」+ 5 條模板各一張印 A4，雙欄排版，貼螢幕邊。每次要跨格式改寫前掃 30 秒。</p><table>
+</p></section><p data-kind="眉標">(08)</p><h2>5 格式 dispatch 對照表 — 建議列印貼螢幕邊</h2><p data-kind="眉標">列印建議</p><p data-kind="導言">把這張表 + 第 (07) 節「LLM 回應辨認訊號」+ 5 條模板各一張印 A4，雙欄排版，貼螢幕邊。每次要跨格式改寫前掃 30 秒。</p><table>
 <thead>
 <tr>
 <th>格式</th>

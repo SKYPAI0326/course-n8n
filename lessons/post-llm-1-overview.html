@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -612,7 +614,7 @@ figure[data-kind="示意"] .error-fix,figure[data-kind="互動"] .error-fix{font
 <div class="outcome-item">這份手冊解決什麼問題，以及「整份丟 LLM 改」為什麼會失敗</div>
 <div class="outcome-item">你的具體任務對應 5 個 timeline story 的哪一個</div>
 <div class="outcome-item">9 頁系列地圖，決定線性讀完還是直接跳第 6 章 walkthrough</div>
-</div></figure><p data-kind="眉標">(01)</p><h2>「整份丟 LLM 改」會失敗，原因很具體</h2><p data-kind="導言">學員最常踩的第一個坑</p><p data-kind="導言">拿到 #02 看到 prompt 是針對合約寫的，第一個念頭幾乎都是「叫 ChatGPT 幫我改成處理發票就好了」。結果拿到一份「看起來能用」但匯入時跳 invalid format 的 JSON，花一小時 debug 之後放棄。</p><p>以下是那個直覺反應會對應的 prompt 長什麼樣，以及為什麼它必然失敗：</p><pre data-kind="複製">反例 prompt（不要這樣用）：
+</div></figure><p data-kind="眉標">(01)</p><h2>「整份丟 LLM 改」會失敗，原因很具體</h2><p data-kind="眉標">學員最常踩的第一個坑</p><p data-kind="導言">拿到 #02 看到 prompt 是針對合約寫的，第一個念頭幾乎都是「叫 ChatGPT 幫我改成處理發票就好了」。結果拿到一份「看起來能用」但匯入時跳 invalid format 的 JSON，花一小時 debug 之後放棄。</p><p>以下是那個直覺反應會對應的 prompt 長什麼樣，以及為什麼它必然失敗：</p><pre data-kind="複製">反例 prompt（不要這樣用）：
 「我用 n8n 的 #02 workflow，請幫我改成處理發票，給我完整的 JSON 我直接匯入。」
 
 為什麼這樣會失敗：
@@ -622,7 +624,7 @@ figure[data-kind="示意"] .error-fix,figure[data-kind="互動"] .error-fix{font
 4. 你拿到一份「看起來能用」但匯入時跳「invalid format」的 JSON
 5. 你花 1 小時 debug 後放棄，回到手動分類</pre><p>這份手冊的核心是一套六步流程：<strong>拆需求 → 讀 JSON → 限定修改範圍 → 匯入測試 → 錯誤回報 → 收斂</strong>。整套流程裡最容易失手的是步驟 3「限定修改範圍」——你的任務不是「讓 LLM 重寫整個 workflow」，是「讓 LLM 只改你指定的那一段」。這份手冊存在的最大價值就是教你做對這一步。</p><section data-kind="重點"><p>!
 <strong>你的勝利條件</strong>是「我把 #02-pdf-ai-rename 改成處理發票而且跑通了」，不是「我搞懂了 n8n 的 typeVersion 機制」。時間估算：第 1 次走完六步約 40 分鐘；第 3 次約 15 分鐘，流程會內化成例行操作。
-</p></section><p data-kind="眉標">(02)</p><h2>你會在什麼時候用到這套</h2><p data-kind="導言">真實節奏</p><p data-kind="導言">結業學員的真實節奏常是「過一陣子遇到具體痛點才回來找 workflow」。以下 5 個 story 按時間軸排列，選出最像你的情況，對應的章節連結直接跳過去。</p><figure data-kind="示意"><div class="timeline-list">
+</p></section><p data-kind="眉標">(02)</p><h2>你會在什麼時候用到這套</h2><p data-kind="眉標">真實節奏</p><p data-kind="導言">結業學員的真實節奏常是「過一陣子遇到具體痛點才回來找 workflow」。以下 5 個 story 按時間軸排列，選出最像你的情況，對應的章節連結直接跳過去。</p><figure data-kind="示意"><div class="timeline-list">
 <div class="timeline-card">
 <div class="timeline-when">結業 1 週</div>
 <div class="timeline-body">
@@ -665,7 +667,7 @@ figure[data-kind="示意"] .error-fix,figure[data-kind="互動"] .error-fix{font
 </div>
 </div></figure><section data-kind="重點"><p>i
 5 個 story 不是要 100% 對上你的場景，是要對上你的「改造類型」：改 prompt / 改節點 / 改 trigger / 加 filter / 版本升級——這 5 種涵蓋 90% 改造需求。先選最接近的一種，再去對應章節找 walkthrough。
-</p></section><p data-kind="眉標">(03)</p><h2>9 頁系列地圖</h2><p data-kind="導言">怎麼用這份手冊</p><p data-kind="導言">線性閱讀適合第一次走完整流程的人。如果你手上有具體任務卡住了，可以跳到對應頁直接查。第 5 頁（紅線）和第 7 頁（錯誤分流）是最常單獨翻查的兩頁，建議加書籤。</p><p>想先看看 prompt 模板是什麼口吻？以下是 prompt 模板 2 的第一行：</p><pre data-kind="複製">我是 n8n 非工程師使用者，請以結果為主、不解釋原理。
+</p></section><p data-kind="眉標">(03)</p><h2>9 頁系列地圖</h2><p data-kind="眉標">怎麼用這份手冊</p><p data-kind="導言">線性閱讀適合第一次走完整流程的人。如果你手上有具體任務卡住了，可以跳到對應頁直接查。第 5 頁（紅線）和第 7 頁（錯誤分流）是最常單獨翻查的兩頁，建議加書籤。</p><p>想先看看 prompt 模板是什麼口吻？以下是 prompt 模板 2 的第一行：</p><pre data-kind="複製">我是 n8n 非工程師使用者，請以結果為主、不解釋原理。
 我要把以下節點的 prompt 參數從「抽甲乙方+合約金額」改成「抽供應商統編+品項+稅後金額」。
 只改這一個節點，其他節點不動。以下是這個節點的 JSON：</pre><p>LLM 看到這個開頭，就知道你是非工程師、要結果不要理論、改的範圍只限一個節點。</p><figure data-kind="示意"><div class="series-list">
 <div class="series-row current">

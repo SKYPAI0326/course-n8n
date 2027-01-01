@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -653,7 +655,7 @@ figure[data-kind="示意"] .escape-text,figure[data-kind="互動"] .escape-text{
 <li>在 local n8n（如果 LLM 給的含 executeCommand / readWriteFile 等節點）</li>
 </ul>
 <div class="env-check-link">三項全綠才進下面分流。環境互鎖詳細說明 → <a href="post-llm-8-environment.html">第 8 章：執行環境互鎖</a></div>
-</div></figure><p>如果環境本身就錯（在 production 動 / workflow 已發布而被 trigger / 在 Cloud 但用 Cloud 不支援節點），錯誤分流會帶你走錯方向，修也修不對。</p><p data-kind="導言">分流使用方式</p><p data-kind="導言">找到錯誤訊息 → 複製全文 → 對照下方決策樹 30 秒定位類別 → 跳對應 checklist。每次排查只走一條路，不要同時跑多條。</p><pre data-kind="複製">
+</div></figure><p>如果環境本身就錯（在 production 動 / workflow 已發布而被 trigger / 在 Cloud 但用 Cloud 不支援節點），錯誤分流會帶你走錯方向，修也修不對。</p><p data-kind="眉標">分流使用方式</p><p data-kind="導言">找到錯誤訊息 → 複製全文 → 對照下方決策樹 30 秒定位類別 → 跳對應 checklist。每次排查只走一條路，不要同時跑多條。</p><pre data-kind="複製">
 匯入失敗 / 跑不通 / 結果不對
     │
     ├─ 訊息含 "Could not parse" / "Invalid JSON" / "Unexpected token"
@@ -861,7 +863,7 @@ figure[data-kind="示意"] .escape-text,figure[data-kind="互動"] .escape-text{
 - [修法 B]：[結果]</pre>
 </div></figure><section data-kind="重點"><p>△
 把「我試過 checklist 哪幾條、結果是什麼」一起說出來，比只貼錯誤截圖省掉 3-5 輪來回確認。講師和社群回應的速度取決於你提供的資訊密度。
-</p></section><p data-kind="導言">回到課程動線</p><p data-kind="導言">解了 → 回到第 6 章原本卡的 step 繼續。沒解跑完 3 輪 + 5 次對話 → 走逃生口貼社群 / 講師。想預防下次再遇到 → 第 5 章紅線 1、2、6 重看。</p></main>
+</p></section><p data-kind="眉標">回到課程動線</p><p data-kind="導言">解了 → 回到第 6 章原本卡的 step 繼續。沒解跑完 3 輪 + 5 次對話 → 走逃生口貼社群 / 講師。想預防下次再遇到 → 第 5 章紅線 1、2、6 重看。</p></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="../lessons/post-llm-6-walkthrough.html">← 上一節：Walkthrough — 把 #02 改成處理發票</a><a class="primary" href="../lessons/post-llm-8-environment.html">下一節：環境互鎖 + 真實驗收 — 改 workflow 前先確認在哪跑 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · AI 資料工廠 大規模文件處理實戰</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>

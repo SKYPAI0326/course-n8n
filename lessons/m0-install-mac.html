@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -594,7 +596,7 @@ figure[data-kind="示意"] .copy-btn.ok,figure[data-kind="互動"] .copy-btn.ok{
 <div class="outcome-item">能在 Mac（Intel / Apple Silicon 皆可）從零安裝 Docker Desktop + n8n 並完成首次設定</div>
 <div class="outcome-item">能執行 setup-wizard.command；Gemini API key 為必要條件，Telegram 金鑰只在選擇通知分支時準備</div>
 <div class="outcome-item">能在自己電腦上選 1 個基準 demo workflow 驗證輸出；Telegram、PDF、批次、日報與 Webhook 案例依憑證與環境選做</div>
-</div></figure><p data-kind="眉標">(00) STEP ZERO · 重灌學員必做｜新手跳過</p><h2>先把 Mac 上既有的 n8n / Docker 殘留清乾淨</h2><p data-kind="導言">為什麼這很重要</p><p data-kind="導言">如果你以前裝過 n8n（自己摸索、跟別的教學、舊版 Desktop App），這次重灌會撞 port、撞 volume、撞 cloudflared process — 新跑的 n8n 啟動失敗或行為怪異 90% 是這個原因。把舊的全清掉再從新版下手，比邊裝邊修快得多。</p><section data-kind="重點"><p>🆕
+</div></figure><p data-kind="眉標">(00) STEP ZERO · 重灌學員必做｜新手跳過</p><h2>先把 Mac 上既有的 n8n / Docker 殘留清乾淨</h2><p data-kind="眉標">為什麼這很重要</p><p data-kind="導言">如果你以前裝過 n8n（自己摸索、跟別的教學、舊版 Desktop App），這次重灌會撞 port、撞 volume、撞 cloudflared process — 新跑的 n8n 啟動失敗或行為怪異 90% 是這個原因。把舊的全清掉再從新版下手，比邊裝邊修快得多。</p><section data-kind="重點"><p>🆕
 <strong>完全沒裝過 Docker / n8n 的新手？</strong>步驟 0 內所有指令都需要 Docker（如 docker info / docker rm）。<strong>請直接跳到 <a href="#phaseA">Phase A</a> 從零裝</strong>，裝完不用回來做步驟 0（你電腦本來就乾淨無殘留）。步驟 0 是「以前裝過 n8n / 跟過別的教學留下殘留」的學員才需要做的歸零步驟。
 </p></section><section data-kind="重點"><p>⚠️
 <strong>會清掉</strong>：所有 n8n / postgres container + volume + network、cloudflared 殘留 process、所有 starter-kit / lite-pack 解壓資料夾、所有殘留 zip。<br/><strong>不會動到</strong>：Docker Desktop 本身、Docker image cache（重灌會直接拿 cache，不重新下載 GB 級 image）、Telegram bot、Gemini API key、Cloudflare 帳號（這些都在雲端）。
@@ -655,15 +657,14 @@ echo "── 解壓資料夾 ──"
 ls ~/Downloads/ 2&gt;/dev/null | grep -i "n8n\|lite-pack" || echo "✅ ~/Downloads 已清乾淨"
 echo "── cloudflared process ──"
 ps aux | grep -v grep | grep cloudflared || echo "✅ cloudflared 已清乾淨"
-echo "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</p><p data-kind="看到">
+echo "── 完成 ──"</pre><section data-kind="看到"><p><strong>通過 STEP 0 的判準</strong></p><p>
         container、volume、network、解壓資料夾、cloudflared 五個區塊都明確顯示「無殘留」或「已清乾淨」。任何一區仍有殘留，才回到對應 step 0-3～0-5 處理。
-      
-</p></section><p data-kind="眉標">(01) PHASE A</p><h2>Docker Desktop + n8n 啟動（10-30 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">先安裝 Docker Desktop（如果你還沒裝過），下載課程提供的 starter-kit zip，雙擊 start.command 把 n8n 跑起來，建立你的 Owner Account。完成後瀏覽器打開 localhost:5678 會看到 n8n 主介面。</p><section data-kind="步驟" data-label="7"><h3>A1 安裝 Docker Desktop（如果還沒裝）</h3><p>到 <strong>https://www.docker.com/products/docker-desktop/</strong> 下載 Mac 版安裝。</p><ul>
+      </p></section></section><p data-kind="眉標">(01) PHASE A</p><h2>Docker Desktop + n8n 啟動（10-30 分鐘）</h2><p data-kind="眉標">這個階段要做的事</p><p data-kind="導言">先安裝 Docker Desktop（如果你還沒裝過），下載課程提供的 starter-kit zip，雙擊 start.command 把 n8n 跑起來，建立你的 Owner Account。完成後瀏覽器打開 localhost:5678 會看到 n8n 主介面。</p><section data-kind="步驟" data-label="7"><h3>A1 安裝 Docker Desktop（如果還沒裝）</h3><p>到 <strong>https://www.docker.com/products/docker-desktop/</strong> 下載 Mac 版安裝。</p><ul>
 <li>Apple Silicon（M1/M2/M3/M4）→ 選 <strong>Apple Silicon</strong> 那個下載按鈕</li>
 <li>Intel Mac → 選 <strong>Intel Chip</strong> 那個按鈕</li>
 </ul><p>下載 .dmg → 雙擊 → 把 Docker.app 拖到 Applications → 第一次打開要 input 密碼授權。等選單列鯨魚 icon 不再動畫表示就緒。</p><section data-kind="重點"><p>💡
 不用註冊 Docker Hub 帳號就能用本課程所有功能。Docker Desktop 啟動時跳註冊頁可以直接 X 關掉。
-</p></section></section><section data-kind="步驟" data-label="8"><h3>A2 下載 n8n-starter-kit.zip</h3><p>從本課程下載試跑包：</p><p><a href="../assets/n8n-starter-kit.zip?v=1.1.0">⬇ 下載 n8n-starter-kit.zip（n8n 本機環境試跑包）</a>
+</p></section></section><section data-kind="步驟" data-label="8"><h3>A2 下載 n8n-starter-kit.zip</h3><p>從本課程下載試跑包：</p><p><a data-kind="按鈕" href="../assets/n8n-starter-kit.zip?v=1.1.0">⬇ 下載 n8n-starter-kit.zip（n8n 本機環境試跑包）</a>
 </p><p>下載後在 Finder Downloads 雙擊解壓 → 同層產生 ~/Downloads/n8n-starter-kit/。</p><section data-kind="重點"><p>⚠️
 如果你前面步驟 0 沒清，會解壓成 n8n-starter-kit 2（macOS 防覆蓋）→ 回步驟 0 重做歸零。
 </p></section></section><section data-kind="步驟" data-label="9"><h3>A3 macOS Gatekeeper：處理被擋的 .command</h3><p>解壓後資料夾內有 start / stop / update / tunnel-quick 共 4 個 .command 腳本。若第一次雙擊時被 Gatekeeper 擋，依下列方式處理；若沒有被擋，直接進入 A4：</p><ol>
@@ -671,17 +672,15 @@ echo "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</
 <li>開啟「系統設定 → 隱私權與安全性」，捲到「安全性」區塊</li>
 <li>只對清單中實際被擋的檔案按「強制打開」→ 確認密碼</li>
 <li>對 start、stop、update、tunnel-quick 中仍被擋的檔案重複上一步</li>
-</ol><p data-kind="看到">完成判準</p><p data-kind="看到">
+</ol><section data-kind="看到"><p><strong>完成判準</strong></p><p>
         需要使用的 .command 都能雙擊執行；若某個檔案仍被擋，只處理該檔案即可。
-      
-</p></section><section data-kind="步驟" data-label="10"><h3>A4 第一次雙擊 start.command（建 .env）</h3><p>雙擊 ~/Downloads/n8n-starter-kit/start.command。第一次會自動把 .env.example 複製成 .env 並打開 TextEdit 讓你編輯。</p><section data-kind="重點"><p>⚠️
+      </p></section></section><section data-kind="步驟" data-label="10"><h3>A4 第一次雙擊 start.command（建 .env）</h3><p>雙擊 ~/Downloads/n8n-starter-kit/start.command。第一次會自動把 .env.example 複製成 .env 並打開 TextEdit 讓你編輯。</p><section data-kind="重點"><p>⚠️
 <strong>改密碼</strong>：把 POSTGRES_PASSWORD=please_change_me_to_a_strong_password 那行的值改成自己的強密碼（至少 16 字元、混合英數字符），存檔關閉。
 </p></section><section data-kind="重點"><p>🚨
 <strong>不要再改第二次</strong>：Postgres 密碼第一次寫進 volume 之後，之後改 .env 不會自動同步，會造成「password authentication failed」。設好就不要再改。
-</p></section></section><section data-kind="步驟" data-label="11"><h3>A5 再次雙擊 start.command（真的啟動）</h3><p>這次會真的拉 Docker image + 啟動 container。<strong>首次需 1-5 分鐘下載 postgres / n8n image</strong>。終端機每 10 秒輸出進度。</p><p data-kind="看到">預期看到（成功）</p><p data-kind="看到">
+</p></section></section><section data-kind="步驟" data-label="11"><h3>A5 再次雙擊 start.command（真的啟動）</h3><p>這次會真的拉 Docker image + 啟動 container。<strong>首次需 1-5 分鐘下載 postgres / n8n image</strong>。終端機每 10 秒輸出進度。</p><section data-kind="看到"><p><strong>預期看到（成功）</strong></p><p>
         終端機顯示 ✅ n8n 已啟動：http://localhost:5678，瀏覽器自動開到 n8n 主介面。
-      
-</p><section data-kind="重點"><p>⚠️
+      </p></section><section data-kind="重點"><p>⚠️
 如果跳「Port 5678 已被佔用」→ 按「停掉並重啟」自動清理。<br/>如果跳「postgres 密碼認證失敗」→ 按「重置並重啟」自動 down -v 清 volume。
 </p></section></section><section data-kind="步驟" data-label="12"><h3>A6 建立 n8n Owner Account</h3><p>瀏覽器開 http://localhost:5678，看到 <strong>「Set up owner account」</strong>引導頁。</p><section data-kind="重點"><p>🚨
 <strong>用 Chrome / Firefox / Edge，不要用 Safari</strong>（Safari 對 localhost cookie 限制嚴格，可能登入後一直跳回登入頁）。
@@ -689,22 +688,16 @@ echo "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</
 <li>Email：填你的（任意 email，不會驗證）</li>
 <li>密碼：自定（至少 8 字元含大小寫與數字）</li>
 <li>跳過後續行銷問卷</li>
-</ol><p data-kind="看到">Phase A 通過判準</p><p data-kind="看到">
+</ol><section data-kind="看到"><p><strong>Phase A 通過判準</strong></p><p>
         進入 n8n 主介面（左側選單看到 Workflows / Credentials / Executions / Templates）。
-      
-</p></section><p data-kind="看到">Phase A 檢查點</p><p data-kind="看到">
+      </p></section></section><section data-kind="看到"><p><strong>Phase A 檢查點</strong></p><p>
     先停下來確認：Docker Desktop 顯示就緒、瀏覽器能開 http://localhost:5678、Owner Account 已登入，且左側能看到 Workflows／Credentials／Executions。任一項未出現，先回到 A1～A6 修正，再進入 Phase B。
-  
-
-
-
-
-</p><p data-kind="眉標">(02) PHASE B</p><h2>Lite Pack 一鍵安裝（10 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這一階段用 setup-wizard 把 14 個 workflow 匯入 n8n。執行 wizard 前，n8n 必須已啟動，而且一定要準備 Gemini API key；Telegram 是選配，Gmail OAuth 只在要執行 #09 時才需要。wizard 會依你的選擇建立 1 或 2 個 credentials，Gemini smoke test 必做，Telegram smoke test 只在啟用 Telegram 時執行。</p><section data-kind="重點"><p>📋
+  </p></section><p data-kind="眉標">(02) PHASE B</p><h2>Lite Pack 一鍵安裝（10 分鐘）</h2><p data-kind="眉標">這個階段要做的事</p><p data-kind="導言">這一階段用 setup-wizard 把 14 個 workflow 匯入 n8n。執行 wizard 前，n8n 必須已啟動，而且一定要準備 Gemini API key；Telegram 是選配，Gmail OAuth 只在要執行 #09 時才需要。wizard 會依你的選擇建立 1 或 2 個 credentials，Gemini smoke test 必做，Telegram smoke test 只在啟用 Telegram 時執行。</p><section data-kind="重點"><p>📋
 <strong>事前準備</strong>：Gemini 是必要條件；Telegram 只有在你要測試通知 workflow 時才需要。<br/>
     1. <strong>必要：Gemini API key</strong>：到 <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>，依帳號與方案建立金鑰。新建立的 authorization key 常見 AQ. 開頭；舊的 standard key 可能是 AIza...。請貼上完整內容，精靈最後會用 Gemini smoke test 驗證是否可用。<br/>
     2. <strong>選配：Telegram bot token</strong>：Telegram 找 @BotFather → /newbot → 依指示建立 bot。<br/>
     3. <strong>選配：Telegram chat ID</strong>：對你的 bot 發任意訊息，再開 https://api.telegram.org/bot&lt;你的TOKEN&gt;/getUpdates，找 chat.id 的數字。
-</p></section><section data-kind="步驟" data-label="13"><h3>B1 下載 Lite Pack zip</h3><p><a href="../assets/n8n-lite-pack.zip?v=1.3.7">⬇ 下載 n8n-lite-pack.zip（14 個 workflow 範例集）</a>
+</p></section><section data-kind="步驟" data-label="13"><h3>B1 下載 Lite Pack zip</h3><p><a data-kind="按鈕" href="../assets/n8n-lite-pack.zip?v=1.3.7">⬇ 下載 n8n-lite-pack.zip（14 個 workflow 範例集）</a>
 </p><section data-kind="重點"><p>🩹
 <strong>已安裝 Lite Pack 的學員：</strong>若 #06 或 #12 的本機操作頁錯誤顯示課程網站密碼頁，請下載<a href="../assets/n8n-lite-pack-ui-fix.zip?v=1.0.0">本機 UI 局部修補包</a>。它只更新這兩個頁面，不需重裝或清除其他練習；操作前請先確認 Docker Desktop 與 n8n-starter-kit 正在執行。
 </p></section><p>下載後 Finder 雙擊解壓 → 同層產生 ~/Downloads/n8n-lite-pack/。</p></section><section data-kind="步驟" data-label="14"><h3>B2 macOS Gatekeeper 解鎖 setup-wizard.command</h3><ol>
@@ -721,18 +714,12 @@ echo "── 完成 ──"</pre><p data-kind="看到">通過 STEP 0 的判準</
 <li>n8n CLI 匯入 1 個 Gemini credential，或再加 1 個 Telegram credential</li>
 <li>n8n CLI 匯入 14 個 workflows</li>
 <li>Gemini smoke test；若啟用 Telegram，再執行 Telegram smoke test</li>
-</ol><p data-kind="看到">Phase B 通過判準</p><p data-kind="看到">
+</ol><section data-kind="看到"><p><strong>Phase B 通過判準</strong></p><p>
         終端機跳「Lite Pack 安裝完成」對話框 + 自動開瀏覽器到 n8n。<br/>
         必要通過條件：✅ 14 workflows 全部匯入（其中 13 個為核心、#09 Gmail 為選修）、✅ Gemini API 回覆包含 OK。若啟用 Telegram，還要看到 ✅ Telegram 收到安裝完成訊息；若略過 Telegram，畫面應明確顯示 Telegram skipped。未設定 Gmail OAuth 不算安裝失敗，可先跳過 #09。
-      
-</p></section><section data-kind="步驟" data-label="16"><h3>B4 n8n UI 確認 14 workflows 與 credentials（13 核心＋#09 選修）</h3><p>瀏覽器到 http://localhost:5678 → 左側 <strong>Workflows</strong>：應該看到 14 個（編號 01～14）。</p><p>左側 <strong>Credentials</strong>：Gemini-only 路徑應看到 1 個 Lite Pack · Gemini API；啟用 Telegram 時應看到另外 1 個 Lite Pack · Telegram Bot，共 2 個。14 個 workflow 都會匯入；其中 13 個是核心，#09 另需 Gmail OAuth。未啟用 Telegram 時，含 Telegram 節點的案例要等你補上 credential 才能執行；未設定 Gmail 時只影響 #09，不影響其他核心流程。</p></section><p data-kind="看到">Phase B 檢查點</p><p data-kind="看到">
+      </p></section></section><section data-kind="步驟" data-label="16"><h3>B4 n8n UI 確認 14 workflows 與 credentials（13 核心＋#09 選修）</h3><p>瀏覽器到 http://localhost:5678 → 左側 <strong>Workflows</strong>：應該看到 14 個（編號 01～14）。</p><p>左側 <strong>Credentials</strong>：Gemini-only 路徑應看到 1 個 Lite Pack · Gemini API；啟用 Telegram 時應看到另外 1 個 Lite Pack · Telegram Bot，共 2 個。14 個 workflow 都會匯入；其中 13 個是核心，#09 另需 Gmail OAuth。未啟用 Telegram 時，含 Telegram 節點的案例要等你補上 credential 才能執行；未設定 Gmail 時只影響 #09，不影響其他核心流程。</p></section><section data-kind="看到"><p><strong>Phase B 檢查點</strong></p><p>
     在 Workflows 找到編號 01～14，並能開啟其中一個查看節點。確認 13 個核心流程可進入驗證；#09 只有在你要做 Gmail 選修時才補 OAuth。Credentials 數量符合你選的路徑；Gemini smoke test 必須通過，Telegram 僅在啟用時驗證。
-  
-
-
-
-
-</p><p data-kind="眉標">(03) PHASE C</p><h2>5 個招牌 demo 選做驗證（30-50 分鐘）</h2><p data-kind="導言">這個階段要做的事</p><p data-kind="導言">這裡列出 5 個可選 demo（05 Telegram 通知 / 02 PDF AI 改名 / 03 批次處理 / 04 定時日報 / 06 Webhook AI）。先挑 1 個有可用憑證與測試資料的案例，依「範例輸入 → Execute → 查看輸出」驗證；其餘 4 個與另外 9 個 workflow 是參考素材，不把未試跑的案例宣稱為完整可用。</p><section data-kind="步驟" data-label="17"><h3>C1 準備測試素材</h3><p><strong>最快方式：下載演練素材包</strong>（推薦）</p><p><a href="../assets/n8n-sample-pack.zip?v=1.5">⬇ 下載 n8n-sample-pack.zip（7 個 workflow 演練素材）</a>
+  </p></section><p data-kind="眉標">(03) PHASE C</p><h2>5 個招牌 demo 選做驗證（30-50 分鐘）</h2><p data-kind="眉標">這個階段要做的事</p><p data-kind="導言">這裡列出 5 個可選 demo（05 Telegram 通知 / 02 PDF AI 改名 / 03 批次處理 / 04 定時日報 / 06 Webhook AI）。先挑 1 個有可用憑證與測試資料的案例，依「範例輸入 → Execute → 查看輸出」驗證；其餘 4 個與另外 9 個 workflow 是參考素材，不把未試跑的案例宣稱為完整可用。</p><section data-kind="步驟" data-label="17"><h3>C1 準備測試素材</h3><p><strong>最快方式：下載演練素材包</strong>（推薦）</p><p><a data-kind="按鈕" href="../assets/n8n-sample-pack.zip?v=1.5">⬇ 下載 n8n-sample-pack.zip（7 個 workflow 演練素材）</a>
 </p><p>下載後 Finder 雙擊解壓 → 同層產生 ~/Downloads/n8n-sample-pack/，內含 7 個子資料夾對應 7 個演練 workflow（pdf-inbox / batch-inbox / daily-input / client-inbox / leads-inbox / knowledge-docs / ops-input）。把各子資料夾<strong>裡面的檔案</strong>複製到 Starter Kit 對應位置：</p><pre data-kind="複製"># 把素材包內容複製到 starter-kit 對應資料夾
 cp -R ~/Downloads/n8n-sample-pack/pdf-inbox/* ~/Downloads/n8n-starter-kit/shared/pdf-inbox/
 cp -R ~/Downloads/n8n-sample-pack/batch-inbox/* ~/Downloads/n8n-starter-kit/shared/batch-inbox/
@@ -752,48 +739,43 @@ echo "今日完成：n8n Lite Pack 安裝。明日待辦：跑 5 個 demo workfl
 <li>n8n 左側 Workflows → 點開 05 · Telegram 通知</li>
 <li>畫布下方橘色 <strong>Execute workflow</strong> 按鈕</li>
 <li>3 個節點全綠（Manual Trigger → Code → Telegram）</li>
-</ol><p data-kind="看到">通過判準</p><p data-kind="看到">
+</ol><section data-kind="看到"><p><strong>通過判準</strong></p><p>
         你的 Telegram bot 收到「✅ Lite Pack 通知測試成功」訊息。
-      
-</p></section><section data-kind="步驟" data-label="19"><h3>C3 驗證 #2 PDF AI 改名（招牌 demo）</h3><ol>
+      </p></section></section><section data-kind="步驟" data-label="19"><h3>C3 驗證 #2 PDF AI 改名（招牌 demo）</h3><ol>
 <li>確認 shared/pdf-inbox/ 有 1 份 PDF</li>
 <li>n8n 進 02 · PDF AI 改名 workflow</li>
 <li>Execute workflow → 看 5 個節點全綠（Manual → Read → Extract → Code: AI 改名 → Write）</li>
 <li>點 <strong>Code: AI 改名（內含 Gemini call）</strong>節點看 Output：parseMethod 應該是 ai-plain</li>
 <li>終端機跑：ls ~/Downloads/n8n-starter-kit/shared/pdf-renamed/</li>
-</ol><p data-kind="看到">通過判準</p><p data-kind="看到">
+</ol><section data-kind="看到"><p><strong>通過判準</strong></p><p>
         新檔名長相 YYYYMMDD_類型_關鍵字.pdf（例：20260506_說明_Adobe創意服務.pdf）。<br/>
         如果是 YYYYMMDD_AI解析失敗_xxx.pdf → AI 沒回應，去 troubleshoot 看「parseMethod 不是 ai-plain 怎麼辦」。
-      
-</p></section><section data-kind="步驟" data-label="20"><h3>C4 驗證 #3 批次處理錯誤恢復（資料工廠精髓）</h3><ol>
+      </p></section></section><section data-kind="步驟" data-label="20"><h3>C4 驗證 #3 批次處理錯誤恢復（資料工廠精髓）</h3><ol>
 <li>確認 shared/batch-inbox/ 有 3-5 份 PDF（含至少 1 份壞檔）</li>
 <li>建壞檔測試：echo "fake" &gt; ~/Downloads/n8n-starter-kit/shared/batch-inbox/壞檔.pdf</li>
 <li>n8n 進 03 · 批次處理錯誤恢復 → Execute workflow</li>
 <li>看 canvas 雙路徑：合法 PDF 走上排（綠）→ processed/，壞檔走下排（紅）→ failed/</li>
 <li>終端機跑：ls ~/Downloads/n8n-starter-kit/shared/batch-inbox/processed/ ~/Downloads/n8n-starter-kit/shared/batch-inbox/failed/</li>
-</ol><p data-kind="看到">通過判準</p><p data-kind="看到">
+</ol><section data-kind="看到"><p><strong>通過判準</strong></p><p>
         processed/ 內合法 PDF 都改名（不是 AI解析失敗_xxx）。<br/>
         failed/ 內壞檔 fileName 正確 + 內容是壞檔原內容（用 file 指令驗應顯示 ASCII text）。
-      
-</p></section><section data-kind="步驟" data-label="21"><h3>C5 驗證 #4 定時 AI 日報</h3><ol>
+      </p></section></section><section data-kind="步驟" data-label="21"><h3>C5 驗證 #4 定時 AI 日報</h3><ol>
 <li>確認 shared/daily-input/ 有至少 1 份 .md / .txt</li>
 <li>n8n 進 04 · 定時 AI 日報 → Execute workflow（測試用，不等到明早 8:00）</li>
 <li>跑完看 cat ~/Downloads/n8n-starter-kit/shared/daily-output/daily-2026-XX-XX.md</li>
-</ol><p data-kind="看到">通過判準</p><p data-kind="看到">
+</ol><section data-kind="看到"><p><strong>通過判準</strong></p><p>
         Markdown 內容含「重點摘要 / 待辦事項 / 關鍵決策 / 風險或卡點」四段結構化內容。<br/>
         Code 節點 Output 的 aiError 為 null；filesCount 等於成功抽取且可摘要的檔案數（本測試資料應與輸入檔數相等），filesProcessed 列出實際檔名。<br/>
         日報檔尾有「來源檔案」區塊，且每個輸入檔名至少出現一次 [來源：檔名]。若缺少來源、出現未提供的人名／金額／日期，先回到原始檔案人工核對，再判定流程通過。
-      
-</p></section><section data-kind="步驟" data-label="22"><h3>C6 驗證 #6 Webhook AI（需 Telegram credential）</h3><p><strong>使用條件</strong>：此 workflow 含 Telegram 通知節點，需先在 Phase B 啟用 Telegram。Gemini-only 路徑請先跳過，補好 credential 後再執行。</p><ol>
+      </p></section></section><section data-kind="步驟" data-label="22"><h3>C6 驗證 #6 Webhook AI（需 Telegram credential）</h3><p><strong>使用條件</strong>：此 workflow 含 Telegram 通知節點，需先在 Phase B 啟用 Telegram。Gemini-only 路徑請先跳過，補好 credential 後再執行。</p><ol>
 <li>n8n 進 06 · Webhook → Gemini → 本機檔 → 按畫布下方橘色 Execute workflow，確認 Webhook 節點提示 Waiting for you to call the Test URL；舊版介面可能顯示 Listening</li>
 <li>新終端機（不要關原本的）跑下面 curl（整行不要換行）：</li>
-</ol><pre data-kind="複製">curl -X POST http://localhost:5678/webhook-test/ai-ask -H "Content-Type: application/json" -d '{"question":"什麼是 n8n？三句話內回答。"}'</pre><p data-kind="看到">通過判準（4 件齊備）</p><p data-kind="看到">
+</ol><pre data-kind="複製">curl -X POST http://localhost:5678/webhook-test/ai-ask -H "Content-Type: application/json" -d '{"question":"什麼是 n8n？三句話內回答。"}'</pre><section data-kind="看到"><p><strong>通過判準（4 件齊備）</strong></p><p>
         (1) curl 終端回 {"status":"ok",...}<br/>
         (2) ~/Downloads/n8n-starter-kit/shared/ai-output/ 多 1 份 .md<br/>
         (3) Telegram 收到通知<br/>
         (4) Code 節點 Output 的 aiError 為 null
-      
-</p></section><section data-kind="重點"><p>🎯
+      </p></section></section><section data-kind="重點"><p>🎯
 <strong>Phase C 完成判定</strong>：每個 demo 都要依自己的憑證與測試資料逐一記錄。Gemini-only 路徑至少完成 C3～C5；啟用 Telegram 後才可完成 C2 與 C6。若要宣稱 5 個案例全鏈路通過，需啟用 Telegram 並完成 C2～C6。其餘 workflow 先保留作為改造練習素材。<br/>下一步去 <a href="m0-workflow-tour.html">工作流設計拆解</a>學習每個 workflow 怎麼設計、為什麼這樣設計、自己怎麼改造。
 </p></section><p data-kind="眉標">(04) TROUBLESHOOT</p><h2>卡關時看這</h2><section data-kind="步驟" data-label="23"><h3>A4 雙擊 start.command 沒反應 / 終端機馬上關</h3><p>對 .command 按右鍵 → 用「終端機」開啟，看終端機輸出錯誤訊息。常見：Docker Desktop 沒開（先到選單列點鯨魚 icon 啟動）。</p></section><section data-kind="步驟" data-label="24"><h3>A6 localhost:5678 連不上 / 載入一直轉</h3><ol>
 <li>確認 Docker Desktop 鯨魚 icon 不再動畫</li>

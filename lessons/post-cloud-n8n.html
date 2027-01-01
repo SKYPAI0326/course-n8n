@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -615,7 +617,7 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{font-w
 <div class="outcome-item">開始搬遷前知道必查的 6 條 checklist</div>
 </div></figure><figure data-kind="示意"><div class="escape-hatch">
     還沒決定要不要自架？這頁不是你現在該讀的。先去看 <a href="m0-cloud-vs-selfhost.html">Cloud vs Docker 自架對比頁</a>，在兩條路之間選好主路徑再回來。
-  </div></figure><p data-kind="眉標">(01)</p><h2>使用者決策樹</h2><p data-kind="導言">讀者心智狀態</p><p data-kind="導言">「我有 self-host 在跑，但聽說 Cloud 也不貴，要不要試？」跑完以下 6 題 yes/no，3 分鐘內收斂出結論。</p><pre data-kind="複製">[Q1] 為什麼想試 Cloud？以下任一觸發都算合理動機：
+  </div></figure><p data-kind="眉標">(01)</p><h2>使用者決策樹</h2><p data-kind="眉標">讀者心智狀態</p><p data-kind="導言">「我有 self-host 在跑，但聽說 Cloud 也不貴，要不要試？」跑完以下 6 題 yes/no，3 分鐘內收斂出結論。</p><pre data-kind="複製">[Q1] 為什麼想試 Cloud？以下任一觸發都算合理動機：
      • self-host 過去 3 個月下線超過 1 次（停電、Docker 壞掉、忘了開電腦）
      • 公司 IT policy 禁裝 Docker / 終端受限、共用電腦無法 24×7 開機
      • 團隊 ≥ 3 人需要同時編輯同一份 workflow
@@ -645,7 +647,7 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{font-w
 
 [Q6] 估算每月 Cloud 端 execution 數會不會超過 Starter 2.5K？（粗估：每天 ~80 次以內 = 安全）
       ├─ YES → Pro $50（10K）或評估 self-host 補回
-      └─ NO  → Starter $20 可考慮上 Cloud</pre><section data-kind="重點"><p>Q3 是隱私 gate，先過這關才有計價討論意義。有 NDA / PII / 合約資料在流程裡，後面的配額計算都不適用你的情況。</p></section><p>價格 / 配額數字以 <a href="https://n8n.io/pricing">n8n.io/pricing</a> 官方頁為準，本頁數字 2026-05 採集。</p><p data-kind="眉標">(02)</p><h2>6 個 FAQ</h2><p data-kind="導言">常見疑問</p><p data-kind="導言">點開問題展開詳細回答。</p><ul>
+      └─ NO  → Starter $20 可考慮上 Cloud</pre><section data-kind="重點"><p>Q3 是隱私 gate，先過這關才有計價討論意義。有 NDA / PII / 合約資料在流程裡，後面的配額計算都不適用你的情況。</p></section><p>價格 / 配額數字以 <a href="https://n8n.io/pricing">n8n.io/pricing</a> 官方頁為準，本頁數字 2026-05 採集。</p><p data-kind="眉標">(02)</p><h2>6 個 FAQ</h2><p data-kind="眉標">常見疑問</p><p data-kind="導言">點開問題展開詳細回答。</p><ul>
 <li>
 <details><summary>(01)免費版可以做完課程的 14 個 workflow 嗎？</summary><p>n8n Cloud 沒有「永久免費版」，只有 14 天 trial。trial 額度官方文件數字不一致（不同版本標 1000 / 2500 不等），但至少夠把 1–2 個 workflow 拉進來壓測（每個 workflow 跑個 2–3 次測試 ≈ 50 次 execution）。</p><p>建議做法：要試就在 trial 內把「最想搬上 Cloud 的 1–2 個」匯入測，14 天到期前決定要不要付費，不要 14 個全搬。</p></details>
 </li>
@@ -664,7 +666,7 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{font-w
 <li>
 <details><summary>(06)Cloud 上跑 LLM API 計費跟 self-host 有差嗎？</summary><p>LLM API key 是你自己的（OpenAI / Gemini / Anthropic），帳單寄到你信箱，跟 n8n 跑哪邊無關。Cloud 只計算 n8n execution 數（一個 workflow 跑一次 = 1 execution），不抽 LLM token 費。</p><p>建議做法：算總 TCO 時，Cloud 月費 + LLM API 月費要分開估；不要把 self-host「省下的 $20」直接視為淨節省，因為你的時間維運 + 電費 + 升級成本至少抵掉一半。</p><p>補充：n8n 另有自家的 AI Workflow Builder credits（用 n8n 內建 AI 助理「自然語言生 workflow」才會消耗），跟你 workflow 內呼叫 OpenAI / Gemini API 是兩件事，算 TCO 時要分開看。</p></details>
 </li>
-</ul><p data-kind="眉標">(03)</p><h2>3 個典型案例</h2><p data-kind="導言">案例說明</p><p data-kind="導言">每個案例說明場景特徵、決策依據、workflow 結構、月配額估算與風險提醒。</p><figure data-kind="示意"><div class="case-grid">
+</ul><p data-kind="眉標">(03)</p><h2>3 個典型案例</h2><p data-kind="眉標">案例說明</p><p data-kind="導言">每個案例說明場景特徵、決策依據、workflow 結構、月配額估算與風險提醒。</p><figure data-kind="示意"><div class="case-grid">
 <div class="case-card">
 <div class="case-label">案例 A</div>
 <div class="case-title">3 人小行銷團隊 — 每天客戶 IG 留言彙整到 Notion 看板</div>
@@ -739,7 +741,7 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{font-w
 <div class="case-section-body">Google API quota 跟 n8n Cloud quota 是兩回事，Gmail API 每日 1B quota 用不完但 OAuth「app verification」沒做時 100 次/天上限會卡。寄信前測 send limit。</div>
 </div>
 </div>
-</div></figure><p data-kind="眉標">(04)</p><h2>從自架轉 Cloud 的 6 條 checklist</h2><p data-kind="導言">搬遷前核對</p><p data-kind="導言">搬之前先逐條過，每條給「能否自動修」「該不該搬」訊號。</p><ol>
+</div></figure><p data-kind="眉標">(04)</p><h2>從自架轉 Cloud 的 6 條 checklist</h2><p data-kind="眉標">搬遷前核對</p><p data-kind="導言">搬之前先逐條過，每條給「能否自動修」「該不該搬」訊號。</p><ol>
 <li>
 <strong>Credential 重設</strong> — Cloud 不認 self-host 加密的 credential，所有 OAuth / API key 要重新走授權流程。Google 系列要重綁、Notion / Slack token 要重貼。LLM 可協助這步：把去敏感的 credential 名稱與節點清單交給 LLM，請它產出每個服務的「重授權清單 + 範圍 + 注意事項」（<a href="post-llm-1-overview.html">詳見 LLM Copilot 教材</a>）。
 </li>
@@ -758,7 +760,7 @@ figure[data-kind="示意"] li strong,figure[data-kind="互動"] li strong{font-w
 <li>
 <strong>時區與排程節點</strong> — Cloud 預設 UTC，self-host 通常是課程設的 Asia/Taipei。校對動線：(a) 在 Cloud 介面 Workflow Settings → Timezone 改 Asia/Taipei；(b) 逐一打開所有 Schedule Trigger 與 Cron 節點；(c) 用節點下方「next run time」對照台灣時間驗證（不只看 cron 表達式字串，要確認下一次跑的實際時間）。早 9 點變半夜 1 點這種錯誤特別常見。
 </li>
-</ol><p data-kind="眉標">(05)</p><h2>不適合 Cloud 的 5 個場景</h2><p data-kind="導言">負面清單</p><p data-kind="導言">符合以下任一條，留在 self-host 才是對的。</p><ul>
+</ol><p data-kind="眉標">(05)</p><h2>不適合 Cloud 的 5 個場景</h2><p data-kind="眉標">負面清單</p><p data-kind="導言">符合以下任一條，留在 self-host 才是對的。</p><ul>
 <li><strong>處理客戶 NDA / 員工 PII / 合約檔案</strong> — Cloud 端 execution log 預設保留 prompt + payload，違反 m0 Layer 2 原則。要嘛 self-host + 本地 LLM，要嘛不自動化（人工處理）。</li>
 <li><strong>每月 execution 數穩定 &gt; 50K</strong> — Cloud Pro $50/月 10K、再上去走 Enterprise（無公開定價、年約）。同等量級 self-host on VPS（$15–30/月）+ 你的時間維運通常更划算。</li>
 <li><strong>核心流程依賴本地 LLM（Ollama / llama.cpp）</strong> — Cloud 連不到你 localhost。要不換 Gemini / OpenAI（重做隱私評估），要不留 self-host。</li>

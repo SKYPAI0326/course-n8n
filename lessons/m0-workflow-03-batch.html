@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -663,7 +665,7 @@ results.push({
 <div class="node-body">
 <p><code>fileName: {{ $json.failedPath }}</code> 寫到 <code>shared/batch-inbox/failed/</code>，保留原檔名 + 原檔內容（從 Read 反查的 binary）。</p>
 </div>
-</div></figure><p data-kind="眉標">(03) 5 次迭代真相</p><h2>v0.6 → v0.9 的血淚史</h2><p data-kind="導言">為什麼這段重要</p><p data-kind="導言">很多 n8n 教學講「dual-path」一筆帶過。實際在 multi-item + error branch 場景，n8n 有 5 個非顯性的對齊規則，少踩一個整個 workflow 看起來跑了但結果是錯的（檔名對 + 內容錯，最難 debug 的 silent failure）。下表是 5 次迭代發現的真相。</p><table>
+</div></figure><p data-kind="眉標">(03) 5 次迭代真相</p><h2>v0.6 → v0.9 的血淚史</h2><p data-kind="眉標">為什麼這段重要</p><p data-kind="導言">很多 n8n 教學講「dual-path」一筆帶過。實際在 multi-item + error branch 場景，n8n 有 5 個非顯性的對齊規則，少踩一個整個 workflow 看起來跑了但結果是錯的（檔名對 + 內容錯，最難 debug 的 silent failure）。下表是 5 次迭代發現的真相。</p><table>
 <thead><tr><th>版本</th><th>真相</th><th>修法</th></tr></thead>
 <tbody>
 <tr><td>v0.6</td><td>Code Node 預設 <code>runOnceForAllItems</code>，多 input 只跑 1 次（4 份 PDF 只處理第 1 份）</td><td>jsCode 改用 for loop 手動處理 <code>$input.all()</code></td></tr>

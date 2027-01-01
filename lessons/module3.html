@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -563,8 +565,15 @@ figure[data-kind="示意"] .concept-title,figure[data-kind="互動"] .concept-ti
 figure[data-kind="示意"] .concept-desc,figure[data-kind="互動"] .concept-desc{font-size:.78rem;color:var(--c-muted);line-height:1.7}
 figure[data-kind="示意"] .big-quote,figure[data-kind="互動"] .big-quote{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:700;line-height:1.65;color:var(--c-text);padding:28px 32px;background:var(--c-card);border:1px solid var(--c-border);border-left:4px solid var(--c-a3);border-radius:var(--radius);margin:28px 0}
 figure[data-kind="示意"] .big-quote span,figure[data-kind="互動"] .big-quote span{color:var(--c-a3)}
+figure[data-kind="示意"] .flow-wrap,figure[data-kind="互動"] .flow-wrap{margin:32px 0;padding:32px 28px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius)}
 figure[data-kind="示意"] .flow-title,figure[data-kind="互動"] .flow-title{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:24px}
+figure[data-kind="示意"] .flow-steps,figure[data-kind="互動"] .flow-steps{display:flex;align-items:flex-start;overflow-x:auto}
+figure[data-kind="示意"] .flow-step,figure[data-kind="互動"] .flow-step{display:flex;flex-direction:column;align-items:center;flex:1;min-width:90px;text-align:center}
+figure[data-kind="示意"] .flow-node,figure[data-kind="互動"] .flow-node{width:48px;height:48px;border-radius:50%;background:var(--c-surface);border:1.5px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:12px}
+figure[data-kind="示意"] .flow-step.active .flow-node,figure[data-kind="互動"] .flow-step.active .flow-node{background:rgba(90,122,90,.1);border-color:var(--c-a3)}
 figure[data-kind="示意"] .flow-connector,figure[data-kind="互動"] .flow-connector{flex:0 0 24px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--c-border);font-size:.85rem}
+figure[data-kind="示意"] .flow-label,figure[data-kind="互動"] .flow-label{font-size:.75rem;font-weight:700;color:var(--c-text);margin-bottom:4px;line-height:1.3}
+figure[data-kind="示意"] .flow-sub,figure[data-kind="互動"] .flow-sub{font-size:.68rem;color:var(--c-muted);line-height:1.4;padding:0 4px}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
 figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
 @media(max-width:600px){figure[data-kind="示意"] .concept-grid,figure[data-kind="互動"] .concept-grid{grid-template-columns:1fr}}</style>
@@ -595,7 +604,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 (function(){const K='n8n_auth',H='825e2dce35d14124f94b648f6ab2ab60c9db1d8f393c2b61722fe02412b9a199';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 資料工廠 大規模文件處理實戰</a><span class="tag">第三章 · 3-1</span></header>
-<main data-正文="" id="main"><p data-kind="導言">AI 資料工廠
+<main data-正文="" id="main"><p data-kind="眉標">AI 資料工廠
 </p><p data-kind="導言">MODULE 03
 
 </p><h1>重型文件工廠：批次處理大師</h1><p data-kind="導言">對付成千上萬的 PDF！學會「迴圈（Looping）」思考術。當別人在手動改名時，你已一鍵處理完一整年的存檔。</p><figure data-kind="示意"><div class="outcomes">
@@ -621,7 +630,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <div class="concept-title">副檔名過濾 <span aria-hidden="true">→</span></div>
 <div class="concept-desc">設定只監控特定副檔名（如 .pdf、.xlsx），避免非目標文件觸發流程。</div>
 </a>
-</div></figure><p data-kind="眉標">File Management · 3.2</p><h2>PDF 批次改名：<em>依規則自動命名</em></h2><p>大量 PDF 文件的命名管理常令人頭疼。本節將教你如何利用 n8n 結合 Google AI Studio，從 PDF 內容中提取關鍵資訊，並按照規則實現文件的批次自動改名。</p><p data-kind="範例">實際案例 EXAMPLE</p><p data-kind="範例">
+</div></figure><p data-kind="眉標">File Management · 3.2</p><h2>PDF 批次改名：<em>依規則自動命名</em></h2><p>大量 PDF 文件的命名管理常令人頭疼。本節將教你如何利用 n8n 結合 Google AI Studio，從 PDF 內容中提取關鍵資訊，並按照規則實現文件的批次自動改名。</p><p data-kind="眉標">實際案例 EXAMPLE</p><p data-kind="範例">
 scan_20260315_001.pdf
 →
 2026_合約_廠商A_50萬.pdf
@@ -665,7 +674,34 @@ document_final_v3.pdf
 <div class="concept-title">多格式日報擴展 <span aria-hidden="true">→</span></div>
 <div class="concept-desc">擴展掃描範圍至 PDF、Excel 等格式，搭配 AI 辨識生成跨格式彙整日報。</div>
 </a>
-</div></figure><figure data-kind="示意"><div class="flow-title">MODULE 03 · 文件處理自動化流程</div></figure><section data-kind="步驟" data-label="1"><h3>📂 檔案輸入</h3><p>手動或排程讀取資料夾</p></section><figure data-kind="示意"><div class="flow-connector"><span aria-hidden="true">→</span></div></figure><section data-kind="步驟" data-label="2"><h3>🤖 AI 讀取內容</h3><p>辨識廠商、金額、日期</p></section><figure data-kind="示意"><div class="flow-connector"><span aria-hidden="true">→</span></div></figure><section data-kind="步驟" data-label="3"><h3>✏️ 智能改名</h3><p>按規則重命名存檔</p></section><figure data-kind="示意"><div class="flow-connector"><span aria-hidden="true">→</span></div></figure><section data-kind="步驟" data-label="4"><h3>📋 AI 日報</h3><p>每日自動生成</p></section><figure data-kind="示意"><div class="big-quote">文件如流水，自動化為壩，<span>高效處理，盡在掌握。</span></div></figure><h2>卡關 Checklist <em>·先從這裡查起</em></h2><p>❌ SplitInBatches 迴圈跑不完
+</div></figure><figure data-kind="示意"><div class="flow-wrap">
+<div class="flow-title">MODULE 03 · 文件處理自動化流程</div>
+<div class="flow-steps">
+<div class="flow-step active">
+<div aria-hidden="true" class="flow-node">📂</div>
+<div class="flow-label">檔案輸入</div>
+<div class="flow-sub">手動或排程讀取資料夾</div>
+</div>
+<div class="flow-connector"><span aria-hidden="true">→</span></div>
+<div class="flow-step active">
+<div aria-hidden="true" class="flow-node">🤖</div>
+<div class="flow-label">AI 讀取內容</div>
+<div class="flow-sub">辨識廠商、金額、日期</div>
+</div>
+<div class="flow-connector"><span aria-hidden="true">→</span></div>
+<div class="flow-step active">
+<div aria-hidden="true" class="flow-node">✏️</div>
+<div class="flow-label">智能改名</div>
+<div class="flow-sub">按規則重命名存檔</div>
+</div>
+<div class="flow-connector"><span aria-hidden="true">→</span></div>
+<div class="flow-step active">
+<div aria-hidden="true" class="flow-node">📋</div>
+<div class="flow-label">AI 日報</div>
+<div class="flow-sub">每日自動生成</div>
+</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="big-quote">文件如流水，自動化為壩，<span>高效處理，盡在掌握。</span></div></figure><h2>卡關 Checklist <em>·先從這裡查起</em></h2><p>❌ SplitInBatches 迴圈跑不完
 → 最後一個節點的 output 要接回 SplitInBatches 的 input 形成 loop——忘了接就跑第一批就停。
 
 
